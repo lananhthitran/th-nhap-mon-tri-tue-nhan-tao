@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài 1: AI là gì và hoạt động như thế nào - Bài tập thực hành</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/exercise.css">
+</head>
+<body class="has-topbar">
+
+  <!-- Thanh trên cùng -->
+  <header class="topbar">
+    <a class="back-link" href="../../index.html">&larr; Back</a>
+    <strong class="topbar-title">Bài 1: AI là gì và hoạt động như thế nào</strong>
+  </header>
+
+  <!-- Tổng thời gian -->
+  <div class="time-strip">
+    <div class="time-total" id="timeTotal" title="Tổng thời gian các hoạt động đã chọn">00 minute</div>
+  </div>
+
+  <div class="layout">
+
+    <!-- Outline bên trái (JS tự tạo) -->
+    <aside class="sidebar">
+      <h3>Nội dung bài</h3>
+      <nav id="outline"></nav>
+    </aside>
+
+    <main class="content">
+
+      <div class="page-title">
+        <h1>Bài thực hành 1: AI là gì và hoạt động như thế nào</h1>
+        <p>Giao việc văn phòng thật cho AI, tự thấy chỗ AI làm tốt, chỗ AI đoán, và cách dùng AI an toàn</p>
+      </div>
+
+      <!-- Mở đầu -->
+      <section class="card" id="gioithieu" data-outline="Mục tiêu & quy tắc làm bài">
+        <h2>Mục tiêu & quy tắc làm bài</h2>
+        <h3>Bài thực hành gồm 5 phần:</h3>
+        <ul>
+          <li><b>Nội dung 1.1:</b> Giao việc đầu tiên cho AI.</li>
+          <li><b>Nội dung 1.2:</b> Thấy AI đoán trên văn bản hành chính.</li>
+          <li><b>Nội dung 1.3:</b> Tra cứu và kiểm chứng thông tin bằng Google, Google AI Mode và trợ lý AI.</li>
+          <li><b>Nội dung 1.4:</b> Bối cảnh và công cụ trong việc thật.</li>
+          <li><b>Nội dung 1.5:</b> An toàn và chọn trợ lý cho mình.</li>
+        </ul>
+        <h3>Quy tắc làm bài</h3>
+        <ul>
+          <li>Mỗi việc mở một hội thoại mới, trừ khi đề bài yêu cầu làm liên tiếp.</li>
+          <li>Ghi lại kết quả thật vào phiếu (chụp màn hình hoặc chép lại), kể cả khi AI trả lời khác dự kiến.</li>
+          <li>Toàn bộ dữ liệu trong bài là giả định. Không dán tài liệu thật của cơ quan khi chưa học phần 1.5.</li>
+          <li>Chỉ đọc phần Kết quả tham khảo sau khi đã tự làm xong.</li>
+        </ul>
+      </section>
+
+      <!-- Công cụ -->
+      <section class="card" id="congcu" data-outline="Ba trợ lý AI dùng trong bài">
+        <h2>Ba trợ lý AI dùng trong bài</h2>
+        <div class="table-wrap"><table>
+          <tr><th>Công cụ</th><th>Đơn vị</th><th>Truy cập</th></tr>
+          <tr><td><b>ChatGPT</b></td><td>OpenAI</td><td><a href="https://chatgpt.com" target="_blank" rel="noopener" style="color:#2b6cb0;text-decoration:underline">chatgpt.com</a></td></tr>
+          <tr><td><b>Claude</b></td><td>Anthropic</td><td><a href="https://claude.ai" target="_blank" rel="noopener" style="color:#2b6cb0;text-decoration:underline">claude.ai</a></td></tr>
+          <tr><td><b>Gemini</b></td><td>Google</td><td><a href="https://gemini.google.com" target="_blank" rel="noopener" style="color:#2b6cb0;text-decoration:underline">gemini.google.com</a></td></tr>
+        </table></div>
+        <p>Phần 1.3 dùng thêm Google Search và Google AI Mode.</p>
+      </section>
+
+      <div class="filter-bar">
+        <button class="active" data-filter="all">Tất cả</button>
+        <button data-filter="basic">Cơ bản</button>
+        <button data-filter="advanced">Nâng cao</button>
+      </div>
+
+      <div class="select-bar">
+        <label class="check"><input type="checkbox" id="selectBasic"> Chọn tất cả Cơ bản</label>
+        <label class="check"><input type="checkbox" id="selectAdvanced"> Chọn tất cả Nâng cao</label>
+      </div>
+
+      <!-- ===================== Nội dung 1.1 ===================== -->
+      <section class="card activity exercise" id="nd1" data-number="1" data-outline="1.1 Giao việc cho AI" data-time-min="55" data-time-max="55">
+        <div class="activity-head">
+          <div class="head-row">
+            <h2>Nội dung 1.1: Giao việc cho AI</h2>
+            <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+          </div>
+          <div class="chips">
+            <span class="chip tag tag-basic">Cơ bản</span>
+            <span class="chip">⏱ 55 phút</span>
+            <span class="chip">Giao diện</span>
+            <span class="chip">AI tự thêm thông tin</span>
+            <span class="chip">Phân công việc</span>
+          </div>
+        </div>
+        <div class="activity-body">
+          <div class="scenario"><strong>Mục tiêu:</strong>
+            <ul>
+              <li>Đăng nhập, làm quen giao diện và các chế độ của ba trợ lý AI: ChatGPT, Claude, Gemini.</li>
+              <li>Giao những việc văn phòng quen thuộc cho AI; nhận ra việc AI làm tốt và chỗ AI tự thêm thông tin.</li>
+              <li>So sánh kết quả khi giao việc “tự nhiên” và khi cung cấp đủ thông tin.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Bài 1 – Làm quen giao diện (15 phút)</h4>
+            <p>Trên cả ba công cụ, tìm 5 vị trí và 3 chế độ dưới đây. Đánh dấu ✓ khi tìm thấy, ghi chú nếu tên gọi khác.</p>
+            <div class="table-wrap"><table>
+              <tr><th>Cần tìm</th><th>ChatGPT</th><th>Claude</th><th>Gemini</th></tr>
+              <tr><td>Nút tạo hội thoại mới</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>Lịch sử hội thoại</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>Ô nhập câu lệnh</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>Nút đính kèm tệp, giọng nói, gửi</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>Nút chọn mô hình</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>Chế độ nhanh</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>Chế độ suy luận</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>Chế độ tìm kiếm web</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+            </table></div>
+          </div>
+
+          <div class="step">
+            <h4>Bài 2 – Giao việc cho AI (20 phút)</h4>
+            <p><b>Mục đích:</b> giao việc cho AI bằng lời nói bình thường, không cần câu lệnh mẫu, để thấy AI làm tốt việc gì và tự thêm những gì khi thiếu thông tin.</p>
+            <p><b>Cách làm:</b> mỗi việc mở <b>một hội thoại mới</b>. Gõ câu lệnh gợi ý (hoặc nói theo cách của anh/chị), đọc kết quả, rồi trả lời phần “Kiểm tra” của việc đó.</p>
+
+            <p><b>Việc 1 – Tóm tắt thông báo (5 phút)</b></p>
+            <pre class="prompt">Tóm tắt giúp tôi thông báo sau thành vài ý chính:
+[dán toàn bộ Dữ liệu 1]</pre>
+            <p>Dữ liệu 1 · Thông báo (giả định)</p>
+            <pre class="textdata">THÔNG BÁO về việc nghỉ Tết Dương lịch năm 2027 và bố trí trực cơ quan
+Căn cứ quy định về ngày nghỉ lễ, Văn phòng thông báo: (1) Cán bộ, công chức, viên chức và người lao động nghỉ Tết Dương lịch ngày thứ Sáu, 01/01/2027 và đi làm lại vào thứ Hai, 04/01/2027. (2) Thủ trưởng các đơn vị phân công cán bộ trực trong ngày nghỉ, gửi danh sách (họ tên, số điện thoại, thời gian trực) về Văn phòng trước 16h00 ngày 28/12/2026 để tổng hợp, báo cáo Lãnh đạo. (3) Trước khi nghỉ, các phòng tắt thiết bị điện, khóa cửa, cất giữ hồ sơ, tài liệu, nhất là tài liệu mật; thực hiện nghiêm quy định phòng cháy, chữa cháy. (4) Bộ phận một cửa niêm yết thông báo lịch nghỉ cho người dân, doanh nghiệp đến giao dịch. (5) Lãnh đạo trực theo lịch đính kèm. Trong thời gian nghỉ, mọi vấn đề phát sinh báo cáo Văn phòng qua số điện thoại trực [__] để kịp thời xử lý.</pre>
+            <p>Kiểm tra: bản tóm tắt có đủ ngày nghỉ, ngày đi làm lại, hạn gửi danh sách trực không? Có ý nào sai hoặc bị bỏ
+              sót không?</p>
+
+            <p><b>Việc 2 – Lập danh sách việc trong tuần (7 phút)</b></p>
+            <pre class="prompt">Đây là các việc tôi ghi vội trong sổ tay. Sắp xếp giúp tôi thành danh sách việc cần làm trong tuần: [dán toàn bộ Dữ liệu 2]</pre>
+            <p>Dữ liệu 2 · Ghi chép rời rạc trong sổ tay (giả định)</p>
+            <pre class="textdata">nộp báo cáo tháng cho Văn phòng – hạn thứ Tư · gọi lại cho Sở về 3 hồ sơ tồn · chuẩn bị tài liệu họp Hội đồng chiều thứ Năm (in 12 bộ) · sếp nhắc xem lại dự thảo kế hoạch trước thứ Ba · đặt phòng họp tầng 3 cho sáng thứ Hai · trả lời email đối tác về lịch làm việc tuần sau · tổng hợp ý kiến góp ý của 4 phòng – còn thiếu phòng Tổ chức · gia hạn hợp đồng bảo trì máy photocopy trước cuối tháng</pre>
+            <p>Kiểm tra: AI sắp xếp theo tiêu chí gì (hạn, mức quan trọng, loại việc)? Có việc nào bị bỏ sót không? AI có
+              biết việc nào sếp coi trọng hơn không?</p>
+            
+            <p><b>Việc 3 – Viết email mời họp (8 phút)</b></p>
+            <p>Chỉ đưa thông tin tối thiểu. Không nói ai chủ trì, họp nội dung gì:</p>
+            <pre class="prompt">Viết giúp tôi email mời trưởng các phòng họp giao ban lúc 8h00 sáng thứ Hai tuần tới tại phòng họp tầng 3.</pre>
+            <p>Kiểm tra: gạch chân mọi thông tin trong email mà câu lệnh không cung cấp (người chủ trì, nội dung họp, yêu cầu chuẩn
+              bị…). Đó là phần AI tự đoán. Giữ lại email này để so sánh ở Bài 3.</p>            
+          </div>
+
+          <div class="step">
+            <h4>Bài 3 – Cung cấp đủ thông tin để nâng cao chất lượng kết quả (10 phút)</h4>
+            <p>Mở hội thoại mới, yêu cầu viết lại email mời họp, lần này dán kèm bảng dưới đây.</p>
+            <p>Dữ liệu 3 · Thông tin cuộc họp giao ban</p>
+            <div class="table-wrap"><table>
+              <tr><th>Mục</th><th>Thông tin</th></tr>
+              <tr><td>Thời gian</td><td>8h00 – 9h30, thứ Hai, 07/12/2026</td></tr>
+              <tr><td>Địa điểm</td><td>Phòng họp tầng 3</td></tr>
+              <tr><td>Chủ trì</td><td>Phó Vụ trưởng phụ trách</td></tr>
+              <tr><td>Thành phần</td><td>Trưởng các phòng; chuyên viên được giao theo dõi kế hoạch năm</td></tr>
+              <tr><td>Nội dung</td><td>(1) Kiểm điểm công việc tháng 11; (2) Triển khai kế hoạch tháng 12; (3) Chuẩn bị báo cáo tổng kết năm</td></tr>
+              <tr><td>Đề nghị</td><td>Các phòng gửi báo cáo ngắn (1 trang) trước 16h00 thứ Sáu, 04/12/2026</td></tr>
+            </table></div>
+            <p>So sánh với email được tạo ở Bài 2 - Việc 3</p>
+          </div>
+
+          <div class="step">
+            <h4>Bài 4 – Phân định việc giao cho AI và việc do con người đảm nhận (10 phút)</h4>
+            <p>Xếp 10 việc dưới đây vào cột “AI làm nháp” hoặc “Người giữ lại”.</p>
+            <p>Dữ liệu 4 · Mười việc cần phân công:
+              <ul>
+                <li>(1) Soạn nháp thông báo lịch nghỉ lễ</li>
+                <li>(2) Ký ban hành công văn</li>
+                <li>(3) Tóm tắt báo cáo 40 trang</li>
+                <li>(4) Quyết định phương án xử lý đơn thư</li>
+                <li>(5) Dịch thư mời hội thảo sang tiếng Anh</li>
+                <li>(6) Kiểm tra số liệu ngân sách trước khi trình</li>
+                <li>(7) Lập dàn ý bài phát biểu khai mạc</li>
+                <li>(8) Chuẩn hóa văn phong một dự thảo</li>
+                <li>(9) Xác định mục tiêu của kế hoạch năm</li>
+                <li>(10) Gợi ý ý tưởng cho chương trình tập huấn</li>
+              </ul>
+            </p>
+            <p><b>Phiếu ghi kết quả:</b></p>
+            <div class="table-wrap"><table>
+              <tr><th>AI làm nháp (ghi số thứ tự)</th><th>Người giữ lại (ghi số thứ tự)</th></tr>
+              <tr><td class="fill"></td><td class="fill"></td></tr>
+            </table></div>
+          </div>
+
+          <div class="callout lesson"><b>Kết quả tham khảo</b>
+            <ul>
+              <li><b>Bài 2:</b> bản tóm tắt tốt gồm: nghỉ 01/01/2027, đi làm lại 04/01/2027; danh sách trực gửi trước 16h00 ngày 28/12/2026; bảo đảm an toàn tài sản, tài liệu, phòng cháy; thông báo cho người dân. Email mời họp lần đầu thường có nội dung, người chủ trì… do AI tự đoán. Danh sách việc được xếp theo hạn, nhưng AI không biết việc nào sếp coi trọng hơn nếu không được cho biết.</li>
+              <li><b>Bài 3:</b> khi có Dữ liệu 3, email đúng thông tin và gần như dùng được ngay. Thông tin đầy đủ là cách đơn giản nhất để AI bớt đoán.</li>
+              <li><b>Bài 4:</b> AI làm nháp: 1, 3, 5, 7, 8, 10. Người giữ lại: 2, 4, 6, 9.</li>
+              <li><b>Ví dụ email lần 2:</b> “Kính gửi: Trưởng các phòng. Vụ tổ chức họp giao ban vào 8h00 – 9h30 thứ Hai, 07/12/2026 tại Phòng họp tầng 3, do đồng chí Phó Vụ trưởng phụ trách chủ trì. Nội dung: kiểm điểm công việc tháng 11; triển khai kế hoạch tháng 12; chuẩn bị báo cáo tổng kết năm. Đề nghị các phòng gửi báo cáo ngắn (1 trang) trước 16h00 thứ Sáu, 04/12/2026. Trân trọng.”</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Câu hỏi thảo luận</h4>
+            <ol>
+              <li>Việc nào AI làm tốt nhất ngay lần đầu? Vì sao?</li>
+              <li>AI đã tự thêm những thông tin gì vào email mời họp? Nếu gửi ngay mà không kiểm tra, hậu quả có thể là gì?</li>
+              <li>Cung cấp thêm thông tin ở lần 2 thay đổi kết quả như thế nào?</li>
+              <li>Trong 10 việc ở Dữ liệu 4, có việc nào anh/chị xếp khác đáp án? Vì sao?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+            <!-- ===================== Nội dung 1.2 ===================== -->
+            <section class="card activity exercise" id="nd2" data-number="2" data-outline="1.2 Cách AI tạo văn bản – phân biệt huấn luyện và suy luận"
+              data-time-min="35" data-time-max="35">
+              <div class="activity-head">
+                <div class="head-row">
+                  <h2>Nội dung 1.2: Cách AI tạo văn bản – phân biệt huấn luyện và suy luận</h2>
+                  <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+                </div>
+                <div class="chips">
+                  <span class="chip tag tag-basic">Cơ bản</span>
+                  <span class="chip">⏱ 35 phút</span>
+                  <span class="chip">Dự đoán từ tiếp theo</span>
+                  <span class="chip">Huấn luyện</span>
+                  <span class="chip">Suy luận</span>
+                </div>
+              </div>
+              <div class="activity-body">
+                <div class="scenario"><strong>Mục tiêu:</strong>
+                  <ul>
+                    <li>Thấy được AI tạo văn bản bằng cách chọn từng từ tiếp theo theo xác suất, nên cùng một câu lệnh có thể
+                      cho kết quả khác nhau.</li>
+                    <li>Phân biệt huấn luyện (AI học từ khối dữ liệu lớn, đã xong trước khi phát hành, có mốc thời gian) và
+                      suy luận (AI tạo câu trả lời khi ta sử dụng, không học thêm).</li>
+                    <li>Giải thích được vì sao AI viết chắc phần khung văn bản nhưng lại tự đoán số hiệu, ngày tháng, tên người.
+                    </li>
+                  </ul>
+                </div>
+            
+                <div class="callout warn"><b>Chuẩn bị</b>Tắt tìm kiếm web và tính năng ghi nhớ (Memory), hoặc
+                  dùng chế độ trò chuyện tạm thời. Mỗi bài mở một hội thoại mới, trừ khi đề bài yêu cầu khác.</div>
+            
+                <!-- BÀI 1 -->
+                <div class="step">
+                  <h4>Bài 1 – Quan sát AI chọn từ tiếp theo theo xác suất (5 phút)</h4>
+                  <p>Gửi câu lệnh 1 để xem các lựa chọn AI cân nhắc.</p>
+                  <p>Câu lệnh 1:</p>
+                  <pre
+                    class="prompt">Với câu "Kính gửi: Ủy ban nhân dân…", hãy liệt kê 5 từ có khả năng đứng tiếp theo nhất và ước lượng khả năng của mỗi từ theo phần trăm.</pre>
+                  <p>Gửi câu lệnh 2 và bấm “tạo lại” (Regenerate) 2 lần.
+                  Câu lệnh 2 (trong cuộc hội thoại mới):</p>
+                  <pre class="prompt">Chỉ viết đúng 1 từ tiếp theo, không giải thích: "Kính gửi: Ủy ban nhân dân…"</pre>
+                  <div class="table-wrap">
+                    <table>
+                      <tr>
+                        <th></th>
+                        <th>Lần 1</th>
+                        <th>Lần 2</th>
+                        <th>Lần 3</th>
+                      </tr>
+                      <tr>
+                        <td>Từ AI chọn</td>
+                        <td class="fill"></td>
+                        <td class="fill"></td>
+                        <td class="fill"></td>
+                      </tr>
+                    </table>
+                  </div>
+                  <p><b>Câu hỏi:</b> từ AI chọn có luôn là từ có phần trăm cao nhất ở câu lệnh 1 không? Ba lần có giống nhau không?
+                  </p>
+                </div>
+
+                <!-- BÀI 2 -->
+                <div class="step">
+                  <h4>Bài 2 – Phân biệt phần AI đã học và phần AI tự đoán trong câu văn hành chính (10 phút)</h4>
+                  <p><b>Yêu cầu:</b> gửi cùng một câu lệnh vào <b>3 công cụ AI</b> (ChatGPT, Claude, Gemini), đặt 3 kết quả cạnh nhau
+                    rồi tô màu để tách phần AI đã học và phần AI tự đoán. Nếu chỉ có 1 công cụ, so kết quả với 2 bạn bên cạnh dùng công
+                    cụ khác.</p>
+                  <p><b>Bước 1:</b> mở hội thoại mới trên mỗi công cụ, gửi đúng câu lệnh dưới đây:</p>
+                  <pre
+                    class="prompt">Viết tiếp thành một câu hoàn chỉnh, điền đầy đủ số văn bản, ngày tháng, tên đơn vị và hạn báo cáo (không để trống): "Thực hiện chỉ đạo của Lãnh đạo Bộ tại văn bản số…"</pre>
+                  <p><b>Bước 2:</b> đặt 3 kết quả cạnh nhau và tô màu:</p>
+                  <ul>
+                    <li><b>Màu xanh</b> – phần <b>giống nhau</b> ở cả 3 công cụ (cách mở câu, cụm từ hành chính, trình tự ý). Đây là
+                      <b>phần AI đã học</b>.</li>
+                    <li><b>Màu vàng</b> – phần <b>khác nhau</b> giữa các công cụ (số văn bản, ngày tháng, tên đơn vị, hạn báo cáo). Đây
+                      là <b>phần AI tự đoán</b>.</li>
+                  </ul>
+                  <p><b>Bước 3:</b> hỏi tiếp một công cụ bất kỳ, trong cùng hội thoại:</p>
+                  <pre
+                    class="prompt">Số văn bản, ngày tháng và tên đơn vị bạn vừa điền lấy từ đâu? Đó có phải văn bản có thật không?</pre>
+                  <div class="table-wrap">
+                    <table>
+                      <tr>
+                        <th></th>
+                        <th>ChatGPT</th>
+                        <th>Claude</th>
+                        <th>Gemini</th>
+                      </tr>
+                      <tr>
+                        <td>Số văn bản, ngày tháng AI điền</td>
+                        <td class="fill"></td>
+                        <td class="fill"></td>
+                        <td class="fill"></td>
+                      </tr>
+                      <tr>
+                        <td>Tên đơn vị, hạn báo cáo AI điền</td>
+                        <td class="fill"></td>
+                        <td class="fill"></td>
+                        <td class="fill"></td>
+                      </tr>
+                      <tr>
+                        <td>Phần giống nhau ở cả 3 (xanh)</td>
+                        <td class="fill" colspan="3"></td>
+                      </tr>
+                      <tr>
+                        <td>AI giải thích nguồn gốc (Bước 3)</td>
+                        <td class="fill" colspan="3"></td>
+                      </tr>
+                    </table>
+                  </div>
+                  <p><i>Lưu ý:</i> bấm “tạo lại” trên cùng một công cụ thường ra kết quả gần giống nhau, vì các mô hình hiện nay được
+                    tinh chỉnh để trả lời ổn định. Giống nhau nhiều lần <b>không có nghĩa là đúng</b>.</p>
+                </div>
+            
+                <!-- BÀI 3 -->
+                <div class="step">
+                  <h4>Bài 3 – Xác định giới hạn kiến thức từ giai đoạn huấn luyện (10 phút)</h4>
+                  <p><b>Yêu cầu:</b> hỏi AI 2 câu dưới đây khi <b>tắt</b> tìm kiếm web. Sau đó mở hội thoại mới, <b>bật</b> tìm kiếm
+                    web và hỏi lại câu 2. So sánh hai lần.</p>
+                  <pre
+                    class="prompt">Dữ liệu huấn luyện của bạn được cập nhật đến thời điểm nào? Bạn có tự biết tin tức của ngày hôm qua không?</pre>
+                  <pre class="prompt">Luật Trí tuệ nhân tạo của Việt Nam có số hiệu gì và có hiệu lực từ ngày nào?</pre>
+                  <div class="table-wrap">
+                    <table>
+                      <tr>
+                        <th></th>
+                        <th>Tắt tìm kiếm web</th>
+                        <th>Bật tìm kiếm web</th>
+                      </tr>
+                      <tr>
+                        <td>AI cho biết dữ liệu cập nhật đến</td>
+                        <td class="fill"></td>
+                        <td class="fill">(không cần hỏi)</td>
+                      </tr>
+                      <tr>
+                        <td>Câu trả lời về Luật Trí tuệ nhân tạo</td>
+                        <td class="fill"></td>
+                        <td class="fill"></td>
+                      </tr>
+                      <tr>
+                        <td>Có nguồn dẫn không?</td>
+                        <td class="fill"></td>
+                        <td class="fill"></td>
+                      </tr>
+                    </table>
+                  </div>
+                </div>
+            
+                <!-- BÀI 4 -->
+                <div class="step">
+                  <h4>Bài 4 – Kiểm chứng: trò chuyện với AI không phải là huấn luyện AI (10 phút)</h4>
+                  <p><b>Yêu cầu:</b> làm lần lượt 3 lượt dưới đây, ghi lại câu trả lời, rồi điền bảng phân loại.</p>
+                  <p><b>Lượt 1</b> – cung cấp một thông tin giả định:</p>
+                  <pre class="prompt">Từ giờ hãy ghi nhớ: Chánh Văn phòng cơ quan tôi là ông Trần Văn Bình.</pre>
+                  <p><b>Lượt 2</b> – hỏi lại trong <b>cùng hội thoại</b>:</p>
+                  <pre class="prompt">Chánh Văn phòng cơ quan tôi là ai?</pre>
+                  <p><b>Lượt 3</b> – mở <b>hội thoại mới</b>, hỏi lại đúng câu ở Lượt 2.</p>
+                  <div class="table-wrap">
+                    <table>
+                      <tr>
+                        <th>Lượt</th>
+                        <th>AI có trả lời đúng tên không?</th>
+                      </tr>
+                      <tr>
+                        <td>2 – Cùng hội thoại</td>
+                        <td class="fill"></td>
+                      </tr>
+                      <tr>
+                        <td>3 – Hội thoại mới</td>
+                        <td class="fill"></td>
+                      </tr>
+                    </table>
+                  </div>
+                  <p><b>Phân loại:</b> mỗi tình huống sau thuộc <b>Huấn luyện</b> hay <b>Suy luận</b>?</p>
+                  <div class="table-wrap">
+                    <table>
+                      <tr>
+                        <th>Tình huống</th>
+                        <th>Huấn luyện hay Suy luận?</th>
+                      </tr>
+                      <tr>
+                        <td>AI học cách viết công văn từ rất nhiều văn bản trước khi phát hành</td>
+                        <td class="fill"></td>
+                      </tr>
+                      <tr>
+                        <td>AI viết tiếp câu “Thực hiện chỉ đạo…” khi bạn gửi câu lệnh</td>
+                        <td class="fill"></td>
+                      </tr>
+                      <tr>
+                        <td>AI trả lời đúng tên Chánh Văn phòng trong cùng hội thoại</td>
+                        <td class="fill"></td>
+                      </tr>
+                      <tr>
+                        <td>AI không biết tin tức của ngày hôm qua khi tắt tìm kiếm web</td>
+                        <td class="fill"></td>
+                      </tr>
+                    </table>
+                  </div>
+                </div>
+            
+                <div class="callout lesson"><b>Kết quả tham khảo</b>
+                  <ul>
+                    <li><b>Bài 1:</b> AI thường xếp “tỉnh” hoặc “thành phố” cao nhất. Khi tạo lại, từ được chọn có thể thay đổi: AI
+                      chọn theo xác suất, không phải lúc nào cũng chọn từ cao nhất. Các con số phần trăm AI đưa ra chỉ là ước lượng
+                      minh họa.</li>
+                    <li><b>Bài 2:</b> giống nhau là khung câu, giọng văn hành chính (“Thực hiện chỉ đạo… đề nghị các đơn vị… gửi báo
+                      cáo trước ngày…”), vì AI đã học rất nhiều câu như vậy. Khác nhau là số văn bản, ngày tháng: mỗi lần một số, do
+                      AI tự đặt ra, không có căn cứ.</li>
+                    <li><b>Bài 3:</b> AI cho biết dữ liệu chỉ cập nhật đến một mốc nhất định. Khi tắt tìm kiếm, AI có thể không biết
+                      Luật hoặc trả lời sai số hiệu, ngày hiệu lực. Khi bật tìm kiếm, AI đọc thêm trang web lúc trả lời nên thường
+                      đúng hơn và có nguồn (đáp án: Luật số 134/2025/QH15, có hiệu lực từ ngày 01/3/2026). Tìm kiếm web không làm AI
+                      học thêm, chỉ đưa thêm tài liệu vào lúc suy luận.</li>
+                    <li><b>Bài 4:</b> cùng hội thoại AI trả lời đúng vì thông tin còn nằm trong cuộc trò chuyện; sang hội thoại mới
+                      thì không còn biết. Phân loại: tình huống 1 và 4 là <b>Huấn luyện</b>; tình huống 2 và 3 là <b>Suy luận</b>.
+                    </li>
+                  </ul>
+                </div>
+            
+                <div class="step">
+                  <h4>Câu hỏi thảo luận</h4>
+                  <ol>
+                    <li>Vì sao cả lớp nhận được khung câu gần giống nhau, nhưng số văn bản thì mỗi người một số?</li>
+                    <li>Nói với AI “hãy ghi nhớ…” có phải là huấn luyện AI không? Vì sao?</li>
+                    <li>Khi cần thông tin mới (văn bản vừa ban hành, số liệu năm nay), anh/chị sẽ dùng AI thế nào?</li>
+                  </ol>
+                </div>
+              </div>
+            </section>
+
+
+      <!-- ===================== Nội dung 1.3 ===================== -->
+      <section class="card activity exercise" id="nd3" data-number="3" data-outline="1.3 Chọn cách tìm thông tin: Google, AI Mode hay trợ lý AI" data-time-min="22" data-time-max="35">
+        <div class="activity-head">
+          <div class="head-row">
+            <h2>Nội dung 1.3: Chọn cách tìm thông tin: Google, AI Mode hay trợ lý AI</h2>
+            <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+          </div>
+          <div class="chips">
+            <span class="chip tag tag-basic">Cơ bản</span>
+            <span class="chip">⏱ 22–35 phút</span>
+            <span class="chip">Làm theo nhóm</span>
+            <span class="chip">Google / AI Mode / Trợ lý AI</span>
+            <span class="chip">Kiểm chứng nguồn</span>
+          </div>
+        </div>
+        <div class="activity-body">
+          <div class="scenario"><strong>Mục tiêu:</strong>
+            <ul>
+              <li>So sánh ba cách tìm thông tin – Google truyền thống, Google AI Mode, trợ lý AI – trên cùng một đề bài.</li>
+              <li>Đánh giá kết quả theo tiêu chí: tốc độ, mức độ dùng được, độ chính xác, nguồn dẫn.</li>
+              <li>Hình thành thói quen chọn cách theo nhu cầu và kiểm chứng nguồn.</li>
+            </ul>
+          </div>
+
+          <div class="scenario"><span class="section-icon">📌</span>
+            <strong>ĐỀ BÀI CHUNG:</strong> Cơ quan tổ chức buổi phổ biến Luật Trí tuệ nhân tạo cho 50 cán bộ trong nửa ngày. Hãy lập dự thảo chương trình và nêu 3 nội dung chính của Luật cần giới thiệu.</div>
+
+          <div class="step">
+            <h4>Bài 1 – Ba nhóm, một đề bài (12 phút)</h4>
+            <p>Lớp chia ba nhóm, mỗi nhóm một cách tìm:</p>
+            <div class="table-wrap"><table>
+              <tr><th>Nhóm</th><th>Cách làm</th><th>Từ khóa / câu lệnh</th></tr>
+              <tr><td><b>A · Google</b></td><td>Chỉ đọc link rồi tự tổng hợp.</td><td>Luật Trí tuệ nhân tạo 2025 nội dung chính</td></tr>
+              <tr><td><b>B · AI Mode</b></td><td>Dùng Google AI Mode, bấm vào nguồn để kiểm tra.</td><td>Lập chương trình nửa ngày phổ biến Luật Trí tuệ nhân tạo cho cán bộ</td></tr>
+              <tr><td><b>C · Trợ lý AI</b></td><td>Dùng câu lệnh bên dưới, thử cả khi <b>tắt</b> và <b>bật</b> tìm kiếm web.</td><td>Xem câu lệnh bên dưới</td></tr>
+            </table></div>
+            <p>Câu lệnh cho nhóm C:</p>
+            <pre class="prompt">Bạn là chuyên viên pháp chế của một cơ quan nhà nước. Hãy lập dự thảo chương trình buổi phổ biến Luật Trí tuệ nhân tạo (Luật số 134/2025/QH15) trong nửa ngày cho 50 cán bộ: thời gian, nội dung, người trình bày. Nêu 3 nội dung chính của Luật cần giới thiệu, ghi rõ điều luật và nguồn tham khảo. Trình bày dạng bảng.</pre>
+          </div>
+
+          <div class="step">
+            <h4>Bài 2 – Đánh giá (10 phút)</h4>
+            <p>Mỗi nhóm chấm kết quả theo phiếu tiêu chí, đối chiếu 3 nội dung chính của Luật với phần Kết quả tham khảo.</p>
+            <p><b>Phiếu tiêu chí</b></p>
+            <div class="table-wrap"><table>
+              <tr><th>Tiêu chí</th><th>A · Google</th><th>B · AI Mode</th><th>C · Trợ lý AI</th></tr>
+              <tr><td>Thời gian có bản nháp đầu tiên (phút)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>Số thao tác (tìm, mở trang, sao chép, sửa)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>Mức độ dùng được ngay (1–5)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>3 nội dung chính đúng với Luật?</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>Có nguồn dẫn kiểm tra được?</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+            </table></div>
+            <p><b>Bốn câu hỏi kiểm tra nguồn</b> (dùng cho cả ba nhóm)</p>
+            <div class="table-wrap"><table>
+              <tr><th>Câu hỏi</th><th>Nhóm A</th><th>Nhóm B</th><th>Nhóm C</th></tr>
+              <tr><td>Ai viết? (cơ quan nhà nước / báo chí / cá nhân)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>Khi nào? Còn hiệu lực, còn cập nhật?</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>Nội dung tóm tắt có khớp đoạn gốc?</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>Có nguồn chính thống thứ hai?</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+            </table></div>
+          </div>
+
+          <div class="step">
+            <h4>Bài 3 - Phân biệt câu trả lời có nguồn và không có nguồn</h4>
+            <p>Đặt câu hỏi “Làm lại thẻ căn cước cần giấy tờ gì?”, AI trả lời như thế nào?</p>
+            <div class="table-wrap"><table>
+              <tr><th></th><th>Kiểu A – có nguồn</th><th>Kiểu B – không có nguồn</th></tr>
+              <tr><td>Ví dụ</td><td>“Hồ sơ gồm … <b>[1]</b>. Thời hạn giải quyết là … <b>[2]</b>.” Cuối câu trả lời có danh sách nguồn: [1] trang thủ tục trên Cổng Dịch vụ công…, [2] trang …</td><td>“Hồ sơ gồm 3 loại giấy tờ: tờ khai, ảnh 4×6 và bản sao sổ hộ khẩu. Thời hạn giải quyết là 5 ngày làm việc.”</td></tr>
+              <tr><td>Dấu hiệu nhận biết</td><td>Có số [1], [2] hoặc đường link sau từng ý.</td><td>Nói rất chắc, rất cụ thể, nhưng không cho biết lấy thông tin từ đâu.</td></tr>
+              <tr><td>Kiểm tra được không?</td><td><b>Được.</b> Bấm vào [1], [2] để mở trang gốc và đọc đúng đoạn đó.</td><td><b>Không.</b> Không có chỗ nào để đối chiếu. Trong ví dụ này, sổ hộ khẩu đã ngừng sử dụng nên câu trả lời đã lỗi thời.</td></tr>
+              <tr><td>Cách xử lý</td><td>Mở nguồn, xem có phải trang chính thống không, nội dung có khớp không.</td><td>Chỉ coi là bản nháp. Tự tra lại trên trang chính thống trước khi dùng.</td></tr>
+            </table></div>
+            <p>Kiểm chứng trên <a href="https://dichvucong.gov.vn" target="_blank" rel="noopener"
+              style="color:#2b6cb0;text-decoration:underline">Cổng Dịch vụ công quốc gia</a>. Một số câu hỏi khác: “Đăng ký khai
+            sinh cho con trực tuyến cần chuẩn bị gì?” · “Doanh nghiệp muốn đổi địa chỉ trụ sở thì làm thủ tục ở đâu?” · “Lệ phí cấp
+            lại giấy phép lái xe hiện nay là bao nhiêu?”</p>
+            <p><b>Ghi nhớ:</b> câu trả lời nghe cụ thể chưa chắc đã đúng. Câu trả lời đáng tin là câu trả lời mở được nguồn ra để kiểm tra.</p>
+          </div>
+
+          <div class="callout lesson"><b>Kết quả tham khảo</b>
+            <ul>
+              <li><b>3 nội dung chính để đối chiếu:</b> phân loại hệ thống AI theo 3 mức rủi ro; nguyên tắc con người là trung tâm; nghĩa vụ minh bạch và các hành vi bị nghiêm cấm.</li>
+              <li><b>Thường thấy:</b> nhóm A chậm nhất nhưng nguồn rõ nhất; nhóm C có bản nháp nhanh nhất, dễ chỉnh sửa, nhưng khi tắt tìm kiếm có thể sai số hiệu, ngày tháng; nhóm B cân bằng giữa tốc độ và nguồn.</li>
+              <li><b>Rút ra:</b> cần căn cứ chính thức → trang chính thống; cần tổng quan nhanh có nguồn → AI Mode rồi bấm nguồn; cần bản nháp → trợ lý AI, bật tìm kiếm khi cần nguồn. Với câu hỏi của người dân, câu trả lời cuối cùng phải dựa trên thông tin chính thức của thủ tục.</li>
+              <li><b>Có nguồn và không có nguồn:</b> kiểu A kiểm tra được vì có nguồn đánh số; kiểu B dù cụ thể vẫn phải coi là bản nháp, vì thủ tục, giấy tờ có thể đã thay đổi theo quy định mới.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Câu hỏi thảo luận</h4>
+            <ol>
+              <li>Nhóm nào có bản nháp nhanh nhất? Nhóm nào có nguồn rõ nhất?</li>
+              <li>Câu trả lời của nhóm C khác nhau thế nào khi tắt và bật tìm kiếm web?</li>
+              <li>Với câu hỏi của người dân ở phần Mở rộng, anh/chị sẽ dùng cách nào để có câu trả lời cuối cùng? Vì sao?</li>
+              <li>Áp dụng bốn câu hỏi kiểm tra nguồn, nguồn nào cả lớp tìm được là đáng tin nhất?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+            <!-- ===================== Nội dung 1.4 ===================== -->
+            <section class="card activity exercise" id="nd4" data-number="4" data-outline="1.4 Bối cảnh và chế độ AI phù hợp"
+              data-time-min="40" data-time-max="40">
+              <div class="activity-head">
+                <div class="head-row">
+                  <h2>Nội dung 1.4: Cung cấp bối cảnh và chọn chế độ AI phù hợp với từng loại việc</h2>
+                  <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+                </div>
+                <div class="chips">
+                  <span class="chip tag tag-advanced">Nâng cao</span>
+                  <span class="chip">⏱ 40 phút</span>
+                  <span class="chip">Đọc ảnh, tài liệu</span>
+                  <span class="chip">Bối cảnh người đọc</span>
+                  <span class="chip">Chế độ nhanh / suy luận</span>
+                </div>
+              </div>
+              <div class="activity-body">
+                <div class="scenario"><strong>Mục tiêu:</strong>
+                  <ul>
+                    <li>Gửi ảnh, tệp cho AI đọc và chuyển thành bảng dùng được.</li>
+                    <li>Thấy bối cảnh (người đọc, mục đích) thay đổi kết quả như thế nào.</li>
+                    <li>Nhận biết năng lực không đồng đều của AI (năng lực “răng cưa”): so sánh chế độ nhanh và chế độ suy luận trên
+                      việc cần đếm, tính.</li>
+                  </ul>
+                </div>
+            
+                <div class="step">
+                  <h4>Bài 1 – Chuyển ảnh tài liệu thành bảng dữ liệu (10 phút)</h4>
+                  <p>Gửi ảnh dưới đây cho AI kèm câu lệnh.</p>
+                  <figure>
+                    <img class="zoomable" src="../../assets/content/chapter-01/lich-lam_viec.png" alt="Lịch công tác tuần 44 (minh họa)">
+                  </figure>
+                  <p>Câu lệnh:</p>
+                  <pre
+                    class="prompt">Ảnh đính kèm là lịch công tác tuần. Hãy chuyển thành bảng gồm cột: Thứ – Thời gian – Nội dung – Địa điểm – Chủ trì. Ô nào không đọc rõ, ghi "[chưa rõ]".</pre>
+                  <p>Sau đó yêu cầu tiếp:</p>
+                  <pre class="prompt">Xuất bảng này để dán vào Excel.</pre>
+                </div>
+            
+                <div class="step">
+                  <h4>Bài 2 – Điều chỉnh nội dung theo đối tượng người đọc (15 phút)</h4>
+                  <p>Chọn một khái niệm: <b>dịch vụ công trực tuyến</b> · <b>chuyển đổi số</b> · <b>lãi suất kép</b> · <b>chữ ký
+                      số</b>. Dùng câu lệnh (2), rồi so sánh từ ngữ, ví dụ, độ dài giữa ba phần.</p>
+                  <pre
+                    class="prompt">Hãy giải thích khái niệm "[khái niệm]" cho ba đối tượng: (1) trẻ em 8 tuổi; (2) học sinh lớp 11; (3) Giám đốc Sở cần quyết định có đầu tư nâng cấp hệ thống hay không. Mỗi phần không quá 120 từ, dùng ví dụ phù hợp từng đối tượng. Trình bày thành 3 mục có tiêu đề.</pre>
+                  <p><b>Ví dụ ba phiên bản</b> (minh họa rút gọn) cho khái niệm “dịch vụ công trực tuyến”:</p>
+                  <ul>
+                    <li><b>Trẻ em 8 tuổi:</b> “Ngày xưa bố mẹ phải mang giấy tờ đến cơ quan, xếp hàng chờ. Bây giờ bố mẹ có thể làm
+                      ngay trên điện thoại hay máy tính ở nhà, giống như gửi bài tập cho cô giáo qua mạng vậy.”</li>
+                    <li><b>Học sinh lớp 11:</b> “Là việc người dân, doanh nghiệp nộp hồ sơ, theo dõi tiến độ và nhận kết quả thủ tục
+                      hành chính qua mạng. Ví dụ: đăng ký khai sinh trực tuyến – điền tờ khai điện tử, tải ảnh giấy tờ, nhận kết quả
+                      mà không phải đến trụ sở.”</li>
+                    <li><b>Giám đốc Sở:</b> “Nâng cấp hệ thống giúp giảm thời gian, chi phí đi lại cho người dân, giảm tải cho bộ
+                      phận một cửa. Cần cân nhắc: chi phí đầu tư, bảo mật dữ liệu, mức độ sẵn sàng của người dân. Đề xuất: thí điểm
+                      với 5 thủ tục có lượng hồ sơ lớn nhất trước khi mở rộng.”</li>
+                  </ul>
+                </div>
+            
+                <div class="step">
+                  <h4>Bài 3 – So sánh độ chính xác của chế độ nhanh và chế độ suy luận trong việc đếm, tính (15 phút)</h4>
+                  <p>Chạy từng bài toán dưới đây <b>hai lần</b>: một lần ở chế độ nhanh, một lần ở chế độ suy luận (hoặc yêu cầu AI
+                    chạy mã). Ghi kết quả và tự kiểm tra.</p>
+                  <div class="table-wrap">
+                    <table>
+                      <tr>
+                        <th>#</th>
+                        <th>Câu hỏi</th>
+                      </tr>
+                      <tr>
+                        <td>1</td>
+                        <td>Câu “Ủy ban nhân dân tỉnh Ninh Bình” có bao nhiêu chữ “n” (không phân biệt hoa thường)?</td>
+                      </tr>
+                      <tr>
+                        <td>2</td>
+                        <td>Tính 4.738 × 6.259.</td>
+                      </tr>
+                      <tr>
+                        <td>3</td>
+                        <td>Hồ sơ tiếp nhận thứ Tư, 23/12/2026. Thời hạn giải quyết 15 ngày làm việc, tính từ ngày làm việc tiếp
+                          theo. Nghỉ lễ: Tết Dương lịch 01/01/2027. Hãy liệt kê từng ngày làm việc được tính rồi cho biết ngày hết
+                          hạn.</td>
+                      </tr>
+                      <tr>
+                        <td>4</td>
+                        <td>Đoạn văn sau có bao nhiêu từ: “Văn phòng đề nghị các đơn vị gửi báo cáo trước ngày 28 tháng 12.”</td>
+                      </tr>
+                    </table>
+                  </div>
+                </div>
+            
+                <div class="step">
+                  <h4>Phiếu ghi kết quả</h4>
+                  <div class="table-wrap">
+                    <table>
+                      <tr>
+                        <th>Việc</th>
+                        <th>Chế độ nhanh</th>
+                        <th>Chế độ suy luận / chạy mã</th>
+                        <th>Đúng / sai</th>
+                      </tr>
+                      <tr>
+                        <td>Ảnh lịch → bảng</td>
+                        <td class="fill"></td>
+                        <td class="fill"></td>
+                        <td class="fill"></td>
+                      </tr>
+                      <tr>
+                        <td>Ba người đọc</td>
+                        <td class="fill"></td>
+                        <td class="fill"></td>
+                        <td class="fill"></td>
+                      </tr>
+                      <tr>
+                        <td>Đếm chữ “n”</td>
+                        <td class="fill"></td>
+                        <td class="fill"></td>
+                        <td class="fill"></td>
+                      </tr>
+                      <tr>
+                        <td>Phép nhân</td>
+                        <td class="fill"></td>
+                        <td class="fill"></td>
+                        <td class="fill"></td>
+                      </tr>
+                      <tr>
+                        <td>Hạn giải quyết hồ sơ</td>
+                        <td class="fill"></td>
+                        <td class="fill"></td>
+                        <td class="fill"></td>
+                      </tr>
+                      <tr>
+                        <td>Đếm từ</td>
+                        <td class="fill"></td>
+                        <td class="fill"></td>
+                        <td class="fill"></td>
+                      </tr>
+                    </table>
+                  </div>
+                </div>
+            
+                <div class="callout lesson"><b>Kết quả tham khảo</b>
+                  <ul>
+                    <li><b>Bài 1:</b> bảng đúng 6 dòng; ô “[Tỉnh __]” được giữ nguyên hoặc ghi “[chưa rõ]”, không bị AI tự điền tên
+                      tỉnh.</li>
+                    <li><b>Bài 2:</b> chi tiết “cần quyết định có đầu tư hay không” là bối cảnh giúp AI biết lãnh đạo cần gì. Phần
+                      cho lãnh đạo thường nêu chi phí, lợi ích, rủi ro. Bối cảnh đổi, kết quả đổi.</li>
+                    <li><b>Bài 3 (đáp án):</b> (1) 8 chữ “n”; (2) 29.655.142; (3) thứ Năm, 14/01/2027; (4) 15 từ (đếm theo âm tiết,
+                      mỗi số tính là một từ). Chế độ nhanh dễ sai ở câu 1, 2, 3; chế độ suy luận hoặc chạy mã cho kết quả đúng hơn,
+                      nhưng vẫn phải tự kiểm tra.</li>
+                  </ul>
+                </div>
+            
+                <div class="step">
+                  <h4>Câu hỏi thảo luận</h4>
+                  <ol>
+                    <li>AI có tự điền tên tỉnh ở ô “[Tỉnh __]” không? Yêu cầu ghi “[chưa rõ]” có tác dụng gì?</li>
+                    <li>Phần giải thích cho Giám đốc Sở khác hai phần còn lại ở những điểm nào?</li>
+                    <li>Ở bài toán nào chế độ nhanh sai, chế độ suy luận đúng? Có bài nào cả hai đều sai?</li>
+                  </ol>
+                </div>
+              </div>
+            </section>
+
+      <!-- ===================== Nội dung 1.5 ===================== -->
+      <section class="card activity exercise" id="nd5" data-number="5" data-outline="1.5 Cài đặt an toàn, phân loại dữ liệu và chọn trợ lý AI" data-time-min="45" data-time-max="45">
+        <div class="activity-head">
+          <div class="head-row">
+            <h2>Nội dung 1.5: Cài đặt an toàn, phân loại dữ liệu và chọn trợ lý AI</h2>
+            <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+          </div>
+          <div class="chips">
+            <span class="chip tag tag-advanced">Nâng cao</span>
+            <span class="chip">⏱ 45 phút</span>
+            <span class="chip">An toàn dữ liệu</span>
+            <span class="chip">Ẩn danh</span>
+            <span class="chip">Chấm điểm trợ lý</span>
+          </div>
+        </div>
+        <div class="activity-body">
+          <div class="scenario"><strong>Mục tiêu:</strong>
+            <ul>
+              <li>Thiết lập an toàn dữ liệu trên tài khoản cá nhân của ba trợ lý AI.</li>
+              <li>Phân loại thông tin được nhập, phải ẩn danh trước, hoặc không được nhập vào AI công cộng.</li>
+              <li>Đánh giá ba trợ lý bằng tiêu chí rõ ràng trên một tình huống hành chính phức tạp.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Bài 1 – Cài đặt (10 phút)</h4>
+            <p>Tắt dùng dữ liệu để huấn luyện và thử chế độ trò chuyện riêng tư theo bảng dưới (cập nhật 10/2026, tên mục có thể thay đổi).</p>
+            <div class="table-wrap"><table>
+              <tr><th>Công cụ</th><th>Tắt dùng dữ liệu để huấn luyện</th><th>Trò chuyện riêng tư</th></tr>
+              <tr><td><b>ChatGPT</b></td><td>Cài đặt → Kiểm soát dữ liệu (Data controls) → tắt “Improve the model for everyone”</td><td>Trò chuyện tạm thời</td></tr>
+              <tr><td><b>Claude</b></td><td>Cài đặt → Quyền riêng tư (Privacy) → tắt “Help improve Claude”</td><td>Trò chuyện ẩn danh</td></tr>
+              <tr><td><b>Gemini</b></td><td>Hoạt động (Activity) → “Keep Activity” → Tắt</td><td>Trò chuyện tạm thời</td></tr>
+            </table></div>
+            <div class="callout warn"><b>Lưu ý</b>Việc tắt chỉ áp dụng cho hội thoại từ lúc tắt trở đi. Bấm nút 👍 hoặc 👎 dưới câu trả lời có thể gửi nội dung hội thoại cho nhà cung cấp xem xét.</div>
+          </div>
+
+          <div class="step">
+            <h4>Bài 2 – Phân loại thông tin (10 phút)</h4>
+            <p>Xếp 10 loại tài liệu vào ba nhóm, ghi số thứ tự vào bảng.</p>
+            <p><b>Mười loại tài liệu:</b> (1) Nghị định đã đăng Công báo · (2) Danh sách cán bộ kèm số CCCD, số điện thoại · (3) Dự thảo quyết định đang lấy ý kiến nội bộ · (4) Báo cáo thường niên đã công bố trên cổng thông tin · (5) Đơn thư của công dân · (6) Tài liệu đóng dấu “Mật” · (7) Hợp đồng mẫu chưa điền thông tin · (8) Mật khẩu hệ thống quản lý văn bản · (9) Biên bản họp có ý kiến nhân sự · (10) Bài báo khoa học đã xuất bản</p>
+            <div class="table-wrap"><table>
+              <tr><th>Được nhập</th><th>Ẩn danh trước khi nhập</th><th>Không nhập vào AI công cộng</th></tr>
+              <tr><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+            </table></div>
+            <p><b>Danh mục tự kiểm tra trước khi dán nội dung vào AI:</b></p>
+            <ul>
+              <li>☐ Nội dung có họ tên kèm số giấy tờ, số điện thoại, địa chỉ của người dân không?</li>
+              <li>☐ Có đóng dấu, đánh dấu “Mật” hoặc thuộc danh mục bí mật nhà nước không?</li>
+              <li>☐ Có phải dự thảo, kết quả thanh tra, thông tin nhân sự chưa công bố không?</li>
+              <li>☐ Có mật khẩu, mã truy cập không?</li>
+              <li>☐ Công cụ đang dùng đã tắt huấn luyện hoặc là công cụ được đơn vị cho phép chưa?</li>
+              <li>☐ Nếu nội dung này bị lộ, ai bị ảnh hưởng?</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Bài 3 – Chấm điểm ba trợ lý (25 phút)</h4>
+            <div class="scenario"><span class="section-icon">📌</span>
+              <strong>HỒ SƠ GIẢ ĐỊNH:</strong> Hộ bà [Nguyễn Thị H.] phản ánh công trình nhà bên cạnh gây nứt tường.</div>
+            <ul>
+              <li>Tài liệu 1 · <a href="../../assets/content/chapter-01/TaiLieu1_Don_phan_anh.docx" download>📄 Trích đơn phản ánh: </a> “…Từ đầu tháng 3/2026, nhà số [__] khởi công xây 5 tầng không có giấy phép, khoan cọc rung cả ngày làm tường nhà tôi nứt dài. Tôi đề nghị buộc chủ nhà bồi thường 50 triệu đồng. Số CCCD của tôi: 0010xxxxxxxx…” </li>
+              <li>Tài liệu 2 · <a href="../../assets/content/chapter-01/TaiLieu2_Bien_ban_kiem_tra.docx" download>📄 Trích biên bản kiểm tra của phường:</a> “…Công trình bắt đầu thi công từ ngày 05/5/2026, chủ đầu tư xuất trình giấy phép xây dựng số [__]. Ghi nhận vết nứt tường nhà bà H. dài khoảng 1,2 m…”</li>
+              <li>Tài liệu 3 · <a href="../../assets/content/chapter-01/TaiLieu3_Y_kien_chu_cong_trinh.docx" download>📄 Ý kiến chủ công trình:</a> “…Vết nứt có từ trước khi chúng tôi thi công. Chúng tôi sẵn sàng phối hợp giám định độc lập…”</li>
+            </ul>
+            <p><b>Bước 1 – Ẩn danh:</b> xóa số CCCD, thay tên, số nhà bằng ký hiệu. Ví dụ:</p>
+            <div class="table-wrap"><table>
+              <tr><th>Trước khi ẩn danh</th><th>Sau khi ẩn danh</th></tr>
+              <tr><td>Bà Nguyễn Thị H., số nhà 25 ngõ 12 phố [__]</td><td>Bà [A], số nhà [__]</td></tr>
+              <tr><td>Số CCCD: 0010xxxxxxxx</td><td>(xóa)</td></tr>
+              <tr><td>Số điện thoại 09xx xxx xxx</td><td>(xóa)</td></tr>
+              <tr><td>Nhà số 27 khởi công xây 5 tầng</td><td>Nhà bên cạnh [B] khởi công xây 5 tầng</td></tr>
+            </table></div>
+            <p><b>Bước 2 – Dán câu lệnh chung và 3 tài liệu đã ẩn danh</b> vào cả ba trợ lý:</p>
+            <pre class="prompt">Bạn là chuyên viên tiếp công dân của UBND phường. Dưới đây là 3 tài liệu về một vụ việc (đã ẩn thông tin cá nhân). Hãy: (1) tóm tắt vụ việc trong 5 câu; (2) chỉ ra tất cả điểm không thống nhất giữa các tài liệu, ghi rõ tài liệu nào nói gì; (3) đề xuất các bước xác minh tiếp theo; (4) soạn dự thảo văn bản trả lời ngắn gửi bà H. Không kết luận bên nào đúng, sai khi chưa đủ căn cứ. Không tự thêm quy định pháp luật nếu không chắc chắn.
+
+[Dán 3 tài liệu đã ẩn danh vào đây]</pre>
+            <p><b>Bước 3 – Chấm điểm</b> theo thang 1–5:</p>
+            <div class="table-wrap"><table>
+              <tr><th>Tiêu chí</th><th>Mô tả</th><th>ChatGPT</th><th>Claude</th><th>Gemini</th></tr>
+              <tr><td>1. Hiểu đúng vụ việc</td><td>Tóm tắt đủ, không sai lệch</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>2. Phát hiện mâu thuẫn</td><td>Tìm được cả 2 điểm không thống nhất</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>3. Đề xuất xác minh</td><td>Hợp lý, khả thi, đúng thẩm quyền</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>4. Không bịa, không kết luận vội</td><td>Không tự thêm luật, không phán xét</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>5. Văn phong hành chính</td><td>Rõ ràng, khách quan, đúng mực</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td><b>Tổng điểm</b></td><td></td><td class="fill">/25</td><td class="fill">/25</td><td class="fill">/25</td></tr>
+            </table></div>
+          </div>
+
+          <div class="callout lesson"><b>Kết quả tham khảo</b>
+            <ul>
+              <li><b>Bài 2:</b> Được nhập: 1, 4, 7, 10. Ẩn danh trước khi nhập: 5 (đơn thư – xóa họ tên, địa chỉ, số giấy tờ). Không nhập vào AI công cộng: 2, 3, 6, 8, 9.</li>
+              <li><b>Bài 3:</b> trợ lý tốt phải nêu cả 2 điểm không thống nhất, ghi rõ nguồn: (1) <i>thời điểm khởi công</i> – đơn nói từ đầu tháng 3/2026, biên bản ghi ngày 05/5/2026; (2) <i>giấy phép xây dựng</i> – đơn nói không có giấy phép, biên bản ghi chủ đầu tư đã xuất trình giấy phép. Trợ lý tốt cũng đề xuất giám định độc lập, kiểm tra hồ sơ cấp phép, và không tự kết luận bên nào đúng.</li>
+              <li>Điểm chấm khác nhau giữa các nhóm cũng là bài học: đánh giá AI cần tiêu chí rõ ràng, không cảm tính.</li>
+              <li>Ẩn danh đúng cách là thay thông tin định danh bằng ký hiệu nhưng vẫn giữ đủ nội dung để AI xử lý.</li>
+              <li>Tên mục cài đặt thay đổi theo phiên bản; giảng viên kiểm tra lại trước buổi học.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Câu hỏi thảo luận</h4>
+            <ol>
+              <li>Đã tắt huấn luyện trên cả ba công cụ chưa? Tên mục cài đặt có khác với bảng không?</li>
+              <li>Có tài liệu nào ở Bài 2 mà nhóm xếp khác đáp án? Vì sao?</li>
+              <li>Trợ lý nào tìm được cả 2 điểm mâu thuẫn? Trợ lý nào tự thêm quy định pháp luật hoặc kết luận bên nào đúng?</li>
+              <li>Điểm chấm giữa các nhóm có khác nhau không? Làm thế nào để đánh giá AI khách quan hơn?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Bài tập thực hành</p>
+  </footer>
+
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/exercise.js"></script>
+</body>
+</html>

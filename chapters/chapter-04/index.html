@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bài 4: AI hỗ trợ bảng tính – công thức, phân tích và báo cáo số liệu - Bài tập thực hành</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/exercise.css">
+</head>
+
+<body class="has-topbar">
+
+    <!-- Thanh trên cùng -->
+    <header class="topbar">
+        <a class="back-link" href="../../index.html">&larr; Back</a>
+        <strong class="topbar-title">Bài 4: AI hỗ trợ bảng tính – công thức, phân tích và báo cáo số liệu</strong>
+    </header>
+
+    <!-- Tổng thời gian -->
+    <div class="time-strip">
+        <div class="time-total" id="timeTotal" title="Tổng thời gian các hoạt động đã chọn">00 minute</div>
+    </div>
+
+    <div class="layout">
+
+        <!-- Outline bên trái (JS tự tạo) -->
+        <aside class="sidebar">
+            <h3>Nội dung bài</h3>
+            <nav id="outline"></nav>
+        </aside>
+
+        <main class="content">
+
+            <div class="page-title">
+                <h1>Thực hành Bài 4: AI hỗ trợ bảng tính – công thức, phân tích và báo cáo số liệu</h1>
+                <p>Nhờ AI viết và sửa công thức Excel, làm sạch dữ liệu, phân tích số liệu và viết nhận xét – rồi tự
+                    kiểm tra từng con số</p>
+            </div>
+
+            <!-- Mở đầu -->
+            <section class="card" id="gioithieu" data-outline="Mục tiêu & quy tắc làm bài">
+                <h2>Mục tiêu & quy tắc làm bài</h2>
+                <h3>Bài gồm 5 nội dung:</h3>
+                <ul>
+                    <li><b>4.1</b> Mô tả bảng tính để AI viết công thức và rút nhận xét.</li>
+                    <li><b>4.2</b> Viết công thức tra cứu, đếm, cộng có điều kiện và sửa lỗi #N/A.</li>
+                    <li><b>4.3</b> Làm sạch dữ liệu và viết đoạn đánh giá cho báo cáo giao ban.</li>
+                    <li><b>4.4</b> Phân tích số liệu nhiều sheet, PivotTable và kết quả khảo sát.</li>
+                    <li><b>4.5</b> Tự động hóa báo cáo tuần bằng macro.</li>
+                </ul>
+                <h3>Quy tắc làm bài</h3>
+                <ol>
+                    <li>Tải tệp Excel ở mục <b>Tài liệu tải về</b>; làm trên bản sao, giữ nguyên tệp gốc.</li>
+                    <li>Khi nhờ AI viết công thức, luôn nêu <b>phiên bản Excel</b> và <b>dấu phân cách</b> của máy mình
+                        (máy cài tiếng Việt thường dùng dấu chấm phẩy <code>;</code>).</li>
+                    <li>Mọi con số AI đưa ra phải đối chiếu với kết quả Excel tính. Nếu khác, hỏi lại: “Trình bày phép
+                        tính bạn đã dùng”.</li>
+                    <li>Dữ liệu trong bài là giả lập. Với dữ liệu thật của cơ quan, ưu tiên <b>chỉ mô tả cấu trúc</b>
+                        thay vì tải cả tệp lên.</li>
+                    <li>Chỉ đọc phần <b>Kết quả tham khảo</b> sau khi đã tự làm xong.</li>
+                </ol>
+            </section>
+
+            <!-- Công cụ -->
+            <section class="card" id="congcu" data-outline="Công cụ dùng trong bài">
+                <h2>Công cụ dùng trong bài</h2>
+                <div class="table-wrap">
+                    <table>
+                        <tr>
+                            <th>Công cụ</th>
+                            <th>Dùng cho</th>
+                            <th>Ghi chú</th>
+                        </tr>
+                        <tr>
+                            <td><b>Microsoft Excel</b> (2019 trở lên hoặc 365)</td>
+                            <td>Nhập công thức, PivotTable, biểu đồ, macro</td>
+                            <td>Có thể thay bằng Google Sheets (trừ phần macro VBA)</td>
+                        </tr>
+                        <tr>
+                            <td><b>ChatGPT / Claude / Gemini</b></td>
+                            <td>Viết công thức, đọc tệp, chạy mã để tính</td>
+                            <td>Bật tính năng phân tích dữ liệu / chạy mã nếu có</td>
+                        </tr>
+                        <tr>
+                            <td><b>Google Sheets + Apps Script</b></td>
+                            <td>4.5 – nếu máy chặn macro</td>
+                            <td><a href="https://sheets.google.com" target="_blank" rel="noopener"
+                                    style="color:#2b6cb0;text-decoration:underline">sheets.google.com</a></td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Tài liệu tải về -->
+            <section class="card" id="tailieu" data-outline="Tài liệu tải về">
+                <h2>Tài liệu tải về</h2>
+                <p>Toàn bộ tài liệu là <b>giả định</b>, dùng để thực hành.</p>
+                <ul>
+                    <li><a href="../../assets/content/chapter-04/doanh-thu-chi-phi-6-thang.xlsx" download>📊 Doanh thu và chi phí marketing 6
+                            tháng</a></li>
+                    <li><a href="../../assets/content/chapter-04/ho-so-va-danh-muc.xlsx" download>📊 Sheet HoSo (10 hồ sơ) và DanhMuc (4 đơn
+                            vị)</a></li>
+                    <li><a href="../../assets/content/chapter-04/bao-cao-loi-NA.xlsx" download>📊 Sheet BaoCao (40 dòng) và DanhMuc – có
+                            lỗi cài sẵn</a></li>
+                    <li><a href="../../assets/content/chapter-04/bang-tho-ho-so-thang-3.xlsx" download>📊 Bảng thô số hồ sơ tháng 3 gộp từ nhiều
+                            đơn vị</a></li>
+                    <li><a href="../../assets/content/chapter-04/tien-do-giai-ngan-von-dau-tu.xlsx" download>📊 Tiến độ giải ngân vốn đầu tư công 5 đơn
+                            vị</a></li>
+                    <li><a href="../../assets/content/chapter-04/thu-ngan-sach-3-sheet.xlsx" download>📊 Thu ngân sách: sheet KH (dự toán), TH
+                            (thực hiện 9 tháng), CK (cùng kỳ)</a></li>
+                    <li><a href="../../assets/content/chapter-04/ho-so-theo-don-vi-thang.xlsx" download>📊 Số hồ sơ theo đơn vị, tháng, lĩnh vực
+                            (120 dòng)</a></li>
+                    <li><a href="../../assets/content/chapter-04/khao-sat-muc-do-hai-long.xlsx" download>📊 Khảo sát mức độ hài lòng (200 phản hồi,
+                            dạng xuất từ Google Forms)</a></li>
+                    <li><a href="../../assets/content/chapter-04/bao-cao-tuan-3-sheet.xlsx" download>📊 Báo cáo tuần: 3 sheet T1, T2, T3 và sheet
+                            TongHop</a></li>
+                </ul>
+            </section>
+
+
+            <div class="filter-bar">
+                <button class="active" data-filter="all">Tất cả</button>
+                <button data-filter="basic">Cơ bản</button>
+                <button data-filter="advanced">Nâng cao</button>
+            </div>
+
+            <div class="select-bar">
+                <label class="check"><input type="checkbox" id="selectBasic"> Chọn tất cả Cơ bản</label>
+                <label class="check"><input type="checkbox" id="selectAdvanced"> Chọn tất cả Nâng cao</label>
+            </div>
+
+
+            <!-- ===================== Nội dung 4.1 ===================== -->
+            <section class="card activity exercise" id="hd1" data-number="1"
+                data-outline="4.1 Mô tả bảng để AI viết công thức" data-time-min="35" data-time-max="35">
+                <div class="activity-head">
+                    <div class="head-row">
+                        <h2>Nội dung 4.1: Mô tả bảng tính để AI viết công thức và rút nhận xét</h2>
+                        <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+                    </div>
+                    <div class="chips">
+                        <span class="chip tag tag-basic">Cơ bản</span>
+                        <span class="chip">⏱ 35 phút</span>
+                        <span class="chip">Mô tả cấu trúc bảng</span>
+                        <span class="chip">Đối chiếu với Excel</span>
+                        <span class="chip">Dữ liệu giả lập</span>
+                    </div>
+                </div>
+                <div class="activity-body">
+                    <div class="scenario"><strong>Mục tiêu:</strong>
+                        <ul>
+                            <li>Mô tả đúng cấu trúc của bảng tính (sheet, dòng, cột) để AI viết công thức mà không cần
+                                xem số liệu thật.</li>
+                            <li>Hỏi đáp nhanh và nhờ AI rút nhận xét trên bảng.</li>
+                            <li>Nhờ AI tạo dữ liệu giả lập để luyện tập, và kiểm tra dữ liệu đó có đúng ràng buộc không.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="step">
+                        <h4>Bài 1 – Chỉ mô tả cấu trúc để AI viết công thức (10 phút)</h4>
+                        <p>Tải tệp <a href="../../assets/content/chapter-04/doanh-thu-chi-phi-6-thang.xlsx" download>📊 Doanh thu và chi phí marketing 6
+                                tháng</a> và đọc nội dung. Cột D và dòng 8 đang để trống.</p>
+                        <p>Gửi AI câu lệnh dưới đây (không dán số liệu). Sau đó dán công thức AI trả lời đưa vào Excel,
+                            kéo xuống, định dạng %.</p>
+                        <pre
+                            class="prompt">Tôi dùng Excel 2019, dấu phân cách đối số là dấu chấm phẩy. Sheet DT: dòng 1 tiêu đề; dòng 2–7 là tháng 1–6; cột A tháng, cột B doanh thu, cột C chi phí marketing (triệu đồng); dòng 8 là Cộng. Viết công thức: cột D tỷ lệ chi phí/doanh thu (%), dòng 8 tính tổng cột B, C và tỷ lệ chung. Giải thích từng công thức.</pre>
+                    </div>
+
+                    <div class="step">
+                        <h4>Bài 2 – Hỏi đáp nhanh và rút nhận xét trên bảng (15 phút)</h4>
+                        <p>Gửi AI câu lệnh dưới đây, đính kèm với tệp <a href="../../assets/content/chapter-04/doanh-thu-chi-phi-6-thang.xlsx" download>📊 Doanh thu và chi phí marketing 6 tháng</a>, rồi hỏi tiếp 4 câu hỏi nhanh. Đối
+                            chiếu từng câu trả lời với Excel.</p>
+                        <pre
+                            class="prompt">Tệp đính kèm là doanh thu và chi phí marketing 6 tháng (triệu đồng, số liệu giả lập). Hãy tính tỷ lệ chi phí/doanh thu từng tháng và cả kỳ (tổng chia tổng), rồi rút 3 nhận xét chính, mỗi nhận xét có con số cụ thể. Trình bày phép tính đã dùng.</pre>
+                        <div class="table-wrap">
+                            <table>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Câu hỏi nhanh</th>
+                                </tr>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Tháng nào doanh thu thấp nhất, cao nhất?</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Tháng nào doanh thu giảm so với tháng trước?</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Chi phí marketing bình quân mỗi tháng là bao nhiêu?</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Nếu tháng 7 chi 150 triệu, doanh thu phải đạt bao nhiêu để tỷ lệ chi phí/doanh
+                                        thu không quá 12,6%?</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <h4>Bài 3 – Nhờ AI dựng bảng theo dõi nhiệm vụ tự báo quá hạn (10 phút)</h4>
+                        <p>Nhờ AI viết công thức cho bảng theo dõi nhiệm vụ, để Excel tự tính số ngày còn lại, tự ghi tình trạng và tự tô đỏ việc
+                        quá hạn.</p>
+                        <pre class="prompt">Hãy tạo trực tiếp file Excel (.xlsx) theo dõi nhiệm vụ được giao, gồm 9 cột: STT, Nội dung nhiệm vụ, Văn bản giao, Người
+                        thực hiện, Ngày giao, Hạn hoàn thành, Ngày hoàn thành, Tình trạng, Số ngày còn lại.
+                        
+                        Yêu cầu:
+                        1. Dòng 1 là tiêu đề; chuẩn bị sẵn 500 dòng nhập liệu.
+                        2. Cột H tự động xác định tình trạng:
+                        - Có ngày hoàn thành: "Đã hoàn thành".
+                        - Đã quá hạn: "Quá hạn".
+                        - Còn từ 0–3 ngày: "Sắp đến hạn".
+                        - Còn lại: "Đang thực hiện".
+                        3. Cột I tự tính số ngày còn lại đến hạn; để trống nếu đã hoàn thành hoặc chưa có hạn.
+                        4. Sử dụng công thức Excel có dấu phân cách `;`.
+                        5. Tự động tô đỏ nhạt toàn bộ dòng A:I khi quá hạn bằng Conditional Formatting. Không tô đỏ nhiệm vụ đã hoàn thành.
+                        6. Định dạng ngày `dd/mm/yyyy`, tiêu đề dễ nhìn, độ rộng cột phù hợp, cố định hàng đầu và bật bộ lọc.
+                        7. Thêm sheet hướng dẫn sử dụng ngắn gọn.
+                        
+                        Đầu ra: Tạo file Excel hoàn chỉnh, có công thức và định dạng hoạt động, cung cấp link tải file. Không chỉ trả lời
+                        bằng văn bản hoặc mã nguồn.</pre>
+                        <p>Sau khi có file excel, nhập thử 4 dòng dữ liệu dưới đây:</p>
+                        <div class="table-wrap">
+                            <table>
+                                <tr>
+                                    <th>Dòng</th>
+                                    <th>Hạn hoàn thành (cột F)</th>
+                                    <th>Ngày hoàn thành (cột G)</th>
+                                    <th style="color: red;">Tình trạng phải hiện</th>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><code>=TODAY()-2</code></td>
+                                    <td>để trống</td>
+                                    <td>Quá hạn, cả dòng tô đỏ</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td><code>=TODAY()+2</code></td>
+                                    <td>để trống</td>
+                                    <td>Sắp đến hạn (còn 2 ngày)</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td><code>=TODAY()+10</code></td>
+                                    <td>để trống</td>
+                                    <td>Đang thực hiện (còn 10 ngày)</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td><code>=TODAY()-5</code></td>
+                                    <td><code>=TODAY()-6</code></td>
+                                    <td>Đã hoàn thành, cột I để trống, không tô đỏ</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="callout lesson"><b>Kết quả tham khảo</b>
+                        <ul>
+                            <li><b>Công thức:</b> D2: <code>=C2/B2</code> (định dạng %, kéo đến D7); B8:
+                                <code>=SUM(B2:B7)</code>; C8: <code>=SUM(C2:C7)</code>; D8: <code>=C8/B8</code>. Tỷ lệ
+                                chung tính trên tổng (12,6%), không lấy trung bình tỷ lệ 6 tháng.</li>
+                            <li><b>Đáp án câu hỏi nhanh:</b> (1) thấp nhất T1 – 820, cao nhất T6 – 1.120; (2) T4 (880 so
+                                với 910); (3) 710 ÷ 6 ≈ 118,3 triệu đồng; (4) 150 ÷ 12,6% ≈ 1.190 triệu đồng.</li>
+                            <li><b>Ba nhận xét tham khảo:</b> doanh thu T6 tăng 36,6% so với T1 (1.120 so với 820 triệu
+                                đồng); T4 chi phí cao nhất (140 triệu) nhưng doanh thu giảm, tỷ lệ chi phí/doanh thu cao
+                                nhất 15,9%; cả kỳ chi 710 triệu cho 5.640 triệu doanh thu, tỷ lệ 12,6%.</li>
+                            <li><b>Lỗi có thể gặp:</b> tính D8 bằng trung bình các tháng; ghi “tăng 36%” do làm tròn;
+                                câu 4 tính ngược thành 150 × 12,6%. Khi AI được bật chạy mã, các phép tính thường đúng –
+                                nhưng vẫn phải đối chiếu.</li>
+                            <li><b>Bài 3 – công thức tham khảo:</b> I2: <code>=IF(G2&lt;&gt;"";"";F2-TODAY())</code>; H2:
+                                <code>=IF(G2&lt;&gt;"";"Đã hoàn thành";IF(F2&lt;TODAY();"Quá hạn";IF(F2-TODAY()&lt;=3;"Sắp đến hạn";"Đang thực hiện")))</code>;
+                                tô đỏ: chọn vùng A2:I100 → Home → Conditional Formatting → New Rule → “Use a formula…” →
+                                <code>=AND($G2="";$F2&lt;TODAY())</code> → chọn màu. Lỗi hay gặp: cột I hiện thành ngày tháng (do định dạng Date –
+                                đổi sang General/Number); công thức tô đỏ thiếu dấu $ trước cột nên chỉ tô một ô; AI dùng dấu phẩy thay vì chấm
+                                phẩy.</li>
+                        </ul>
+                    </div>
+
+                    <div class="step">
+                        <h4>Câu hỏi thảo luận</h4>
+                        <ol>
+                            <li>Câu lệnh chỉ mô tả cấu trúc có đủ để AI viết đúng công thức ngay lần đầu không? Thiếu
+                                thông tin gì?</li>
+                            <li>AI có trả lời sai câu nào trong 4 câu hỏi nhanh không? Vì sao?</li>
+                            <li>Khi nào nên tải tệp lên, khi nào chỉ nên mô tả cấu trúc?</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== Nội dung 4.2 ===================== -->
+            <section class="card activity exercise" id="hd2" data-number="2"
+                data-outline="4.2 Công thức tra cứu và sửa lỗi #N/A" data-time-min="40" data-time-max="40">
+                <div class="activity-head">
+                    <div class="head-row">
+                        <h2>Nội dung 4.2: Viết công thức tra cứu, đếm, cộng có điều kiện và sửa lỗi #N/A</h2>
+                        <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+                    </div>
+                    <div class="chips">
+                        <span class="chip tag tag-basic">Cơ bản</span>
+                        <span class="chip">⏱ 40 phút</span>
+                        <span class="chip">VLOOKUP / COUNTIFS / SUMIFS / IF</span>
+                        <span class="chip">Lỗi #N/A</span>
+                    </div>
+                </div>
+                <div class="activity-body">
+                    <div class="scenario"><strong>Mục tiêu:</strong>
+                        <ul>
+                            <li>Viết công thức tra cứu, đếm và cộng có điều kiện, IF bằng mô tả tiếng Việt.</li>
+                            <li>Tìm đúng nguyên nhân lỗi #N/A và sửa tận gốc, không chỉ bọc IFERROR để che lỗi.</li>
+                            <li>Kiểm tra công thức bằng dòng mẫu và phép tính tay.</li>
+                        </ul>
+                    </div>
+
+                    <div class="step">
+                        <h4>Bài 1 – Viết 4 công thức từ mô tả tiếng Việt (20 phút)</h4>
+                        <p>Tải tệp: <a href="../../assets/content/chapter-04/ho-so-va-danh-muc.xlsx" download>📊 Sheet HoSo (10 hồ sơ) và DanhMuc (4
+                                đơn vị)</a></p>
+                        <pre class="prompt">Tôi dùng Excel [2019 / 365], dấu phân cách là dấu chấm phẩy. Sheet HoSo: dòng 1 tiêu đề, dữ liệu dòng 2–11; cột A Mã HS, B Mã ĐV, C Lĩnh vực, D Trạng thái ("Đúng hạn"/"Quá hạn"), E Số ngày. Sheet DanhMuc: cột A Mã ĐV, cột B Tên đơn vị. Viết công thức trong sheet HoSo:
+(1) F2: tra tên đơn vị từ DanhMuc theo mã ở B2; nếu không có mã thì hiện "Không có mã"; kéo xuống được.
+(2) J1: đếm số hồ sơ lĩnh vực Đất đai đã quá hạn.
+(3) J2: tổng số ngày xử lý của các hồ sơ DV03 đúng hạn.
+(4) G2: nếu số ngày lớn hơn 15 thì hiện "Cảnh báo", ngược lại để trống.
+Giải thích từng công thức.</pre>
+                        <p>Kiểm tra: đếm tay để so với kết quả công thức.</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Bài 2 – Chẩn đoán và sửa lỗi #N/A (20 phút)</h4>
+                        <p>Tải tệp: <a href="../../assets/content/chapter-04/bao-cao-loi-NA.xlsx" download>📊 Sheet BaoCao (40 dòng) và DanhMuc –
+                                có lỗi cài sẵn</a></p>
+                        <p><b>Bước 1:</b> ở C2 của sheet BaoCao, nhập <code>=VLOOKUP(A2;DanhMuc!$A:$B;2;FALSE)</code>,
+                            kéo xuống 40 dòng. Quan sát các dòng #N/A dù nhìn bằng mắt thấy mã có trong DanhMuc.</p>
+                        <p><b>Bước 2:</b> hỏi AI:</p>
+                        <pre
+                            class="prompt">Excel 2019, dấu chấm phẩy. Sheet BaoCao cột A là mã đơn vị (40 dòng), sheet DanhMuc cột A mã, cột B tên. Công thức =VLOOKUP(A2;DanhMuc!$A:$B;2;FALSE) ở cột C trả về #N/A ở một số dòng dù tôi thấy mã có trong DanhMuc. Liệt kê các nguyên nhân có thể, cách kiểm tra từng nguyên nhân bằng công thức, và cách sửa tận gốc. Không đề xuất chỉ bọc IFERROR.</pre>
+                        <p><b>Bước 3:</b> kiểm tra từng dòng lỗi bằng <code>=LEN(A2)</code>, <code>=ISTEXT(A2)</code>,
+                            <code>=ISNUMBER(…)</code> theo hướng dẫn của AI; sửa và ghi lại mỗi dòng lỗi thuộc nguyên
+                            nhân nào.</p>
+                    </div>
+
+                    <div class="callout lesson"><b>Kết quả tham khảo</b>
+                        <ul>
+                            <li><b>Bài 1:</b>
+                                <div class="table-wrap">
+                                    <table>
+                                        <tr>
+                                            <th>Yêu cầu</th>
+                                            <th>Công thức tham khảo (Excel 2019)</th>
+                                            <th>Kết quả đúng</th>
+                                        </tr>
+                                        <tr>
+                                            <td>(1) Tên đơn vị (F2)</td>
+                                            <td><code>=IFERROR(VLOOKUP(B2;DanhMuc!$A:$B;2;FALSE);"Không có mã")</code><br>Excel
+                                                365 có thể dùng
+                                                <code>=XLOOKUP(B2;DanhMuc!$A:$A;DanhMuc!$B:$B;"Không có mã")</code></td>
+                                            <td>HS05 (DV05) → “Không có mã”</td>
+                                        </tr>
+                                        <tr>
+                                            <td>(2) Đất đai quá hạn (J1)</td>
+                                            <td><code>=COUNTIFS(C2:C11;"Đất đai";D2:D11;"Quá hạn")</code></td>
+                                            <td>2 (HS03, HS08)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>(3) Ngày xử lý DV03 đúng hạn (J2)</td>
+                                            <td><code>=SUMIFS(E2:E11;B2:B11;"DV03";D2:D11;"Đúng hạn")</code></td>
+                                            <td>22 (7 + 9 + 6)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>(4) Cảnh báo (G2)</td>
+                                            <td><code>=IF(E2&gt;15;"Cảnh báo";"")</code></td>
+                                            <td>4 dòng: HS03, HS06, HS07, HS08</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </li>
+                            <li><b>Bài 2 – có 7 dòng #N/A, 3 nguyên nhân:</b> (a) dấu cách thừa ở đầu hoặc cuối mã – 4
+                                dòng (“ 1034”, “1021 ”, “1047 ”, “1052 ”), phát hiện bằng LEN cho 5 hoặc 6 thay vì 4;
+                                (b) khác kiểu dữ liệu – 2 dòng (1063, 1078): BaoCao lưu dạng chữ, DanhMuc lưu dạng số;
+                                (c) mã thật sự không có – 1 dòng (1099): đây là lỗi thật, phải báo lại, không được che.
+                                Dòng mã 1085 không lỗi (dòng đối chứng).</li>
+                            <li><b>Cách sửa tận gốc:</b> làm sạch cột mã ở BaoCao bằng TRIM; chuyển cột mã ở DanhMuc về
+                                cùng kiểu chữ (Data → Text to Columns → Text, hoặc định dạng Text rồi nhập lại). Sau đó:
+                                <code>=IFERROR(VLOOKUP(TRIM(A2);DanhMuc!$A:$B;2;FALSE);"Kiểm tra mã")</code>. Kết quả
+                                đúng: chỉ còn 1 dòng “Kiểm tra mã” (1099).</li>
+                            <li><b>Cần cảnh giác:</b> nếu chỉ bọc <code>IFERROR(…;"")</code>, bảng hết lỗi nhưng 7 dòng
+                                mất tên đơn vị mà không ai biết.</li>
+                        </ul>
+                    </div>
+
+                    <div class="step">
+                        <h4>Câu hỏi thảo luận</h4>
+                        <ol>
+                            <li>AI có dùng tham chiếu tuyệt đối ($) cho vùng DanhMuc không? Nếu không, kéo xuống có sai
+                                không?</li>
+                            <li>AI nêu đúng mấy nguyên nhân #N/A? Nguyên nhân nào phải tự kiểm tra mới thấy?</li>
+                            <li>Trong công việc, anh/chị hay gặp lỗi công thức nào nhất?</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== Nội dung 4.3 ===================== -->
+            <section class="card activity exercise" id="hd3" data-number="3"
+                data-outline="4.3 Làm sạch dữ liệu, báo cáo giao ban" data-time-min="45" data-time-max="45">
+                <div class="activity-head">
+                    <div class="head-row">
+                        <h2>Nội dung 4.3: Làm sạch dữ liệu và viết đoạn đánh giá cho báo cáo giao ban</h2>
+                        <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+                    </div>
+                    <div class="chips">
+                        <span class="chip tag tag-basic">Cơ bản</span>
+                        <span class="chip">⏱ 45 phút</span>
+                        <span class="chip">Làm sạch dữ liệu</span>
+                        <span class="chip">Xếp hạng, biểu đồ</span>
+                        <span class="chip">Đoạn đánh giá</span>
+                    </div>
+                </div>
+                <div class="activity-body">
+                    <div class="scenario"><strong>Mục tiêu:</strong>
+                        <ul>
+                            <li>Làm sạch bảng gộp từ nhiều đơn vị; đánh dấu điểm cần xác minh thay vì để AI tự xóa, tự
+                                điền.</li>
+                            <li>Tính tỷ lệ, xếp hạng bằng Excel; chọn và vẽ biểu đồ phù hợp thông điệp.</li>
+                            <li>Viết đánh giá dựa trên dữ liệu bảng.</li>
+                        </ul>
+                    </div>
+
+                    <div class="step">
+                        <h4>Bài 1 – Làm sạch bảng gộp từ nhiều đơn vị (20 phút)</h4>
+                        <p>Tải tệp: <a href="../../assets/content/chapter-04/bang-tho-ho-so-thang-3.xlsx" download>📊 Bảng thô số hồ sơ tháng 3 gộp từ
+                                nhiều đơn vị</a> và gửi cùng câu lệnh sau cho AI:</p>
+                        <pre class="prompt">Tệp đính kèm là bảng số hồ sơ tháng 3 gộp từ báo cáo của nhiều đơn vị, chưa chuẩn hóa. Hãy:
+(1) chuẩn hóa tên đơn vị (các tên viết khác nhau của cùng một đơn vị gộp về một tên);
+(2) chuẩn hóa ngày về dạng dd/mm/yyyy và số hồ sơ về dạng số;
+(3) KHÔNG tự xóa dòng nào: dòng nghi trùng thì thêm cột Ghi chú "Nghi trùng – cần xác minh";
+(4) KHÔNG tự điền ô trống: ghi "Thiếu số liệu – hỏi lại đơn vị";
+(5) lập bảng tổng hợp số hồ sơ theo đơn vị, nêu rõ dòng nào được tính, dòng nào tạm chưa tính.
+Trình bày bảng đã làm sạch và bảng tổng hợp.</pre>
+                        <p>Kiểm tra:</p>
+                        <ol>
+                            <li>Gộp đúng “Sở KH&amp;CN” – “Sở KHCN”, “Sở Y tế” – “SYT”; không gộp nhầm đơn vị khác.</li>
+                            <li>Hai dòng Sở Tư pháp (cùng ngày 05/03, cùng 210) được đánh dấu nghi trùng, không tự xóa.
+                            </li>
+                            <li>Ô trống của Sở Xây dựng ngày 07/03 được đánh dấu thiếu, không tự điền.</li>
+                            <li>“1.340 hồ sơ” chuyển thành số 1340; ngày “5-3-26” chuyển thành 05/03/2026.</li>
+                        </ol>
+                    </div>
+
+                    <div class="step">
+                        <h4>Bài 2 – Tính tỷ lệ giải ngân, vẽ biểu đồ và viết đoạn đánh giá (25 phút)</h4>
+                        <p>Tải tệp: <a href="../../assets/content/chapter-04/tien-do-giai-ngan-von-dau-tu.xlsx" download>📊 Tiến độ giải ngân vốn đầu tư công 5
+                                đơn vị</a>
+                        </p>
+                        <p><b>Bước 1 – Công thức:</b> nhờ AI viết công thức cho cột Tỷ lệ, Xếp hạng (cao nhất xếp 1),
+                            Đánh giá (“Chậm” nếu dưới 50%, còn lại “Đạt”), và tỷ lệ của dòng Tổng.</p>
+                        <p><b>Bước 2 – Biểu đồ:</b> vẽ biểu đồ thanh ngang, sắp xếp theo tỷ lệ; tô màu nhấn hai đơn vị
+                            dưới 50%.</p>
+                        <p><b>Bước 3 – Đoạn đánh giá:</b> dán bảng đã có tỷ lệ, xếp hạng vào câu lệnh:</p>
+                        <pre class="prompt">Bạn là chuyên viên tổng hợp của Sở. Bảng dưới đây đã có tỷ lệ và xếp hạng do Excel tính, số liệu đến ngày [__]. Viết một đoạn đánh giá 120–150 từ cho báo cáo giao ban: kết quả chung, đơn vị dẫn đầu, đơn vị chậm (dưới 50%), ảnh hưởng tới tỷ lệ chung; giọng văn hành chính, khách quan. Dùng đúng các con số trong bảng; không tự thêm nguyên nhân; cuối đoạn đề xuất 1 kiến nghị.
+[dán bảng]</pre>
+                        <p><b>Đối chiếu:</b> gạch chân từng con số trong đoạn văn, so với bảng Excel. AI có tự thêm
+                            nguyên nhân (“do thời tiết”, “do thủ tục đấu thầu”…) không?</p>
+                    </div>
+
+                    <div class="callout lesson"><b>Kết quả tham khảo</b>
+                        <ul>
+                            <li><b>Bài 1 – tổng hợp:</b> Sở KH&amp;CN 215 (120 + 95); Sở Tư pháp 210 (1 dòng nghi trùng
+                                – xác minh, tạm tính 1 lần); Sở Y tế 2.220 (1.340 + 880); Sở Xây dựng 64 (1 dòng thiếu
+                                số – hỏi lại đơn vị); cộng tạm tính <b>2.709</b>. Nếu AI cộng cả hai dòng Tư pháp
+                                (2.919) hoặc tự điền số cho Sở Xây dựng – ghi nhận là lỗi.</li>
+                            <li><b>Bài 2 – công thức:</b> D2: <code>=C2/B2</code>; E2:
+                                <code>=RANK.EQ(D2;$D$2:$D$6)</code>; F2: <code>=IF(D2&lt;50%;"Chậm";"Đạt")</code>; D7:
+                                <code>=C7/B7</code> (tổng chia tổng). Kết quả: A 65,0% (3) · B 40,0% (5) · C 85,0% (1) ·
+                                D 42,0% (4) · E 66,7% (2) · Tổng 55,7%.</li>
+                            <li><b>Biểu đồ:</b> thanh ngang, sắp xếp từ cao xuống thấp, màu nhấn cho B và D, tiêu đề
+                                dạng thông điệp “Hai đơn vị giải ngân dưới 50%”.</li>
+                            <li><b>Đoạn đánh giá tham khảo:</b> “Tính đến ngày [__], tổng vốn đã giải ngân đạt 256/460
+                                tỷ đồng, bằng 55,7% kế hoạch. Đơn vị C dẫn đầu với tỷ lệ 85,0%; các đơn vị A (65,0%) và
+                                E (66,7%) đạt trên mức chung. Hai đơn vị có tỷ lệ dưới 50% là B (40,0%) và D (42,0%);
+                                trong đó đơn vị D được giao kế hoạch lớn nhất (150 tỷ đồng) nên ảnh hưởng nhiều nhất đến
+                                tỷ lệ giải ngân chung. Đề nghị các đơn vị B, D rà soát, báo cáo cụ thể khó khăn, vướng
+                                mắc và đề xuất giải pháp đẩy nhanh tiến độ.”</li>
+                        </ul>
+                    </div>
+
+                    <div class="step">
+                        <h4>Câu hỏi thảo luận</h4>
+                        <ol>
+                            <li>AI xử lý đúng mấy điểm trong 4 điểm kiểm tra? AI có tự xóa, tự điền không?</li>
+                            <li>Đoạn văn của AI có con số nào không khớp bảng? Có tự thêm nguyên nhân không?</li>
+                            <li>Nếu bỏ câu “không tự thêm nguyên nhân”, đoạn văn của AI thay đổi thế nào?</li>
+                            <li>Đơn vị anh/chị có thể chuẩn hóa khâu nhập liệu nào để giảm công làm sạch?</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== Nội dung 4.4 ===================== -->
+            <section class="card activity exercise" id="hd4" data-number="4"
+                data-outline="4.4 Phân tích nhiều sheet, Pivot, khảo sát" data-time-min="50" data-time-max="50">
+                <div class="activity-head">
+                    <div class="head-row">
+                        <h2>Nội dung 4.4: Phân tích số liệu nhiều sheet, PivotTable và kết quả khảo sát</h2>
+                        <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+                    </div>
+                    <div class="chips">
+                        <span class="chip tag tag-advanced">Nâng cao</span>
+                        <span class="chip">⏱ 50 phút</span>
+                        <span class="chip">Bẫy số liệu</span>
+                        <span class="chip">PivotTable</span>
+                        <span class="chip">Khảo sát</span>
+                    </div>
+                </div>
+                <div class="activity-body">
+                    <div class="scenario"><strong>Mục tiêu:</strong>
+                        <ul>
+                            <li>Phân tích báo cáo từ 3 sheet (dự toán – thực hiện – cùng kỳ), nhận ra 3 bẫy số liệu
+                                thường gặp.</li>
+                            <li>Dựng PivotTable theo hướng dẫn của AI; dùng công cụ chạy mã của AI để tính chính xác,
+                                rồi kiểm tra lại bằng Excel.</li>
+                            <li>Phân tích kết quả khảo sát: đếm, tính %, nhóm góp ý tự do.</li>
+                        </ul>
+                    </div>
+
+                    <div class="step">
+                        <h4>Bài 1 – Phân tích ba sheet thu ngân sách và nhận diện bẫy số liệu (25 phút)</h4>
+                        <p>Tải tệp: <a href="../../assets/content/chapter-04/thu-ngan-sach-3-sheet.xlsx" download>📊 Thu ngân sách</a>: gồm sheet KH (dự toán), TH
+                                (thực hiện 9 tháng), CK (cùng kỳ)</p>
+                        <pre class="prompt">Tệp đính kèm có 3 sheet KH, TH, CK cùng cấu trúc (cột A nguồn thu, cột B số tiền, tỷ đồng). Hãy dùng công cụ chạy mã nếu có:
+(1) tính % thực hiện so dự toán năm và % so cùng kỳ cho từng nguồn và tổng;
+(2) nhận diện nguồn kéo tổng đi xuống;
+(3) viết đoạn đánh giá 120 từ cho báo cáo giao ban.
+Ghi rõ cách tính tỷ lệ tổng; so sánh với tiến độ thời gian 9/12 tháng; phân biệt % và điểm %.</pre>
+                        <p>Kiểm tra: tự tính lại bằng Excel. Đoạn đánh giá của AI có “bắt” được 3 bẫy sau không?
+                        </p>
+                        <ul>
+                            <li><i>Bẫy 1:</i> tỷ lệ tổng phải là tổng chia tổng, không phải trung bình các tỷ lệ.</li>
+                            <li><i>Bẫy 2:</i> hai nguồn tăng nhưng tổng vẫn giảm.</li>
+                            <li><i>Bẫy 3:</i> 9 tháng cần đạt khoảng 75% dự toán năm (9/12) mới đúng tiến độ.</li>
+                        </ul>
+                    </div>
+
+                    <div class="step">
+                        <h4>Bài 2 – Dựng PivotTable theo hướng dẫn của AI (10 phút)</h4>
+                        <p>Tải tệp: <a href="../../assets/content/chapter-04/ho-so-theo-don-vi-thang.xlsx" download>📊 Số hồ sơ theo đơn vị, tháng, lĩnh vực
+                                (120 dòng)</a>
+                        </p>
+                        <pre
+                            class="prompt">Tôi dùng Excel [2019 / 365]. Sheet HoSo có 120 dòng, cột: Đơn vị, Tháng (1–3), Lĩnh vực, Số hồ sơ, Ngày báo cáo. Hướng dẫn tôi từng bước dựng PivotTable: Đơn vị ở dòng, Tháng ở cột, tổng Số hồ sơ ở giữa; thêm cách hiển thị tỷ lệ % theo dòng. Ghi đúng tên các nút trên giao diện Excel tiếng Việt và tiếng Anh.</pre>
+                        <p>Kiểm tra: tổng tháng 1 trong Pivot phải bằng <code>=SUMIFS(D:D;B:B;1)</code>.</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Bài 3 – Phân tích kết quả khảo sát mức độ hài lòng (15 phút)</h4>
+                        <p>Tải tệp: <a href="../../assets/content/chapter-04/khao-sat-muc-do-hai-long.xlsx" download>📊 Khảo sát mức độ hài lòng (200 phản
+                                hồi, dạng xuất từ Google Forms)</a> và gửi cùng câu lệnh sau:</p>
+                        <pre class="prompt">Tệp đính kèm là 200 phản hồi khảo sát mức độ hài lòng của người dân (dạng xuất từ Google Forms). Hãy:
+(1) đếm số phản hồi theo từng mức độ và tính tỷ lệ %, kiểm tra tổng bằng 200;
+(2) tính tỷ lệ hài lòng (Rất hài lòng + Hài lòng) và không hài lòng (Không hài lòng + Rất không hài lòng);
+(3) nhóm các góp ý tự do thành nhóm vấn đề, mỗi nhóm ghi rõ góp ý nào thuộc nhóm đó.
+Không thêm nhận định không có trong dữ liệu.</pre>
+                    </div>
+
+                    <div class="callout lesson"><b>Kết quả tham khảo</b>
+                        <ul>
+                            <li><b>Bài 1 – đáp án:</b>
+                                <div class="table-wrap">
+                                    <table>
+                                        <tr>
+                                            <th>Nguồn thu</th>
+                                            <th>TH / KH</th>
+                                            <th>So cùng kỳ</th>
+                                        </tr>
+                                        <tr>
+                                            <td>Thuế TNDN</td>
+                                            <td>72,5%</td>
+                                            <td>+10,1%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Thuế TNCN</td>
+                                            <td>80,0%</td>
+                                            <td>−4,0%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Phí, lệ phí</td>
+                                            <td>64,0%</td>
+                                            <td>+9,1%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Thu từ đất</td>
+                                            <td>38,8%</td>
+                                            <td>−26,2%</td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>Tổng</b></td>
+                                            <td><b>61,9%</b></td>
+                                            <td><b>−2,1%</b></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                Bẫy 1: trung bình 4 tỷ lệ = 63,8% là sai; đúng là 1.516 ÷ 2.450 = 61,9%. Bẫy 2: TNDN,
+                                phí tăng nhưng tổng vẫn giảm 2,1% do thu từ đất giảm mạnh. Bẫy 3: 61,9% thấp hơn tiến độ
+                                75%.
+                            </li>
+                            <li><b>Đoạn đánh giá tham khảo:</b> “9 tháng, tổng thu đạt 1.516 tỷ đồng, bằng 61,9% dự toán
+                                năm và giảm 2,1% so với cùng kỳ, thấp hơn tiến độ 75%. Nguyên nhân chủ yếu do thu từ đất
+                                chỉ đạt 38,8% dự toán, giảm 26,2% so với cùng kỳ; các khoản thuế TNDN và phí, lệ phí
+                                tăng lần lượt 10,1% và 9,1%. Đề nghị [cơ quan] rà soát tiến độ các dự án đấu giá đất
+                                trong quý IV.”</li>
+                            <li><b>Bài 2 – PivotTable:</b> tổng 4.941 hồ sơ; tháng 1: 1.424 · tháng 2: 1.643 · tháng 3:
+                                1.874. Theo đơn vị: Phường An Bình 1.167 · Phường Đông Hòa 788 · Phường Tân Lập 1.317 ·
+                                Xã Phú Mỹ 822 · Xã Tân Phú 847.</li>
+                            <li><b>Bài 3:</b> 58 – 84 – 37 – 15 – 6 (29,0% – 42,0% – 18,5% – 7,5% – 3,0%). Hài lòng =
+                                142/200 = 71,0%; không hài lòng = 21/200 = 10,5%. Nhóm góp ý tham khảo: thời gian chờ,
+                                đi lại (chờ lâu ở quầy; phải đi lại nhiều lần); trực tuyến và thông tin tiến độ (lỗi tải
+                                tệp; khó tìm thủ tục; không biết hồ sơ ở bước nào; nên gửi tin nhắn); cơ sở vật chất
+                                (chỗ để xe; bãi xe không mái che); thái độ phục vụ – tích cực (hướng dẫn nhiệt tình;
+                                thái độ tốt).</li>
+                        </ul>
+                    </div>
+
+                    <div class="step">
+                        <h4>Câu hỏi thảo luận</h4>
+                        <ol>
+                            <li>AI có mắc bẫy trung bình các tỷ lệ không? Khi yêu cầu chạy mã thì sao?</li>
+                            <li>Đoạn đánh giá của AI có nêu “thấp hơn tiến độ 75%” và nguyên nhân chính là thu từ đất
+                                không?</li>
+                            <li>AI nhóm góp ý tự do có hợp lý không? Có góp ý nào bị xếp sai nhóm?</li>
+                            <li>Nếu khảo sát năm trước có 1.200 người và năm nay 200 người, có so sánh trực tiếp tỷ lệ
+                                hài lòng được không? Cần lưu ý gì?</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== Nội dung 4.5 ===================== -->
+            <section class="card activity exercise" id="hd5" data-number="5" data-outline="4.5 Macro báo cáo tuần"
+                data-time-min="40" data-time-max="40">
+                <div class="activity-head">
+                    <div class="head-row">
+                        <h2>Nội dung 4.5: Tự động hóa báo cáo tuần bằng macro</h2>
+                        <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+                    </div>
+                    <div class="chips">
+                        <span class="chip tag tag-advanced">Nâng cao</span>
+                        <span class="chip">⏱ 40 phút</span>
+                        <span class="chip">Macro VBA / Apps Script</span>
+                        <span class="chip">Kiểm thử trên bản sao</span>
+                    </div>
+                </div>
+                <div class="activity-body">
+                    <div class="scenario"><strong>Mục tiêu:</strong>
+                        <ul>
+                            <li>Mô tả một việc lặp lại để AI viết macro VBA (hoặc Apps Script), kèm giải thích và hướng
+                                dẫn chạy.</li>
+                            <li>Kiểm thử macro trên bản sao với dữ liệu đã biết kết quả.</li>
+                            <li>Mô tả lỗi phát hiện được để AI sửa.</li>
+                        </ul>
+                    </div>
+
+                    <div class="step">
+                        <h4>Bài 1 – Chuẩn bị tệp (5 phút)</h4>
+                        <p>Tải tệp: <a href="../../assets/content/chapter-04/bao-cao-tuan-3-sheet.xlsx" download>📊 Báo cáo tuần: 3 sheet T1, T2, T3 và
+                                sheet TongHop</a>.
+                            Lưu một bản sao, đổi đuôi thành <b>.xlsm</b> (File → Save As → Excel Macro-Enabled
+                            Workbook).</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Bài 2 – Nhờ AI viết macro (15 phút)</h4>
+                        <pre class="prompt">Tôi dùng Excel 2019. Tệp có 3 sheet T1, T2, T3 cùng cấu trúc (dòng 1 tiêu đề; cột A Đơn vị, B Tiếp nhận, C Đúng hạn; 5 dòng dữ liệu) và sheet TongHop đã có sẵn tiêu đề ở dòng 1. Viết macro VBA:
+(1) xóa dữ liệu cũ ở TongHop từ dòng 2;
+(2) gộp dữ liệu 3 sheet vào TongHop, bỏ dòng tiêu đề;
+(3) cột D = C/B định dạng %;
+(4) tô đỏ dòng có D &lt; 90%;
+(5) thêm dòng Tổng, tỷ lệ = tổng C chia tổng B.
+Giải thích từng đoạn bằng tiếng Việt và hướng dẫn cách chạy cho người chưa dùng macro.</pre>
+                        <p><b>Đọc phần giải thích của AI trước khi chạy.</b> Cách chạy: bật tab Developer (File →
+                            Options → Customize Ribbon → tích Developer) → Visual Basic → Insert → Module → dán mã →
+                            đóng lại → Developer → Macros → chọn macro → Run.</p>
+                        <div class="callout warn"><b>Nếu máy chặn macro</b>Dùng Google Sheets: tải tệp lên Google Sheets
+                            → Tiện ích mở rộng → Apps Script, và đổi câu lệnh thành “Viết Apps Script cho Google
+                            Sheets…”. Hoặc chỉ đọc và nhờ AI giải thích mã, không chạy.</div>
+                    </div>
+
+                    <div class="step">
+                        <h4>Bài 3 – Kiểm thử macro với kết quả đã biết (20 phút)</h4>
+                        <p><b>Yêu cầu:</b> chạy macro trên bản sao, so với bảng đáp án. Chạy <b>lần thứ hai</b> để xem
+                            dữ liệu có bị nhân đôi không.</p>
+                        <div class="table-wrap">
+                            <table>
+                                <tr>
+                                    <th>Kiểm tra</th>
+                                    <th>Kết quả đúng</th>
+                                </tr>
+                                <tr>
+                                    <td>Số dòng sau khi gộp (không tính tiêu đề, dòng Tổng)</td>
+                                    <td>15 dòng</td>
+                                </tr>
+                                <tr>
+                                    <td>Dòng Tổng</td>
+                                    <td>Tiếp nhận 1.483; Đúng hạn 1.381; Tỷ lệ 93,1% (tổng chia tổng)</td>
+                                </tr>
+                                <tr>
+                                    <td>Dòng tô đỏ (dưới 90%)</td>
+                                    <td>3 dòng: T1 – Phòng C (85,0%); T2 – Phòng B (88,0%); T3 – Phòng D (86,0%)</td>
+                                </tr>
+                                <tr>
+                                    <td>Dòng sát ranh giới, không tô đỏ</td>
+                                    <td>T2 – Phòng E: 69 ÷ 76 = 90,8%</td>
+                                </tr>
+                                <tr>
+                                    <td>Chạy lần hai</td>
+                                    <td>Vẫn 15 dòng, không nhân đôi</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <p>Nếu phát hiện lỗi, mô tả lỗi cụ thể cho AI sửa. Ví dụ:</p>
+                        <pre
+                            class="prompt">Macro chạy lần hai bị nhân đôi dữ liệu thành 30 dòng. Hãy sửa để mỗi lần chạy xóa dữ liệu cũ ở TongHop từ dòng 2 trở xuống, giữ nguyên dòng tiêu đề.</pre>
+                    </div>
+
+                    <div class="callout lesson"><b>Kết quả tham khảo</b>
+                        <ul>
+                            <li><b>Kết quả mong đợi:</b> sheet TongHop có 15 dòng dữ liệu, cột D tỷ lệ định dạng %, 3
+                                dòng tô đỏ, dòng Tổng 1.483 – 1.381 – 93,1%. Chạy lần hai, số dòng vẫn là 15.</li>
+                            <li><b>Lỗi thường gặp:</b> dòng Tổng lấy trung bình cột D (≈ 93,3%) thay vì tổng chia tổng;
+                                tô đỏ cả Phòng E ở T2 do dùng điều kiện “≤ 91%”; gộp cả 3 dòng tiêu đề; chạy lần hai
+                                thành 30 dòng; tên sheet “Tổng hợp” không khớp “TongHop” gây lỗi “Subscript out of
+                                range”.</li>
+                            <li><b>Kèm theo macro nên có ghi chú ngắn:</b> tên và mục đích; đầu vào (các sheet cùng cấu
+                                trúc A–C, sheet TongHop có tiêu đề); cách chạy; giới hạn đã biết (bỏ qua dòng không có
+                                tên đơn vị, chưa kiểm tra số âm); người tạo, ngày cập nhật.</li>
+                        </ul>
+                    </div>
+
+                    <div class="step">
+                        <h4>Câu hỏi thảo luận</h4>
+                        <ol>
+                            <li>Macro của nhóm đạt mấy mục kiểm thử? Lỗi nào phát hiện được nhờ dữ liệu đã biết kết quả?
+                            </li>
+                            <li>Phần giải thích của AI có giúp anh/chị hiểu macro làm gì không?</li>
+                            <li>Báo cáo định kỳ nào ở đơn vị có thể tự động hóa? Cần thống nhất mẫu gì trước?</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; <span id="year"></span> Bài tập thực hành</p>
+    </footer>
+
+    <script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/exercise.js"></script>
+</body>
+
+</html>

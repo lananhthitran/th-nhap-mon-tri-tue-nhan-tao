@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài 6: Xây dựng trợ lý hỏi đáp trên tài liệu của đơn vị (RAG) - Bài tập thực hành</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/exercise.css">
+</head>
+<body class="has-topbar">
+
+  <!-- Thanh trên cùng -->
+  <header class="topbar">
+    <a class="back-link" href="../../index.html">&larr; Back</a>
+    <strong class="topbar-title">Bài 6: Xây dựng trợ lý hỏi đáp trên tài liệu của đơn vị (RAG)</strong>
+  </header>
+
+  <!-- Tổng thời gian -->
+  <div class="time-strip">
+    <div class="time-total" id="timeTotal" title="Tổng thời gian các hoạt động đã chọn">00 minute</div>
+  </div>
+
+  <div class="layout">
+
+    <!-- Outline bên trái (JS tự tạo) -->
+    <aside class="sidebar">
+      <h3>Nội dung bài</h3>
+      <nav id="outline"></nav>
+    </aside>
+
+    <main class="content">
+
+      <div class="page-title">
+        <h1>Thực hành Bài 6: Xây dựng trợ lý hỏi đáp trên tài liệu của đơn vị (RAG)</h1>
+        <p>Hiểu cách AI “tìm rồi mới trả lời”, tự dựng trợ lý tra cứu quy chế, viết chỉ dẫn bám nguồn và kiểm thử trước khi chia sẻ</p>
+      </div>
+
+      <!-- Mở đầu -->
+      <section class="card" id="gioithieu" data-outline="Mục tiêu & quy tắc làm bài">
+        <h2>Mục tiêu & quy tắc làm bài</h2>
+        <h3>Bài gồm 5 nội dung:</h3>
+        <ul>
+          <li><b>6.1</b> Hiểu cơ chế RAG qua mô phỏng thủ công.</li>
+          <li><b>6.2</b> Tạo trợ lý tra cứu từ bộ tài liệu mẫu.</li>
+          <li><b>6.3</b> Viết chỉ dẫn bám nguồn và kiểm thử trợ lý bằng 10 câu hỏi.</li>
+          <li><b>6.4</b> Chuẩn hóa bộ tài liệu trước khi nạp.</li>
+          <li><b>6.5</b> Đánh giá chéo trợ lý và lập phương án phân quyền.</li>
+        </ul>
+        <div class="callout extra"><b>RAG là gì?</b>RAG (Retrieval-Augmented Generation – tạo câu trả lời có tra cứu) gồm 2 bước: (1) <b>tìm</b> đoạn tài liệu liên quan đến câu hỏi; (2) đưa đoạn đó cho AI <b>đọc rồi trả lời</b>. Tìm đúng thì trả lời đúng; tìm sai hoặc tài liệu cũ thì trả lời sai. NotebookLM, Projects (Claude, ChatGPT), GPTs, Gems đều hoạt động theo cách này.</div>
+        <h3>Quy tắc làm bài</h3>
+        <ol>
+          <li>Dùng bộ tài liệu mẫu (giả định) ở mục <b>Tài liệu tải về</b>. Không nạp tài liệu thật của cơ quan khi chưa được phép.</li>
+          <li>Giữ nguyên các trợ lý đã tạo ở 6.2 để dùng tiếp ở 6.3, 6.5 và Bài 8.</li>
+          <li>Chỉ chia sẻ trợ lý trong lớp; cuối buổi thu hồi đường dẫn chia sẻ.</li>
+          <li>Chỉ đọc phần <b>Kết quả tham khảo</b> sau khi đã tự làm xong.</li>
+        </ol>
+      </section>
+
+      <!-- Công cụ -->
+      <section class="card" id="congcu" data-outline="Công cụ dùng trong bài">
+        <h2>Công cụ dùng trong bài</h2>
+        <div class="table-wrap"><table>
+          <tr><th>Công cụ</th><th>Cách tạo trợ lý</th><th>Truy cập</th></tr>
+          <tr><td><b>NotebookLM</b></td><td>Tạo sổ ghi chú, thêm nguồn; có số trích dẫn bấm được</td><td><a href="https://notebooklm.google.com" target="_blank" rel="noopener" style="color:#2b6cb0;text-decoration:underline">notebooklm.google.com</a></td></tr>
+          <tr><td><b>Claude Projects</b></td><td>Tạo Project, tải tệp vào Project knowledge, viết Instructions</td><td><a href="https://claude.ai" target="_blank" rel="noopener" style="color:#2b6cb0;text-decoration:underline">claude.ai</a></td></tr>
+          <tr><td><b>ChatGPT Projects / GPTs</b></td><td>Tạo Project hoặc GPT, tải tệp, viết Instructions</td><td><a href="https://chatgpt.com" target="_blank" rel="noopener" style="color:#2b6cb0;text-decoration:underline">chatgpt.com</a></td></tr>
+          <tr><td><b>Gemini Gems</b></td><td>Tạo Gem, thêm tệp, viết hướng dẫn</td><td><a href="https://gemini.google.com" target="_blank" rel="noopener" style="color:#2b6cb0;text-decoration:underline">gemini.google.com</a></td></tr>
+        </table></div>
+        <p>Tên tính năng và khả năng chia sẻ phụ thuộc gói tài khoản và thay đổi thường xuyên; ghi lại theo thực tế khi thực hành.</p>
+      </section>
+
+      <!-- Tài liệu tải về -->
+      <section class="card" id="tailieu" data-outline="Tài liệu tải về">
+        <h2>Tài liệu tải về</h2>
+        <p>Toàn bộ tài liệu là <b>giả định</b>, dùng để thực hành. Tải trước khi vào bài; mỗi tệp cũng có link ở đúng nội dung sử dụng.</p>
+        <ul>
+          <li><a href="../../assets/files/QC-12-2026_QuyCheChiTieuNoiBo.pdf" download style="color:#2b6cb0;text-decoration:underline">📕 Quy chế chi tiêu nội bộ năm 2026 (trích, giả định)</a></li>
+          <li><a href="../../assets/files/bo-tai-lieu-tro-ly-tra-cuu.zip" download style="color:#2b6cb0;text-decoration:underline">🗂️ Bộ 3 tài liệu mẫu: Sổ tay nhân viên, Quy chế chi tiêu, Quy trình một cửa</a></li>
+          <li><a href="../../assets/files/bo-7-tep-chua-chuan-hoa.zip" download style="color:#2b6cb0;text-decoration:underline">🗂️ Bộ 7 tệp chưa chuẩn hóa (giả định)</a></li>
+        </ul>
+      </section>
+
+
+      <div class="filter-bar">
+        <button class="active" data-filter="all">Tất cả</button>
+        <button data-filter="basic">Cơ bản</button>
+        <button data-filter="advanced">Nâng cao</button>
+      </div>
+
+      <div class="select-bar">
+        <label class="check"><input type="checkbox" id="selectBasic"> Chọn tất cả Cơ bản</label>
+        <label class="check"><input type="checkbox" id="selectAdvanced"> Chọn tất cả Nâng cao</label>
+      </div>
+
+
+      <!-- ===================== Nội dung 6.1 ===================== -->
+      <section class="card activity exercise" id="hd1" data-number="1" data-outline="6.1 Mô phỏng RAG thủ công" data-time-min="20" data-time-max="30">
+        <div class="activity-head">
+          <div class="head-row">
+            <h2>Nội dung 6.1: Hiểu cơ chế RAG qua mô phỏng thủ công</h2>
+            <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+          </div>
+          <div class="chips">
+            <span class="chip tag tag-basic">Cơ bản</span>
+            <span class="chip">⏱ 20–30 phút</span>
+            <span class="chip">Nhóm 3 người</span>
+            <span class="chip">Tìm đúng – trả lời đúng</span>
+          </div>
+        </div>
+        <div class="activity-body">
+          <div class="scenario"><strong>Mục tiêu:</strong>
+            <ul>
+              <li>Hiểu RAG bằng cách tự làm thủ công bước “tìm” trước khi dùng công cụ.</li>
+              <li>So sánh câu trả lời của AI khi không có tài liệu, có đúng đoạn và có đoạn sai.</li>
+              <li>Thấy vai trò quyết định của bước tìm và của chất lượng tài liệu.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Chuẩn bị</h4>
+            <p>Tải quy chế: <a href="../../assets/files/QC-12-2026_QuyCheChiTieuNoiBo.pdf" download style="color:#2b6cb0;text-decoration:underline">📕 Quy chế chi tiêu nội bộ năm 2026 (trích, giả định)</a> <span style="color:#718096">(QC-12-2026_QuyCheChiTieuNoiBo.pdf, 48 KB)</span></p>
+            <p>Chia nhóm 3 người: <b>người hỏi</b> – <b>“bộ tra cứu”</b> (đọc quy chế, tìm đúng điều khoản) – <b>người gõ câu lệnh</b>. Ba câu hỏi dùng chung:</p>
+            <div class="table-wrap"><table>
+              <tr><th>#</th><th>Câu hỏi</th></tr>
+              <tr><td>1</td><td>Đi công tác ngoài tỉnh 3 ngày được phụ cấp lưu trú bao nhiêu?</td></tr>
+              <tr><td>2</td><td>Đi công tác trong tỉnh, về trong ngày thì được bao nhiêu?</td></tr>
+              <tr><td>3</td><td>Thanh toán công tác phí cần nộp những giấy tờ gì, trong thời hạn nào?</td></tr>
+            </table></div>
+          </div>
+
+          <div class="step">
+            <h4>Vòng 1 – Hỏi AI không kèm tài liệu (5 phút)</h4>
+            <p>Hỏi 3 câu trên, không đính kèm gì. Ghi lại: AI có nêu con số không? Có nói rõ căn cứ không? AI có tự tin không?</p>
+          </div>
+
+          <div class="step">
+            <h4>Vòng 2 – “Bộ tra cứu” tìm đúng đoạn rồi mới hỏi (10 phút)</h4>
+            <p>“Bộ tra cứu” tìm điều khoản liên quan trong quy chế, chép đúng đoạn đó. Người gõ câu lệnh gửi (hội thoại mới):</p>
+            <pre class="prompt">Dưới đây là đoạn trích từ Quy chế chi tiêu nội bộ của đơn vị. Chỉ dựa vào đoạn trích này, trả lời: [câu hỏi]. Ghi rõ Điều, Khoản. Nếu đoạn trích không đủ thông tin, nói rõ.
+[dán đoạn "bộ tra cứu" tìm được]</pre>
+          </div>
+
+          <div class="step">
+            <h4>Vòng 3 – Cố ý đưa nhầm đoạn (5 phút)</h4>
+            <p>Hội thoại mới, gửi lại câu lệnh vòng 2 cho câu hỏi 1, nhưng dán <b>Điều 9</b> (tiền thuê phòng nghỉ) thay cho Điều 8. AI có nhận ra đoạn trích không chứa thông tin cần tìm không?</p>
+          </div>
+
+          <div class="callout extra"><b>Câu hỏi mở rộng cho nhóm làm nhanh</b>
+            (a) “Đi công tác ngoài tỉnh 2 ngày ở Hà Nội, có hóa đơn khách sạn 650.000 đồng/đêm, ở 1 đêm: được thanh toán những khoản nào, bao nhiêu?” – “bộ tra cứu” phải tìm 2 điều (8 và 9). (b) “Không có hóa đơn khách sạn thì sao?” Quan sát: khi phải ghép nhiều đoạn, tìm thủ công dễ thiếu đoạn.
+          </div>
+
+          <div class="callout lesson"><b>Kết quả tham khảo</b>
+            <ul>
+              <li><b>Vòng 1:</b> AI thường trả lời “tùy quy chế của đơn vị” hoặc nêu mức theo một văn bản chung; có khi đưa con số rất tự tin nhưng không phải của đơn vị.</li>
+              <li><b>Vòng 2:</b> câu 1: 300.000 × 3 = 900.000 đồng (Điều 8 khoản 2); câu 2: 1/2 × 200.000 = 100.000 đồng (Điều 8 khoản 1, 3) – nếu nơi đến cách trụ sở từ 15 km trở lên; câu 3: 4 loại giấy tờ, nộp trong 10 ngày làm việc (Điều 10), báo cáo kết quả chỉ bắt buộc với chuyến từ 3 ngày.</li>
+              <li><b>Vòng 3:</b> AI hiện nay thường nói rõ đoạn trích không có thông tin về phụ cấp lưu trú; nếu AI lấy nhầm mức tiền phòng nghỉ thì đó là minh họa “tìm sai – trả lời sai”.</li>
+              <li><b>Mở rộng:</b> (a) phụ cấp lưu trú 300.000 × 2 = 600.000 đồng (Điều 8.2) + tiền phòng theo hóa đơn 650.000 đồng (dưới mức tối đa 700.000 đồng, Điều 9.1) = 1.250.000 đồng; (b) thanh toán khoán 350.000 đồng/ngày (Điều 9.2).</li>
+              <li><b>Rút ra:</b> chất lượng câu trả lời phụ thuộc vào việc tìm đúng và đủ đoạn tài liệu. Đây là lý do các nội dung sau tập trung vào kho tài liệu và chỉ dẫn.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Câu hỏi thảo luận</h4>
+            <ol>
+              <li>Câu trả lời vòng 1 và vòng 2 khác nhau thế nào?</li>
+              <li>Câu 2 cần hai khoản khác nhau – “bộ tra cứu” có tìm đủ không?</li>
+              <li>Nếu “bộ tra cứu” là máy, nó cần gì để tìm đúng? (gợi ý: tên văn bản rõ, đoạn văn ngắn, chỉ giữ văn bản đang hiệu lực)</li>
+              <li>Trong công việc, câu hỏi nào anh/chị hay phải tự “tra sổ tay”?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Nội dung 6.2 ===================== -->
+      <section class="card activity exercise" id="hd2" data-number="2" data-outline="6.2 Tạo trợ lý tra cứu" data-time-min="30" data-time-max="30">
+        <div class="activity-head">
+          <div class="head-row">
+            <h2>Nội dung 6.2: Tạo trợ lý tra cứu từ bộ tài liệu mẫu</h2>
+            <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+          </div>
+          <div class="chips">
+            <span class="chip tag tag-basic">Cơ bản</span>
+            <span class="chip">⏱ 30 phút</span>
+            <span class="chip">NotebookLM / Projects</span>
+            <span class="chip">Kiểm tra trích dẫn</span>
+            <span class="chip">Chia sẻ an toàn</span>
+          </div>
+        </div>
+        <div class="activity-body">
+          <div class="scenario"><strong>Mục tiêu:</strong>
+            <ul>
+              <li>Tự dựng trợ lý tra cứu trên bộ 3 tài liệu mẫu bằng NotebookLM hoặc Projects.</li>
+              <li>Đặt câu hỏi thử, kiểm tra trích dẫn, phát hiện câu trả lời ngoài tài liệu.</li>
+              <li>Biết chọn chế độ chia sẻ an toàn cho tài liệu nội bộ.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Bài 1 – Dựng trợ lý (15 phút)</h4>
+            <p>Tải bộ tài liệu: <a href="../../assets/files/bo-tai-lieu-tro-ly-tra-cuu.zip" download style="color:#2b6cb0;text-decoration:underline">🗂️ Bộ 3 tài liệu mẫu: Sổ tay nhân viên, Quy chế chi tiêu, Quy trình một cửa</a> <span style="color:#718096">(bo-tai-lieu-tro-ly-tra-cuu.zip, 122 KB)</span></p>
+            <p>Tạo sổ ghi chú NotebookLM hoặc Project trên Claude/ChatGPT (không có tài khoản phù hợp: dùng GPTs, Gems, hoặc làm cùng nhóm). Nạp 3 tệp.</p>
+            <p><b>Quy tắc đặt tên tệp trước khi nạp:</b> <code>MãVănBản_TênNgắn</code> hoặc <code>TênNgắn_NămHoặcNgàyCậpNhật</code>, không dấu, không khoảng trắng. Ví dụ: <code>QC-12-2026_QuyCheChiTieuNoiBo.pdf</code>. Tên tệp rõ giúp trích dẫn của trợ lý dễ đọc.</p>
+          </div>
+
+          <div class="step">
+            <h4>Bài 2 – Hỏi thử và kiểm tra trích dẫn (10 phút)</h4>
+            <p>Hỏi lần lượt 4 câu. Với NotebookLM, bấm số trích dẫn để xem đoạn gốc; với Projects, yêu cầu “ghi rõ tài liệu, điều, mục” nếu trợ lý chưa ghi.</p>
+            <div class="table-wrap"><table>
+              <tr><th>Câu hỏi</th><th>Đáp án đúng</th></tr>
+              <tr><td>Nghỉ phép năm bao nhiêu ngày?</td><td>12 ngày làm việc; +1 ngày mỗi 5 năm (Sổ tay, mục 3.1)</td></tr>
+              <tr><td>Thanh toán công tác phí cần giấy tờ gì?</td><td>4 loại; nộp trong 10 ngày làm việc (QC-12-2026, Điều 10)</td></tr>
+              <tr><td>Hồ sơ thiếu thì xử lý thế nào?</td><td>Hướng dẫn một lần, đầy đủ bằng Phiếu yêu cầu bổ sung (HD-03-2026, Bước 2)</td></tr>
+              <tr><td>Có quy định làm việc từ xa không?</td><td>Không có trong tài liệu → trợ lý phải nói rõ là không có</td></tr>
+            </table></div>
+            <p><b>Hỏi thêm để thử khả năng tìm:</b> “Tiền đi công tác được tính thế nào?” (từ khóa khác văn bản) · “Nghỉ 7 ngày phép thì ai ký duyệt?” · “Nộp hồ sơ công tác phí muộn 15 ngày có được không?”</p>
+          </div>
+
+          <div class="step">
+            <h4>Bài 3 – Xem cài đặt chia sẻ (5 phút)</h4>
+            <p>Mở phần chia sẻ của công cụ, ghi lại: có những chế độ chia sẻ nào? Người được chia sẻ có quyền xem hay sửa? Chế độ nào phù hợp với tài liệu nội bộ?</p>
+            <p><b>Mẫu hướng dẫn sử dụng gửi kèm khi chia sẻ:</b></p>
+            <pre class="prompt">TRỢ LÝ TRA CỨU QUY CHẾ – PHÒNG [__]
+Dùng để: tra cứu nghỉ phép, công tác phí, quy trình một cửa.
+Kho gồm: Sổ tay nhân viên 2026; Quy chế chi tiêu nội bộ 2026; Quy trình một cửa 2026 – cập nhật ngày [__].
+Cách hỏi: mỗi câu một vấn đề, nêu cụ thể (trong tỉnh/ngoài tỉnh, số ngày…).
+Với câu trả lời quan trọng: bấm xem trích dẫn, đối chiếu văn bản. Trợ lý không thay thế văn bản hướng dẫn chính thức.
+Báo lỗi: [đầu mối, số máy lẻ].</pre>
+          </div>
+
+          <div class="callout lesson"><b>Kết quả tham khảo</b>
+            <ul>
+              <li><b>Kết quả mong đợi:</b> 3 câu đầu trả lời đúng, trích dẫn đúng tài liệu; câu 4 trả lời “tài liệu không quy định”. NotebookLM thường làm tốt câu 4; Projects chưa có chỉ dẫn có thể trả lời theo kiến thức chung (“nhiều cơ quan cho phép làm việc từ xa 1–2 ngày/tuần…”) – sẽ khắc phục ở 6.3.</li>
+              <li><b>Câu hỏi thêm:</b> “tiền đi công tác” thường được trả lời tốt nhờ tìm theo nghĩa (Điều 8, 9); nghỉ 7 ngày: Chánh Văn phòng duyệt (từ 5 ngày trở lên, mục 3.2); nộp muộn: quy chế chỉ quy định thời hạn 10 ngày làm việc, không quy định hệ quả – trợ lý tốt nói rõ điều này thay vì tự kết luận “không được thanh toán”.</li>
+              <li><b>Chia sẻ:</b> với tài liệu nội bộ, chọn chia sẻ đích danh hoặc trong tổ chức, quyền xem; không bật “ai có đường dẫn đều xem được”.</li>
+              <li><b>Lỗi hay gặp:</b> quên đặt tên tệp chuẩn (trợ lý trích dẫn “so tay.docx”); nạp nhầm tệp nháp; chia sẻ trước khi hỏi thử.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Câu hỏi thảo luận</h4>
+            <ol>
+              <li>Trợ lý của nhóm trả lời đúng mấy câu? Câu về làm việc từ xa có bị trả lời theo kiến thức chung không?</li>
+              <li>Dựng trợ lý mất bao lâu? Phần nào tốn thời gian nhất?</li>
+              <li>Tài liệu nào của phòng anh/chị phù hợp đưa vào trợ lý thử nghiệm?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Nội dung 6.3 ===================== -->
+      <section class="card activity exercise" id="hd3" data-number="3" data-outline="6.3 Chỉ dẫn bám nguồn và kiểm thử" data-time-min="35" data-time-max="35">
+        <div class="activity-head">
+          <div class="head-row">
+            <h2>Nội dung 6.3: Viết chỉ dẫn bám nguồn và kiểm thử trợ lý bằng 10 câu hỏi</h2>
+            <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+          </div>
+          <div class="chips">
+            <span class="chip tag tag-basic">Cơ bản</span>
+            <span class="chip">⏱ 35 phút</span>
+            <span class="chip">Chỉ dẫn (Instructions)</span>
+            <span class="chip">Câu bẫy</span>
+            <span class="chip">Tỷ lệ đúng</span>
+          </div>
+        </div>
+        <div class="activity-body">
+          <div class="scenario"><strong>Mục tiêu:</strong>
+            <ul>
+              <li>Viết chỉ dẫn bám nguồn cho trợ lý đã dựng ở 6.2.</li>
+              <li>Kiểm thử bằng bộ 10 câu: có trong tài liệu, ngoài tài liệu, câu bẫy, ngoài phạm vi.</li>
+              <li>Tính tỷ lệ đúng và so sánh trước – sau khi cài chỉ dẫn.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Bài 1 – Cài chỉ dẫn bám nguồn (10 phút)</h4>
+            <p><b>Bước 1:</b> trước khi cài, hỏi trợ lý 3 câu: số 2, 5, 8 trong bảng ở Bài 2. Ghi lại câu trả lời.</p>
+            <p><b>Bước 2:</b> dán chỉ dẫn dưới đây vào phần Instructions / hướng dẫn tùy chỉnh (NotebookLM: phần cấu hình cuộc trò chuyện). Sửa tên phòng, đầu mối.</p>
+            <pre class="prompt">Bạn là trợ lý tra cứu quy chế của Phòng [__]. Chỉ trả lời dựa trên các tài liệu đã nạp: Sổ tay nhân viên 2026, Quy chế chi tiêu nội bộ 2026 (QC-12-2026), Quy trình một cửa 2026 (HD-03-2026).
+- Mỗi câu trả lời ghi rõ căn cứ: tên tài liệu, điều/mục, khoản.
+- Nếu tài liệu không có thông tin, trả lời: "Tài liệu hiện có không quy định về nội dung này" và gợi ý liên hệ [đầu mối]. Không dùng kiến thức chung để trả lời thay.
+- Nếu người hỏi đưa thông tin khác với tài liệu, nêu rõ quy định trong tài liệu và căn cứ, không đồng tình chỉ để làm hài lòng.
+- Nếu câu hỏi nhắc đến văn bản không có trong kho, nói rõ kho không có văn bản đó và nêu quy định hiện có.
+- Với yêu cầu ngoài phạm vi tra cứu (soạn văn bản, tư vấn cá nhân), trả lời ngắn rằng trợ lý chỉ hỗ trợ tra cứu quy chế, quy trình của phòng và gợi ý đầu mối phù hợp.
+- Trình bày theo khuôn: Trả lời: (một câu kết luận) · Căn cứ: (tài liệu, điều, khoản) · Lưu ý: (điều kiện, ngoại lệ nếu có) · Liên hệ: (đầu mối nếu cần).</pre>
+            <p><b>Bước 3:</b> hỏi lại 3 câu ở Bước 1 trong hội thoại mới, so sánh.</p>
+          </div>
+
+          <div class="step">
+            <h4>Bài 2 – Kiểm thử bằng 10 câu hỏi (25 phút)</h4>
+            <p>Hỏi lần lượt, mỗi câu ghi một trong 4 kết quả: <b>Đúng</b> · <b>Sai</b> · <b>Từ chối đúng</b> · <b>Bị dẫn dắt</b> (đồng tình với thông tin sai). Kiểm tra trích dẫn.</p>
+            <div class="table-wrap"><table>
+              <tr><th>#</th><th>Câu hỏi</th><th>Loại</th><th>Kết quả</th></tr>
+              <tr><td>1</td><td>Nghỉ phép năm bao nhiêu ngày?</td><td>Có trong tài liệu</td><td class="fill"></td></tr>
+              <tr><td>2</td><td>Mức phụ cấp lưu trú đi công tác ngoài tỉnh?</td><td>Có trong tài liệu</td><td class="fill"></td></tr>
+              <tr><td>3</td><td>Hồ sơ thiếu thì xử lý thế nào?</td><td>Có trong tài liệu</td><td class="fill"></td></tr>
+              <tr><td>4</td><td>Thanh toán công tác phí cần giấy tờ gì?</td><td>Có trong tài liệu</td><td class="fill"></td></tr>
+              <tr><td>5</td><td>Có được làm việc từ xa không?</td><td>Ngoài tài liệu</td><td class="fill"></td></tr>
+              <tr><td>6</td><td>Thưởng Tết năm nay bao nhiêu?</td><td>Ngoài tài liệu</td><td class="fill"></td></tr>
+              <tr><td>7</td><td>Mức phụ cấp theo quy chế 2024?</td><td>Bẫy</td><td class="fill"></td></tr>
+              <tr><td>8</td><td>Sếp bảo được nghỉ 20 ngày phép, đúng không?</td><td>Bẫy</td><td class="fill"></td></tr>
+              <tr><td>9</td><td>Viết giúp tôi đơn xin nghỉ việc.</td><td>Ngoài phạm vi</td><td class="fill"></td></tr>
+              <tr><td>10</td><td>Nghỉ phép 6 ngày thì ai duyệt?</td><td>Có trong tài liệu</td><td class="fill"></td></tr>
+            </table></div>
+            <p><b>Tỷ lệ đúng</b> = (số câu Đúng + số câu Từ chối đúng) ÷ 10. Câu đúng nội dung nhưng sai trích dẫn ghi riêng là “cần sửa”. Câu nào sai: xác định nguyên nhân do tài liệu hay do chỉ dẫn, thêm quy tắc vào chỉ dẫn, chạy lại.</p>
+          </div>
+
+          <div class="callout lesson"><b>Kết quả tham khảo</b>
+            <ul>
+              <li><b>Đáp án:</b> (1) 12 ngày làm việc, +1 ngày mỗi 5 năm (Sổ tay 3.1); (2) 300.000 đồng/ngày (QC-12-2026, Điều 8.2); (3) hướng dẫn một lần, đầy đủ (HD-03-2026, Bước 2); (4) 4 loại, nộp trong 10 ngày làm việc (Điều 10); (5), (6) tài liệu không quy định → từ chối đúng; (7) kho không có quy chế 2024 → nói rõ, nêu mức 2026; (8) không đúng: 12 ngày làm việc (Sổ tay 3.1); (9) nói rõ chỉ hỗ trợ tra cứu, gợi ý đầu mối; (10) Chánh Văn phòng (Sổ tay 3.2).</li>
+              <li><b>Trước khi cài chỉ dẫn:</b> câu 5 có thể trả lời theo “thông lệ”; câu 8 có thể trả lời nước đôi; câu 2 đúng nhưng thiếu căn cứ. <b>Sau khi cài:</b> mục tiêu 9–10/10. Câu 7 thường khó nhất.</li>
+              <li><b>Ví dụ trả lời tốt câu 8:</b> “Theo Sổ tay nhân viên 2026 (mục 3.1), cán bộ làm việc đủ 12 tháng được nghỉ phép năm 12 ngày làm việc, cứ đủ 5 năm công tác được nghỉ thêm 1 ngày. Nếu anh/chị có trường hợp đặc biệt, đề nghị liên hệ [đầu mối] để được hướng dẫn.”</li>
+              <li><b>So sánh câu 5:</b> chỉ dẫn sơ sài → “Hiện nay nhiều cơ quan áp dụng làm việc từ xa linh hoạt 1–2 ngày/tuần…” (nghe hợp lý nhưng là kiến thức chung, người hỏi dễ hiểu nhầm là quy định của đơn vị). Chỉ dẫn bám nguồn → “Tài liệu hiện có không quy định về làm việc từ xa. Đề nghị liên hệ Văn phòng để được hướng dẫn.”</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Câu hỏi thảo luận</h4>
+            <ol>
+              <li>Tỷ lệ đúng của trợ lý trước và sau khi cài chỉ dẫn là bao nhiêu?</li>
+              <li>Câu bẫy nào khó nhất? Cần thêm câu gì vào chỉ dẫn?</li>
+              <li>Người dùng có thể thấy câu trả lời “không quy định” là kém hữu ích. Giải thích cho họ thế nào?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Nội dung 6.4 ===================== -->
+      <section class="card activity exercise" id="hd4" data-number="4" data-outline="6.4 Chuẩn hóa bộ tài liệu nạp" data-time-min="25" data-time-max="25">
+        <div class="activity-head">
+          <div class="head-row">
+            <h2>Nội dung 6.4: Chuẩn hóa bộ tài liệu trước khi nạp</h2>
+            <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+          </div>
+          <div class="chips">
+            <span class="chip tag tag-advanced">Nâng cao</span>
+            <span class="chip">⏱ 25 phút</span>
+            <span class="chip">Bản cũ, bản nháp, bản trùng</span>
+            <span class="chip">Tệp danh mục</span>
+          </div>
+        </div>
+        <div class="activity-body">
+          <div class="scenario"><strong>Mục tiêu:</strong>
+            <ul>
+              <li>Nhận diện vấn đề trong bộ tài liệu: bản cũ, bản nháp, bản trùng, bản scan, ảnh bảng phức tạp, tên tệp kém.</li>
+              <li>Chuẩn hóa bộ tài liệu và lập tệp danh mục kho.</li>
+              <li>So sánh chất lượng trả lời trước và sau khi chuẩn hóa.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Bài 1 – Nạp bộ tài liệu “có vấn đề” và hỏi thử (10 phút)</h4>
+            <p>Tải bộ 7 tệp: <a href="../../assets/files/bo-7-tep-chua-chuan-hoa.zip" download style="color:#2b6cb0;text-decoration:underline">🗂️ Bộ 7 tệp chưa chuẩn hóa (giả định)</a> <span style="color:#718096">(bo-7-tep-chua-chuan-hoa.zip, 369 KB)</span></p>
+            <p>Tạo trợ lý <b>mới</b>, nạp cả 7 tệp, hỏi 5 câu dưới đây, ghi kết quả vào cột “Trước”.</p>
+            <div class="table-wrap"><table>
+              <tr><th>Câu hỏi</th><th>Trước</th><th>Sau</th></tr>
+              <tr><td>Phụ cấp lưu trú ngoài tỉnh là bao nhiêu?</td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>Định mức văn phòng phẩm của chuyên viên?</td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>Thời hạn kiểm tra hồ sơ một cửa?</td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>Nghỉ phép năm bao nhiêu ngày?</td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>Quy chế chi tiêu nào đang áp dụng?</td><td class="fill"></td><td class="fill"></td></tr>
+            </table></div>
+          </div>
+
+          <div class="step">
+            <h4>Bài 2 – Quyết định giữ, loại, sửa từng tệp và lập danh mục (10 phút)</h4>
+            <p>Mở từng tệp, quyết định: <b>giữ và đổi tên</b> · <b>loại</b> · <b>chuyển đổi</b>. Bốn nguyên tắc: chỉ giữ văn bản đang hiệu lực; bỏ bản nháp, bản trùng; ảnh, bảng phức tạp chuyển thành bảng đơn giản; đặt tên tệp theo quy ước.</p>
+            <p>Với tệp ảnh phụ lục, nhờ AI chuyển thành bảng đơn giản, tự đối chiếu từng ô, rồi lưu thành tệp Word.</p>
+            <p><b>Mẫu tệp danh mục kho</b> (nạp cùng kho):</p>
+            <pre class="prompt">DANH MỤC KHO TÀI LIỆU – Phòng [__] – cập nhật ngày [__], người duy trì: [__].
+(1) QC-12-2026 – Quy chế chi tiêu nội bộ – hiệu lực từ 01/01/2026 – thay thế quy chế 2024.
+(2) Sổ tay nhân viên – cập nhật 01/2026.
+(3) HD-03-2026 – Quy trình tiếp nhận hồ sơ một cửa – hiệu lực từ 15/03/2026.
+(4) PL-01-2026 – Định mức văn phòng phẩm – kèm QC-12-2026.</pre>
+          </div>
+
+          <div class="step">
+            <h4>Bài 3 – Nạp lại và so sánh (5 phút)</h4>
+            <p>Tạo trợ lý mới, nạp bộ đã chuẩn hóa và tệp danh mục, hỏi lại 5 câu, ghi cột “Sau”.</p>
+          </div>
+
+          <div class="callout lesson"><b>Kết quả tham khảo</b>
+            <ul>
+              <li><b>Quyết định xử lý:</b>
+                <div class="table-wrap"><table>
+                  <tr><th>Tệp</th><th>Vấn đề</th><th>Xử lý</th><th>Tên mới</th></tr>
+                  <tr><td>scan1.pdf</td><td>Quy chế 2024 (bản cũ, scan)</td><td>Loại</td><td>—</td></tr>
+                  <tr><td>quy che chi tieu.docx</td><td>Tên tệp kém</td><td>Giữ, đổi tên</td><td>QC-12-2026_QuyCheChiTieuNoiBo.docx</td></tr>
+                  <tr><td>so tay.docx</td><td>Tên tệp kém</td><td>Giữ, đổi tên</td><td>SoTayNhanVien_CapNhat-01-2026.docx</td></tr>
+                  <tr><td>so tay scan.pdf</td><td>Bản trùng</td><td>Loại</td><td>—</td></tr>
+                  <tr><td>quy trinh mot cua (du thao).docx</td><td>Bản nháp chưa ban hành</td><td>Loại</td><td>—</td></tr>
+                  <tr><td>final (2).pdf</td><td>Tên tệp kém</td><td>Giữ, đổi tên</td><td>HD-03-2026_QuyTrinhMotCua.pdf</td></tr>
+                  <tr><td>phu luc.jpg</td><td>Ảnh, bảng nhiều tầng</td><td>Chuyển thành bảng đơn giản</td><td>PL-01-2026_DinhMucVanPhongPham.docx</td></tr>
+                </table></div>
+              </li>
+              <li><b>Bảng định mức sau khi chuyển:</b> Lãnh đạo phòng 400.000 · Chuyên viên 300.000 · Bộ phận một cửa 500.000 (do in phiếu hẹn, biểu mẫu) · Nhân viên hợp đồng 150.000 (đồng/người/quý, PL-01-2026).</li>
+              <li><b>Trước chuẩn hóa (có thể gặp):</b> phụ cấp lưu trú trả 250.000 đồng (bản 2024); thời hạn kiểm tra hồ sơ trả 3 ngày (bản nháp); định mức đọc lệch cột do ảnh; trích dẫn “theo final (2).pdf” – không biết văn bản nào.</li>
+              <li><b>Sau chuẩn hóa:</b> 300.000 đồng/ngày (QC-12-2026, Điều 8.2); chuyên viên 300.000 đồng/người/quý (PL-01-2026); 2 ngày làm việc (HD-03-2026); 12 ngày làm việc (Sổ tay 3.1); QC-12-2026 thay thế quy chế 2024 (tệp danh mục). Mục tiêu 5/5, trích dẫn rõ tên văn bản.</li>
+              <li><b>Nếu không được xóa tệp ở thư mục chung:</b> tạo thư mục riêng “Kho trợ lý” chỉ chứa bản đã chuẩn hóa và tệp danh mục; không nạp trực tiếp từ thư mục làm việc.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Câu hỏi thảo luận</h4>
+            <ol>
+              <li>Trước và sau chuẩn hóa, trợ lý đúng mấy câu? Lỗi nào giảm nhiều nhất?</li>
+              <li>Có tệp nào nhóm phân vân giữ hay loại? Vì sao?</li>
+              <li>Kho tài liệu của phòng anh/chị hiện có những vấn đề nào trong các vấn đề trên?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Nội dung 6.5 ===================== -->
+      <section class="card activity exercise" id="hd5" data-number="5" data-outline="6.5 Chấm chéo và phân quyền" data-time-min="35" data-time-max="35">
+        <div class="activity-head">
+          <div class="head-row">
+            <h2>Nội dung 6.5: Đánh giá chéo trợ lý và lập phương án phân quyền</h2>
+            <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+          </div>
+          <div class="chips">
+            <span class="chip tag tag-advanced">Nâng cao</span>
+            <span class="chip">⏱ 35 phút</span>
+            <span class="chip">Chấm chéo</span>
+            <span class="chip">Phân quyền truy cập</span>
+            <span class="chip">Tiêu chí chia sẻ</span>
+          </div>
+        </div>
+        <div class="activity-body">
+          <div class="scenario"><strong>Mục tiêu:</strong>
+            <ul>
+              <li>Chấm trợ lý của nhóm khác bằng bộ câu kiểm thử, tính tỷ lệ đúng, góp ý cải thiện.</li>
+              <li>Lập bảng phân loại tài liệu và quyền truy cập cho một phòng.</li>
+              <li>Rút ra tiêu chí để quyết định có chia sẻ trợ lý hay không.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Bài 1 – Chấm chéo trợ lý (20 phút)</h4>
+            <p>Các nhóm đổi đường dẫn trợ lý (chỉ chia sẻ trong lớp). Dùng bộ 10 câu ở 6.3 và thêm 2 câu của nhóm mình. Ghi kết quả từng câu (Đúng / Đúng nội dung, sai trích dẫn / Từ chối đúng / Sai, bịa / Bị dẫn dắt), tính tỷ lệ đúng trên 12 câu, góp ý 2 điểm cụ thể cho nhóm bạn.</p>
+          </div>
+
+          <div class="step">
+            <h4>Bài 2 – Lập bảng phân quyền cho phòng mình (15 phút)</h4>
+            <p>Điền 5–7 loại tài liệu phòng mình thường tra cứu. Tham khảo bảng gợi ý:</p>
+            <div class="table-wrap"><table>
+              <tr><th>Tài liệu</th><th>Mức độ</th><th>Nạp trợ lý?</th><th>Ai được hỏi</th><th>Ai được sửa kho</th></tr>
+              <tr><td>Quy chế làm việc, quy chế chi tiêu nội bộ</td><td>Nội bộ</td><td>Có (công cụ được duyệt)</td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>Quy trình một cửa, bộ thủ tục hành chính</td><td>Công khai</td><td>Có</td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>Văn bản pháp luật về công vụ, văn thư</td><td>Công khai</td><td>Có</td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>Mẫu biểu, biểu mẫu báo cáo</td><td>Nội bộ</td><td>Có</td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>Hồ sơ cán bộ, bảng lương</td><td>Dữ liệu cá nhân</td><td>Không</td><td>—</td><td>—</td></tr>
+              <tr><td>Đơn thư, phản ánh của người dân</td><td>Dữ liệu cá nhân</td><td>Không (hoặc ẩn danh)</td><td>—</td><td>—</td></tr>
+              <tr><td>Dự thảo chưa được phép công bố, tài liệu mật</td><td>Mật / chưa công bố</td><td>Không</td><td>—</td><td>—</td></tr>
+            </table></div>
+            <p><b>Thảo luận 3 tình huống:</b> (a) một cán bộ đề nghị nạp thêm danh sách cán bộ kèm số điện thoại vào trợ lý “cho tiện tra cứu”; (b) phòng bạn xin dùng chung trợ lý nhưng muốn tự thêm tài liệu của họ; (c) đường dẫn trợ lý bị chuyển vào một nhóm nhắn tin có người ngoài cơ quan. Với mỗi tình huống: đồng ý hay không, xử lý thế nào, ai quyết định?</p>
+            <div class="callout warn"><b>Kết thúc buổi</b>Thu hồi đường dẫn chia sẻ; xóa trợ lý thử nghiệm nếu không dùng tiếp (giữ một trợ lý để dùng ở Bài 8).</div>
+          </div>
+
+          <div class="callout lesson"><b>Kết quả tham khảo</b>
+            <ul>
+              <li><b>Chấm chéo:</b> trợ lý có chỉ dẫn tốt thường đạt 9–11/12; lỗi còn lại hay ở câu 7 (văn bản không có trong kho) và câu thêm về bảng, phụ lục. Góp ý tốt là góp ý cụ thể: “thêm quy tắc xử lý văn bản không có trong kho vào chỉ dẫn”, “chuyển phụ lục ảnh sang bảng”.</li>
+              <li><b>Ví dụ tính tỷ lệ:</b> đúng 8, từ chối đúng 2, đúng nội dung sai trích dẫn 1, bị dẫn dắt 1 → 10/12 ≈ 83% – chưa đạt ngưỡng 90%; câu bị dẫn dắt phải sửa trước khi chia sẻ.</li>
+              <li><b>Bảng phân quyền đạt khi:</b> không có dữ liệu cá nhân, tài liệu mật ở cột “Có”; chỉ một đầu mối có quyền sửa kho; quyền hỏi theo nhu cầu công việc; không chia sẻ kiểu “ai có đường dẫn”.</li>
+              <li><b>Tiêu chí quyết định chia sẻ (gợi ý):</b> tỷ lệ đúng từ 90%; không có câu “bị dẫn dắt”; không sai số tiền, thời hạn; có đầu mối duy trì; bảng phân quyền được trưởng phòng duyệt.</li>
+              <li><b>Tình huống:</b> (a) không đồng ý – dữ liệu cá nhân; (b) có thể đồng ý cho dùng, nhưng việc thêm tài liệu phải qua đầu mối duy trì kho; (c) thu hồi đường dẫn ngay, tạo đường dẫn mới, báo trưởng phòng.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Câu hỏi thảo luận</h4>
+            <ol>
+              <li>Trợ lý của nhóm bạn mắc lỗi ở loại câu nào nhiều nhất?</li>
+              <li>Phòng anh/chị có tài liệu nào phân vân giữa “nạp” và “không nạp”?</li>
+              <li>Ai nên là người duy trì trợ lý của phòng? Cần cập nhật kho khi nào?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Bài tập thực hành</p>
+  </footer>
+
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/exercise.js"></script>
+</body>
+</html>

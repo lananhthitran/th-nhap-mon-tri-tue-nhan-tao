@@ -1,0 +1,61 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: #222;
+  background: #f4f6f8;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.site-header {
+  background: #2b6cb0;
+  color: #fff;
+  text-align: center;
+  padding: 40px 16px;
+}
+.site-header h1 { font-size: 2rem; }
+.site-header p { opacity: .85; margin-top: 6px; }
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* Danh sách chương */
+.chapter-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+.chapter-card {
+  display: block;
+  background: #fff;
+  border: 1px solid #dde3ea;
+  border-radius: 8px;
+  padding: 20px;
+  transition: transform .15s, box-shadow .15s;
+}
+.chapter-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0,0,0,.1);
+}
+.chapter-card span { display: block; font-weight: bold; font-size: 1.1rem; color: #2b6cb0; }
+.chapter-card small { color: #666; }
+
+.back-link { display: inline-block; margin-bottom: 16px; color: #2b6cb0; }
+.back-link:hover { text-decoration: underline; }
+
+.site-footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+  font-size: .9rem;
+}
+
+a[download] {
+  color: #2b6cb0;
+  text-decoration: underline;
+}

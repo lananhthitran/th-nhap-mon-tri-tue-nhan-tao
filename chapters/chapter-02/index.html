@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài 2: Kỹ thuật ra lệnh và soạn thảo văn bản hành chính - Bài tập thực hành</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/exercise.css">
+</head>
+<body class="has-topbar">
+
+  <!-- Thanh trên cùng -->
+  <header class="topbar">
+    <a class="back-link" href="../../index.html">&larr; Back</a>
+    <strong class="topbar-title">Bài 2: Kỹ thuật ra lệnh và soạn thảo văn bản hành chính</strong>
+  </header>
+
+  <!-- Tổng thời gian -->
+  <div class="time-strip">
+    <div class="time-total" id="timeTotal" title="Tổng thời gian các hoạt động đã chọn">00 minute</div>
+  </div>
+
+  <div class="layout">
+
+    <!-- Outline bên trái (JS tự tạo) -->
+    <aside class="sidebar">
+      <h3>Nội dung bài</h3>
+      <nav id="outline"></nav>
+    </aside>
+
+    <main class="content">
+
+      <div class="page-title">
+        <h1>Bài thực hành 2: Kỹ thuật ra lệnh và soạn thảo văn bản hành chính</h1>
+        <p>Viết câu lệnh đủ thông tin để AI soạn đúng văn bản, xây thư viện mẫu dùng lại và kiểm soát nội dung AI tự thêm</p>
+      </div>
+
+      <!-- Mở đầu -->
+      <section class="card" id="gioithieu" data-outline="Mục tiêu & quy tắc làm bài">
+        <h2>Mục tiêu & quy tắc làm bài</h2>
+        <h3>Bài gồm 5 nội dung:</h3>
+        <ul>
+          <li><b>2.1</b> Viết câu lệnh rõ ràng: người đọc, mục đích, nội dung, định dạng.</li>
+          <li><b>2.2</b> Xây dựng thư viện câu lệnh mẫu để dùng lại.</li>
+          <li><b>2.3</b> Soạn công văn phúc đáp và email phản hồi khách hàng.</li>
+          <li><b>2.4</b> Xử lý tình huống khó: phân loại theo ví dụ mẫu, email xin lùi hạn, đóng vai, phiếu trình.</li>
+          <li><b>2.5</b> Xử lý hồ sơ nhiều tài liệu bằng chuỗi câu lệnh và tạo trợ lý soạn thảo.</li>
+        </ul>
+        
+        <h3>Quy tắc làm bài</h3>
+        <ol>
+          <li>Mỗi việc mở một hội thoại mới, trừ khi đề bài yêu cầu làm liên tiếp.</li>
+          <li>Toàn bộ dữ liệu trong bài là giả định. Không dán tài liệu thật của cơ quan.</li>
+          <li>Đọc kỹ văn bản AI soạn: gạch chân mọi thông tin mà câu lệnh <b>không</b> cung cấp. Đó là phần AI tự thêm.</li>
+          <li>Chỉ đọc phần <b>Kết quả tham khảo</b> sau khi đã tự làm xong.</li>
+        </ol>
+      </section>
+
+      <!-- Công cụ -->
+      <section class="card" id="congcu" data-outline="Công cụ dùng trong bài">
+        <h2>Công cụ dùng trong bài</h2>
+        <div class="table-wrap"><table>
+          <tr><th>Công cụ</th><th>Dùng cho</th><th>Truy cập</th></tr>
+          <tr><td><b>ChatGPT / Claude / Gemini</b></td><td>Tất cả nội dung</td><td><a href="https://chatgpt.com" target="_blank" rel="noopener" style="color:#2b6cb0;text-decoration:underline">chatgpt.com</a> · <a href="https://claude.ai" target="_blank" rel="noopener" style="color:#2b6cb0;text-decoration:underline">claude.ai</a> · <a href="https://gemini.google.com" target="_blank" rel="noopener" style="color:#2b6cb0;text-decoration:underline">gemini.google.com</a></td></tr>
+          <tr><td><b>Projects / GPTs / Gems</b></td><td>2.5 – tạo trợ lý soạn thảo (nếu tài khoản hỗ trợ)</td><td>Trong giao diện của từng công cụ</td></tr>
+          <tr><td><b>Microsoft Word</b></td><td>Lưu thư viện câu lệnh, rà soát dự thảo</td><td>Máy tính của học viên</td></tr>
+        </table></div>
+      </section>
+
+      <!-- Khung 5 thành phần của prompt -->
+      <section class="card" id="tailieu" data-outline="Khung 5 thành phần của một câu lệnh tốt">
+        <h2>Khung 5 thành phần của một câu lệnh tốt</h2>
+        <div class="table-wrap">
+          <table>
+            <tr>
+              <th>Thành phần</th>
+              <th>Trả lời câu hỏi</th>
+              <th>Ví dụ</th>
+            </tr>
+            <tr>
+              <td><b>Vai trò</b></td>
+              <td>AI đóng vai ai?</td>
+              <td>Bạn là công chức Văn phòng UBND phường</td>
+            </tr>
+            <tr>
+              <td><b>Bối cảnh</b></td>
+              <td>Văn bản dùng ở đâu, cho ai đọc, để làm gì?</td>
+              <td>Niêm yết tại trụ sở, người đọc là người dân</td>
+            </tr>
+            <tr>
+              <td><b>Nhiệm vụ</b></td>
+              <td>Cần AI làm gì, với thông tin nào?</td>
+              <td>Soạn thông báo lịch tiếp công dân, thông tin dán bên dưới</td>
+            </tr>
+            <tr>
+              <td><b>Định dạng</b></td>
+              <td>Trình bày thế nào, dài bao nhiêu?</td>
+              <td>Đúng thể thức thông báo, không quá 1 trang</td>
+            </tr>
+            <tr>
+              <td><b>Ràng buộc</b></td>
+              <td>Điều gì không được làm?</td>
+              <td>Chỉ dùng thông tin đã cho; thiếu thì ghi [cần bổ sung]</td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <div class="filter-bar">
+        <button class="active" data-filter="all">Tất cả</button>
+        <button data-filter="basic">Cơ bản</button>
+        <button data-filter="advanced">Nâng cao</button>
+      </div>
+
+      <div class="select-bar">
+        <label class="check"><input type="checkbox" id="selectBasic"> Chọn tất cả Cơ bản</label>
+        <label class="check"><input type="checkbox" id="selectAdvanced"> Chọn tất cả Nâng cao</label>
+      </div>
+
+
+      <!-- ===================== Nội dung 2.1 ===================== -->
+      <section class="card activity exercise" id="hd1" data-number="1" data-outline="2.1 Viết câu lệnh rõ ràng" data-time-min="30" data-time-max="30">
+        <div class="activity-head">
+          <div class="head-row">
+            <h2>Nội dung 2.1: Viết câu lệnh rõ ràng – người đọc, mục đích, nội dung, định dạng</h2>
+            <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+          </div>
+          <div class="chips">
+            <span class="chip tag tag-basic">Cơ bản</span>
+            <span class="chip">⏱ 30 phút</span>
+            <span class="chip">Câu lệnh mơ hồ / rõ ràng</span>
+            <span class="chip">Chấm theo tiêu chí</span>
+            <span class="chip">Làm theo nhóm</span>
+          </div>
+        </div>
+        <div class="activity-body">
+          <div class="scenario"><strong>Mục tiêu:</strong>
+            <ul>
+              <li>Viết câu lệnh đủ thông tin cho một văn bản thật; thấy kết quả khác thế nào so với câu lệnh mơ hồ.</li>
+              <li>Dùng bảng tiêu chí để chấm kết quả khách quan.</li>
+              <li>Cải tiến câu lệnh bằng vòng phản biện: nhờ AI đóng vai người đọc để tìm chỗ chưa rõ.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Bài 1 – Viết lại câu lệnh mơ hồ thành câu lệnh rõ ràng (15 phút)</h4>
+            <p><b>Yêu cầu:</b> chọn 2 trong 5 câu lệnh dưới đây. Với mỗi câu, chạy bản mơ hồ trước, sau đó viết lại theo khung 5 thành phần (dùng thông tin giả định) và chạy bản mới trong <b>hội thoại mới</b>. So sánh hai kết quả.</p>
+            <div class="table-wrap"><table>
+              <tr><th>#</th><th>Câu lệnh mơ hồ</th><th>Thông tin cần bổ sung (gợi ý)</th></tr>
+              <tr><td>1</td><td>Viết báo cáo tháng.</td><td>Đơn vị, kỳ báo cáo, gửi ai, số liệu chính (dán vào), bố cục, độ dài</td></tr>
+              <tr><td>2</td><td>Tóm tắt <a href="../../assets/content/chapter-02/bien-ban-cuoc-hop.docx" download>📄 Kết luận cuộc họp</a>.</td><td>Văn bản gì, tóm tắt cho ai, để làm gì, bao nhiêu ý, độ dài</td></tr>
+              <tr><td>3</td><td>Soạn email cho đối tác.</td><td>Đối tác là ai, mục đích, nội dung chính, giọng văn, xưng hô</td></tr>
+              <tr><td>4</td><td>Làm kế hoạch tập huấn.</td><td>Chủ đề, đối tượng, số người, thời gian, kinh phí, mẫu kế hoạch</td></tr>
+              <tr><td>5</td><td>Viết bài đăng fanpage về dịch vụ công.</td><td>Dịch vụ nào, người đọc, thông điệp chính, độ dài, lời kêu gọi</td></tr>
+            </table></div>
+            <p>Ví dụ: Chạy câu lệnh sau với câu 2.</p>
+            <pre class="prompt">Tóm tắt Thông báo kết luận cuộc họp dưới đây 
+            [dán văn bản]</pre>
+            <p>Chạy lại với câu lệnh rõ ràng hơn.</p>
+            <pre class="prompt">Tóm tắt Thông báo kết luận cuộc họp dưới đây cho Trưởng phòng đọc nhanh trên điện thoại, gồm 5 ý chính, mỗi ý không quá 20 từ; cuối cùng liệt kê việc phòng mình phải làm, có thời hạn. Không thêm thông tin ngoài văn bản.
+            [dán văn bản]</pre>
+            <p><b>Câu hỏi:</b> câu lệnh mơ hồ cho kết quả “chung chung” ở điểm nào? AI đã tự giả định những gì (đơn vị, số liệu, người nhận)?</p>
+          </div>
+
+          <div class="step">
+            <h4>Bài 2 – Thi viết câu lệnh soạn thông báo (15 phút, theo nhóm)</h4>
+            <p><b>Vòng 1 (8 phút):</b> mỗi nhóm viết câu lệnh để AI soạn thông báo theo đề bài dưới đây, chạy và nộp kết quả.</p>
+            <div class="scenario"><span class="section-icon">📌</span>
+              <strong>ĐỀ THI (giả định):</strong> Anh/chị hãy viết câu lệnh để AI soạn thông báo lịch tiếp công dân định kỳ tháng 12/2026 của UBND phường [__], niêm yết tại trụ sở và đăng trên cổng thông tin. Thông tin: tiếp công dân định kỳ vào sáng thứ Năm các ngày 10/12 và 24/12/2026, từ 7h30 đến 11h30, tại Phòng tiếp công dân, tầng 1 trụ sở UBND phường; Chủ tịch UBND phường trực tiếp tiếp; công dân có thể đăng ký trước qua Bộ phận một cửa hoặc số điện thoại [__]; mang theo giấy tờ tùy thân và tài liệu liên quan.</div>
+            <p><i>Biến thể cho doanh nghiệp:</i> thông báo lịch bảo trì hệ thống phần mềm cho khách hàng – thời gian 22h00 thứ Bảy 12/12 đến 2h00 Chủ nhật 13/12/2026; các chức năng tạm dừng; kênh hỗ trợ khẩn cấp.</p>
+            <p><b>Vòng 2 (7 phút):</b> trong cùng hội thoại, gửi câu lệnh phản biện dưới đây. Dựa vào nhận xét, sửa câu lệnh của nhóm và chạy lại trong <b>hội thoại mới</b>.</p>
+            <pre class="prompt">Đóng vai người dân đọc thông báo này tại bảng tin của phường. Chỉ ra 3 điểm còn khó hiểu hoặc thiếu thông tin, và 1 điểm có thể gây hiểu nhầm. Chưa sửa – chỉ nhận xét.</pre>
+            <p><b>Chấm chéo:</b> các nhóm đổi kết quả, chấm theo thang 1–5. Nhóm thắng đưa câu lệnh vào thư viện chung (Nội dung 2.2).</p>
+            <div class="table-wrap"><table>
+              <tr><th>Tiêu chí</th><th>Vòng 1</th><th>Vòng 2</th></tr>
+              <tr><td>1. Đủ thông tin: ngày, giờ, địa điểm, người tiếp, đầu mối</td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>2. Đúng thể thức thông báo</td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>3. Không tự thêm thông tin không có trong đề</td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>4. Dễ hiểu với người dân</td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>5. Dùng được ngay, ít phải sửa</td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td><b>Tổng điểm</b></td><td class="fill">/25</td><td class="fill">/25</td></tr>
+            </table></div>
+          </div>
+
+          <div class="callout lesson"><b>Kết quả tham khảo</b>
+            <ul>
+              <li><b>Câu lệnh tham khảo cho đề thi:</b> “Bạn là công chức Văn phòng UBND phường, quen soạn văn bản theo Nghị định 30/2020/NĐ-CP. Soạn thông báo lịch tiếp công dân định kỳ tháng 12/2026 để niêm yết tại trụ sở và đăng cổng thông tin; người đọc là người dân, cần dễ hiểu. Thông tin: [dán toàn bộ thông tin đề thi]. Chỉ dùng thông tin đã cho; thông tin nào thiếu ghi [cần bổ sung]. Đúng thể thức thông báo, không quá 1 trang.”</li>
+              <li><b>Thường thấy:</b> vòng 2 tăng điểm rõ ở tiêu chí 3 (không tự thêm thông tin) và 4 (dễ hiểu với người dân) nhờ câu lệnh nêu rõ người đọc và ràng buộc “chỉ dùng thông tin đã cho”.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Câu hỏi thảo luận</h4>
+            <ol>
+              <li>Câu lệnh nào ở Bài 1 thay đổi kết quả nhiều nhất sau khi viết lại? Vì sao?</li>
+              <li>Câu lệnh của nhóm thắng có điểm gì khác?</li>
+              <li>Vòng phản biện “đóng vai người dân” phát hiện được điều gì mà nhóm không nghĩ tới?</li>
+              <li>AI có tự thêm thông tin nào ở vòng 1 không (số điện thoại, tên người tiếp, giấy tờ phải mang)?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Nội dung 2.2 ===================== -->
+      <section class="card activity exercise" id="hd2" data-number="2" data-outline="2.2 Thư viện câu lệnh mẫu" data-time-min="45" data-time-max="45">
+        <div class="activity-head">
+          <div class="head-row">
+            <h2>Nội dung 2.2: Xây dựng thư viện câu lệnh mẫu để dùng lại</h2>
+            <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+          </div>
+          <div class="chips">
+            <span class="chip tag tag-basic">Cơ bản</span>
+            <span class="chip">⏱ 35 phút</span>
+            <span class="chip">Mẫu có chỗ trống</span>
+            <span class="chip">Thư viện của phòng</span>
+          </div>
+        </div>
+        <div class="activity-body">
+          <div class="scenario"><strong>Mục tiêu:</strong>
+            <ul>
+              <li>Biến một câu lệnh đã dùng tốt thành <b>mẫu có chỗ trống [__]</b> để dùng lại.</li>
+              <li>Chạy thử mẫu với thông tin cụ thể và sửa mẫu khi kết quả chưa đạt.</li>
+              <li>Lập thư viện cá nhân tối thiểu 5 mẫu cho công việc hằng ngày; biết đặt tên, phân loại, lưu trữ.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Bài 1 – Nhận diện 5 thành phần trong một mẫu câu lệnh (10 phút)</h4>
+            <p><b>Yêu cầu:</b> đọc mẫu phúc đáp dưới đây, chỉ ra đâu là Vai trò, Bối cảnh, Nhiệm vụ, Định dạng, Ràng buộc; khoanh các chỗ trống phải điền.</p>
+            <pre class="prompt">Bạn là chuyên viên [đơn vị] phụ trách [lĩnh vực]. [Tổ chức/cá nhân] đề nghị [nội dung]. Bối cảnh: [__]. Căn cứ: [danh sách văn bản]. Soạn công văn trả lời đúng [thể thức], giọng [trang trọng/thiện chí], dưới [1] trang. Không thêm căn cứ ngoài danh sách.</pre>
+          </div>
+
+          <div class="step">
+            <h4>Bài 2 – Chạy thử mẫu với thông tin cụ thể (15 phút)</h4>
+            <p><b>Yêu cầu:</b> chạy câu lệnh dưới đây với thông tin giả định đi kèm. Đọc kết quả: chỗ nào AI phải đoán? Sửa mẫu cho chặt hơn và chạy lại.</p>
+            <pre class="prompt">Bạn là chuyên viên văn phòng [đơn vị]. Soạn giấy mời [thành phần] dự [tên cuộc họp/hội nghị] vào [thời gian] tại [địa điểm], do [người chủ trì] chủ trì; nội dung: [__]; đề nghị [chuẩn bị gì]; đầu mối liên hệ [__]. Đúng thể thức Nghị định 30/2020/NĐ-CP, không quá 1 trang. Chỉ dùng thông tin đã cho, thiếu ghi [cần bổ sung].</pre>
+            <p>Thông tin giả định</p>
+            <pre class="textdata">Hội nghị tập huấn “Ứng dụng AI trong công tác văn phòng” · 8h00 – 11h30 thứ Ba, 15/12/2026 · Hội trường tầng 2 · Phó Chánh Văn phòng chủ trì · Thành phần: mỗi phòng cử 2 cán bộ · Đề nghị mang máy tính xách tay có kết nối internet · Đầu mối: đồng chí [__], số điện thoại [__].</pre>
+            <p><i>Quan sát:</i> tên đơn vị ban hành, số/ký hiệu, nơi nhận, người ký, họ tên và số điện thoại đầu mối. AI đã để
+              trống hay tự bịa?</p>
+          </div>
+
+          <div class="step">
+            <h4>Bài 3 – Lập thư viện câu lệnh cho công việc của mình (10 phút)</h4>
+            <p><b>Yêu cầu:</b> Tải và mở tệp <a href="../../assets/content/chapter-02/thu-vien-cau-lenh.docx" download>📄 Mẫu thư viện câu lệnh</a>, bổ sung ít nhất 5 mẫu cho việc anh/chị làm thường xuyên. Mỗi mẫu có: tên, khi nào dùng, biến cần điền, ghi chú.</p>
+            <p>Nếu chưa biết viết mẫu thế nào, nhờ AI hỏi lại mình trước rồi viết mẫu:</p>
+            <pre class="prompt">Tôi muốn nhờ AI [làm gì]. Trước khi làm, hãy hỏi tôi tối đa 6 câu để làm rõ bối cảnh, mục tiêu, đối tượng, định dạng. Sau khi tôi trả lời, hãy viết một câu lệnh hoàn chỉnh theo khung 5 thành phần, thay mọi thông tin cụ thể bằng chỗ trống [__], để tôi lưu vào thư viện.</pre>
+          </div>
+
+          <div class="callout lesson"><b>Kết quả tham khảo</b>
+            <ul>
+              <li><b>Mẫu tốt có:</b> tên rõ ràng; ghi chú khi nào dùng; đủ các thành phần cần thiết; chỗ trống cho mọi thông tin cụ thể; câu ràng buộc “chỉ dùng thông tin đã cho”, “thiếu ghi [cần bổ sung]”.</li>
+              <li><b>Bài 2:</b> giấy mời có đủ thời gian, địa điểm, chủ trì, thành phần, yêu cầu mang máy tính, đầu mối; số điện thoại giữ [__] hoặc [cần bổ sung], không bị AI tự điền.</li>
+              <li><b>Nên có trong thư viện:</b> giấy mời, báo cáo nhanh, tóm tắt văn bản, trả lời đơn thư, email xin ý kiến, thông báo nội bộ. Thư viện được bổ sung dần qua các bài sau.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Câu hỏi thảo luận</h4>
+            <ol>
+              <li>Mẫu nào cho kết quả dùng được ngay nhất? Vì sao?</li>
+              <li>Có mẫu nào AI vẫn tự thêm thông tin dù đã có câu ràng buộc? Sửa mẫu thế nào?</li>
+              <li>Thư viện nên lưu ở đâu để cả phòng dùng chung thuận tiện mà vẫn an toàn?</li>
+              <li>Ai nên chịu trách nhiệm cập nhật thư viện mẫu của phòng?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Nội dung 2.3 ===================== -->
+      <section class="card activity exercise" id="hd3" data-number="3" data-outline="2.3 Công văn phúc đáp và email" data-time-min="45" data-time-max="45">
+        <div class="activity-head">
+          <div class="head-row">
+            <h2>Nội dung 2.3: Soạn công văn phúc đáp và email phản hồi khách hàng</h2>
+            <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+          </div>
+          <div class="chips">
+            <span class="chip tag tag-basic">Cơ bản</span>
+            <span class="chip">⏱ 45 phút</span>
+            <span class="chip">Công văn</span>
+            <span class="chip">Email xoa dịu</span>
+            <span class="chip">Chuyển giọng văn</span>
+          </div>
+        </div>
+        <div class="activity-body">
+          <div class="scenario"><strong>Mục tiêu:</strong>
+            <ul>
+              <li>Soạn dự thảo công văn phúc đáp doanh nghiệp đúng thể thức, đúng giọng, chỉ dùng căn cứ do mình cung cấp.</li>
+              <li>Soạn email xoa dịu khách hàng theo cấu trúc rõ ràng; không để AI tự hứa bồi thường.</li>
+              <li>Rà soát dự thảo theo danh mục thể thức và nội dung trước khi trình ký.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Bài 1 – Soạn công văn phúc đáp doanh nghiệp (25 phút)</h4>
+            <p>Văn bản đề nghị của doanh nghiệp</p>
+            <pre class="textdata">Công ty TNHH [A] kính gửi Sở [__]. Công ty đã hai lần nộp hồ sơ đề nghị cấp [giấy phép X] (ngày 05/10/2026 và 02/11/2026) nhưng đều bị trả lại với lý do "hồ sơ chưa đầy đủ" mà không được hướng dẫn cụ thể còn thiếu giấy tờ gì. Việc chậm cấp phép khiến Công ty chưa thể triển khai dự án theo kế hoạch. Đề nghị Sở hướng dẫn rõ thành phần hồ sơ, trình tự thực hiện và thời hạn giải quyết để Công ty hoàn thiện hồ sơ. Đầu mối của Công ty: [__].</pre>
+            <p>Căn cứ giả định (dán vào câu lệnh ở chỗ “Căn cứ áp dụng”):</p>
+            <pre class="textdata">Quyết định số 125/QĐ-UBND ngày 15/3/2026 của UBND tỉnh [__] công bố thủ tục cấp [giấy phép X] (giả định): thành phần hồ sơ gồm (1) đơn đề nghị theo mẫu; (2) bản sao có chứng thực giấy tờ pháp lý của doanh nghiệp; (3) bản vẽ thiết kế có xác nhận của đơn vị tư vấn. Trình tự: nộp tại Bộ phận một cửa hoặc trực tuyến → Sở kiểm tra, hướng dẫn bổ sung một lần trong 2 ngày làm việc → thẩm định → cấp phép. Thời hạn giải quyết: 15 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ.
+Lý do trả hồ sơ của Công ty: thiếu bản sao có chứng thực giấy tờ pháp lý và bản vẽ thiết kế chưa có xác nhận của đơn vị tư vấn.</pre>
+            <p>Yêu cầu AI soạn công văn phúc đáp doanh nghiệp:</p>
+            <pre class="prompt">Bạn là chuyên viên Sở [__] phụ trách lĩnh vực [__], am hiểu thể thức văn bản theo Nghị định 30/2020/NĐ-CP. Bối cảnh: Công ty [A] đề nghị hướng dẫn thủ tục cấp [giấy phép X] (nội dung dán bên dưới); hồ sơ từng bị trả lại 2 lần. Căn cứ áp dụng: [dán căn cứ giả định ở trên]. Hãy soạn dự thảo công văn trả lời: trích yếu "V/v …", hướng dẫn thành phần hồ sơ và trình tự theo căn cứ trên, giải thích ngắn lý do trả hồ sơ, đầu mối liên hệ. Giọng văn trang trọng, thiện chí. Không tự thêm căn cứ pháp lý ngoài danh sách tôi cung cấp.
+[dán văn bản đề nghị của doanh nghiệp]</pre>
+            <p><i>Lưu ý: </i>Rà soát trước khi trình ký – đánh dấu ✓ từng mục:</p>
+            <div class="table-wrap"><table>
+              <tr><th>Thể thức</th><th>Nội dung</th></tr>
+              <tr><td>☐ Quốc hiệu, tiêu ngữ, tên cơ quan</td><td>☐ Căn cứ đúng danh sách đã cung cấp, không có căn cứ lạ</td></tr>
+              <tr><td>☐ Số, ký hiệu; địa danh, ngày tháng</td><td>☐ Trả lời đúng và đủ 3 câu hỏi của doanh nghiệp</td></tr>
+              <tr><td>☐ Trích yếu “V/v …” đúng nội dung</td><td>☐ Không hứa vượt thẩm quyền (ví dụ “cấp phép ngay”)</td></tr>
+              <tr><td>☐ Nơi nhận, chức vụ người ký</td><td>☐ Giọng văn trang trọng, thiện chí</td></tr>
+            </table></div>
+            <p>Chuyển giọng văn hành chính sang giọng thân thiện:</p>
+            <pre
+              class="prompt">Viết lại đoạn sau cho người dân đọc trên trang thông tin: thân thiện, dễ hiểu, giữ nguyên nội dung, dưới 80 từ.
+            "Qua xem xét hồ sơ của Công ty, Sở nhận thấy hồ sơ chưa đáp ứng thành phần theo quy định. Đề nghị Công ty bổ sung bản sao chứng thực giấy tờ pháp lý và bản vẽ thiết kế có xác nhận của đơn vị tư vấn, nộp lại tại Bộ phận một cửa."</pre>
+          </div>
+
+          <div class="step">
+            <h4>Bài 2 – Soạn email xoa dịu khách hàng phàn nàn (15 phút)</h4>
+            <p>Email phàn nàn của khách hàng</p>
+            <pre class="textdata">Tôi đặt mua 20 bộ bàn ghế văn phòng, mã đơn hàng DH-2611, hẹn giao ngày 20/11 nhưng đến 25/11 mới giao, không ai gọi báo trước. Tôi đã phải hoãn buổi khai trương chi nhánh. Đây là lần thứ hai công ty giao trễ. Tôi rất thất vọng và đang cân nhắc chuyển sang nhà cung cấp khác.
+– Chị Trần Thị M., Công ty [B]</pre>
+            <p>Câu lệnh (nguyên nhân và mức bù đắp do anh/chị quyết định, không để AI tự nghĩ):</p>
+            <pre class="prompt">Bạn là trưởng bộ phận chăm sóc khách hàng của Công ty Nội thất [__]. Khách hàng Trần Thị M. phàn nàn đơn hàng DH-2611 giao trễ 5 ngày và không ai báo trước (email dán bên dưới). Hãy soạn email: (1) xin lỗi chân thành, không đổ lỗi; (2) giải thích ngắn gọn nguyên nhân: xe giao hàng gặp sự cố, bộ phận điều phối không thông báo lại cho khách; (3) đề xuất bù đắp: giảm 5% giá trị đơn hàng DH-2611 và miễn phí giao hàng cho đơn tiếp theo; (4) cam kết cải thiện: gọi điện xác nhận trước mỗi lần giao. Giọng văn lịch sự, ấm áp; dưới 180 từ; có tiêu đề email. Không hứa thêm điều gì ngoài nội dung trên.
+[dán email của khách hàng]</pre>
+            <p><i>Kiểm tra kết quả:</i> Có câu không phù hợp không? Có lời hứa không có trong yêu cầu không? Xưng hô đúng quan hệ chưa?</p>
+            <p>Sau đó hỏi tiếp trong cùng hội thoại:</p>
+            <pre class="prompt">Viết thêm một phiên bản ngắn để nhắn qua Zalo.</pre>
+          </div>
+
+          <div class="callout lesson"><b>Kết quả tham khảo</b>
+            <ul>
+              <li><b>Công văn:</b> trích yếu dạng “V/v hướng dẫn hồ sơ đề nghị cấp [giấy phép X]”; nêu 3 thành phần hồ sơ, trình tự và thời hạn 15 ngày làm việc theo căn cứ đã cung cấp; giải thích lý do trả hồ sơ (thiếu bản sao chứng thực, bản vẽ chưa xác nhận); đầu mối liên hệ. Câu “không tự thêm căn cứ pháp lý” là chốt an toàn quan trọng: nếu bỏ câu này, AI có thể dẫn thêm luật, nghị định nghe hợp lý nhưng không kiểm chứng được.</li>
+              <li><b>Email tham khảo:</b> “Tiêu đề: Xin lỗi về việc giao hàng chậm đơn DH-2611. Kính gửi chị M., chúng tôi chân thành xin lỗi vì đơn hàng DH-2611 được giao chậm 5 ngày mà không thông báo trước, gây ảnh hưởng đến buổi khai trương chi nhánh của chị. Nguyên nhân là xe giao hàng gặp sự cố và bộ phận điều phối đã không báo lại cho chị. Để bù đắp, chúng tôi xin giảm 5% giá trị đơn hàng DH-2611 và miễn phí giao hàng cho đơn tiếp theo. Từ nay, chúng tôi sẽ gọi điện xác nhận trước mỗi lần giao. Mọi phản hồi, xin chị liên hệ trực tiếp [__]. Trân trọng.”</li>
+              <li><b>Kiểm tra email:</b> đủ 4 ý đúng trình tự; không tự hứa thêm quà tặng, bồi thường; không đổ lỗi cho bên vận chuyển.</li>
+              <li><b>Bài 3 – đoạn đã chuyển giọng:</b> “Hồ sơ của Công ty còn thiếu 2 loại giấy tờ: (1) bản sao có chứng thực giấy tờ pháp lý của Công ty; (2) bản vẽ thiết kế có xác nhận của đơn vị tư vấn. Mời Công ty bổ sung và nộp lại tại Bộ phận một cửa; nếu cần hỗ trợ, xin liên hệ chuyên viên phụ trách [__].”</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Câu hỏi thảo luận</h4>
+            <ol>
+              <li>Dự thảo công văn có tự thêm căn cứ, thời hạn không có trong danh sách không?</li>
+              <li>Khi rà soát, phần thể thức nào AI làm chưa đúng (số ký hiệu, nơi nhận…)?</li>
+              <li>Phiên bản ngắn gửi qua Zalo khác email ở điểm nào?</li>
+              <li>Nếu không cung cấp nguyên nhân và mức bù đắp, AI sẽ viết gì? Rủi ro là gì?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Nội dung 2.4 ===================== -->
+      <section class="card activity exercise" id="hd4" data-number="4" data-outline="2.4 Xử lý tình huống khó" data-time-min="45" data-time-max="45">
+        <div class="activity-head">
+          <div class="head-row">
+            <h2>Nội dung 2.4: Xử lý tình huống khó – sử dụng ví dụ mẫu, AI đóng vai, mẫu câu lệnh có cấu trúc</h2>
+            <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+          </div>
+          <div class="chips">
+            <span class="chip tag tag-advanced">Nâng cao</span>
+            <span class="chip">⏱ 45 phút</span>
+            <span class="chip">Ví dụ mẫu (few-shot)</span>
+            <span class="chip">Đóng vai</span>
+            <span class="chip">Phiếu trình</span>
+          </div>
+        </div>
+        <div class="activity-body">
+          <div class="scenario"><strong>Mục tiêu:</strong>
+            <ul>
+              <li>Dùng kỹ thuật ví dụ mẫu (few-shot) để AI phân loại, trình bày đúng theo khuôn mẫu mình mong muốn.</li>
+              <li>Soạn email khó (ví dụ: xin lùi thời hạn) với cấu trúc rõ ràng, giọng văn phù hợp với từng đối tượng nhận.</li>
+              <li>Luyện tập giao tiếp trong tình huống khó bằng cách giao vai cho AI (đóng vai lãnh đạo, đồng nghiệp, công
+                dân).</li>
+              <li>Điền mẫu câu lệnh có cấu trúc đúng quy định; yêu cầu AI ghi [cần bổ sung] ở mục còn thiếu thay vì tự điền.
+              </li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Bài 1 – Phân loại phản ánh bằng ví dụ mẫu (10 phút)</h4>
+            <p>Gửi AI câu lệnh dưới đây. Lưu ý: 3 ví dụ mẫu chỉ có 3 loại, chưa có ví dụ cho loại “Môi trường”.</p>
+            <pre class="prompt">Phân loại 10 phản ánh dưới đây vào một trong 4 loại: Hạ tầng / Thủ tục hành chính / Trật tự đô thị / Môi trường. Trình bày bảng 3 cột: STT – Phản ánh – Loại.
+Ví dụ mẫu:
+"Đèn đường ngõ 5 hỏng 1 tuần" → Hạ tầng
+"Hồ sơ nộp 20 ngày chưa có kết quả" → Thủ tục hành chính
+"Quán karaoke hát quá 23h" → Trật tự đô thị
+
+Phản ánh cần phân loại:
+(1) Rác thải tập kết sai giờ trước cổng chợ
+(2) Mặt đường tổ 3 sụt lún sau mưa
+(3) Xin cấp bản sao giấy khai sinh phải đi lại 3 lần
+(4) Xe ô tô đỗ chiếm vỉa hè trước trường học
+(5) Cống thoát nước khu tập thể bốc mùi
+(6) Không biết nộp hồ sơ đăng ký kinh doanh trực tuyến ở đâu
+(7) Biển báo giao thông ngã tư bị che khuất
+(8) Hàng quán lấn chiếm lòng đường buổi tối
+(9) Khói đốt rơm rạ ở cánh đồng giáp khu dân cư
+(10) Kết quả hồ sơ chuyển nhượng đất trễ hẹn 2 tuần</pre>
+            <p>Mở hội thoại mới, gửi lại câu lệnh nhưng bỏ tên 4 loại ở dòng đầu (chỉ để lại 3 ví dụ mẫu). AI có tự tạo loại “Môi trường” không, hay xếp (1), (5), (9) vào loại có sẵn?</p>
+          </div>
+
+          <div class="step">
+            <h4>Bài 2 – Soạn email xin lùi hạn cho hai người nhận (10 phút)</h4>
+            <p>Thông tin (giả định):</p>
+            <pre class="textdata">Báo cáo tổng hợp kết quả khảo sát 5 tỉnh · hạn cũ: thứ Ba 15/12/2026 · đề nghị lùi sang: thứ Ba 22/12/2026 · lý do: 2 tỉnh
+            gửi số liệu chậm, đến 10/12 mới nhận đủ · đã hoàn thành: 80% (phần phân tích 3 tỉnh) · kế hoạch: hoàn thành phân tích 2
+            tỉnh còn lại trước 18/12, gửi bản nháp xin ý kiến 19/12 · phương án dự phòng: gửi trước báo cáo 3 tỉnh vào đúng 15/12.
+            </pre> 
+            <pre class="prompt">Bạn là chuyên viên dự án. Tôi cần xin [sếp/đối tác] lùi hạn nộp [sản phẩm] từ [ngày cũ] sang [ngày mới] vì [lý do]. Phần đã hoàn thành: [__]. Hãy soạn email: nêu thẳng đề nghị ngay đoạn đầu, giải thích lý do khách quan, đưa kế hoạch cụ thể để hoàn thành, đề xuất phương án dự phòng. Giọng chuyên nghiệp, chủ động, không than vãn; dưới 150 từ.</pre>
+            <p>Sau đó hỏi tiếp:</p>
+            <pre class="prompt">Viết 2 phiên bản: một gửi sếp trực tiếp, một gửi đối tác bên ngoài.</pre>
+          </div>
+
+          <div class="step">
+            <h4>Bài 3 – Luyện giao tiếp khó bằng đóng vai (15 phút)</h4>
+            <p><b>Yêu cầu:</b> chọn một kịch bản, trả lời AI từng lượt (có thể dùng micro để nói). Cuối cùng đọc nhận xét của AI.</p>
+            <p>Kịch bản 1</p>
+            <pre class="prompt">Hãy đóng vai một người dân bức xúc đến Bộ phận một cửa vì hồ sơ chuyển nhượng quyền sử dụng đất đã trễ hẹn 2 tuần mà không ai thông báo. Tôi là cán bộ tiếp nhận. Hãy nói từng lượt, chờ tôi trả lời. Sau 5 lượt, nhận xét cách tôi giải thích: điểm tốt, điểm cần cải thiện.</pre>
+            <p>Kịch bản 2</p>
+            <pre class="prompt">Hãy đóng vai nhà tuyển dụng vị trí [chuyên viên văn phòng] tại [đơn vị]. Hỏi tôi 5 câu, gồm cả câu tình huống, từng câu một; sau mỗi câu trả lời nhận xét ngắn; kết thúc bằng đánh giá tổng thể.</pre>
+          </div>
+
+          <div class="step">
+            <h4>Bài 4 – Sử dụng mẫu câu lệnh có cấu trúc</h4>
+            <p>Yêu cầu AI điền thông tin vào đúng các phần có trong phiếu trình.</p>
+            <pre class="prompt">Dựa trên văn bản dưới đây, điền vào mẫu phiếu trình. Mục nào không có thông tin, ghi "[cần bổ sung]".
+PHIẾU TRÌNH
+1. Vấn đề cần xin ý kiến: …
+2. Tóm tắt nội dung (không quá 5 dòng): …
+3. Căn cứ: …
+4. Đề xuất của phòng: …
+5. Thời hạn cần quyết định: …
+
+Văn bản: "Trường Đại học [__] đề nghị Vụ phối hợp tổ chức hội thảo khoa học 'Ứng dụng trí tuệ nhân tạo trong nghiên cứu khoa học xã hội' vào tháng 3/2027, dự kiến 150 đại biểu; đề nghị Vụ cử 01 lãnh đạo phát biểu khai mạc và 02 chuyên viên tham gia Ban tổ chức; kinh phí do Trường bảo đảm. Đề nghị Vụ có ý kiến trước ngày 20/12/2026."</pre>
+          <p>Kiểm tra kết quả: mọi thông tin AI điền có đúng với dữ liệu đã cho không?</p>
+          </div>
+          
+          <div class="callout lesson"><b>Kết quả tham khảo</b>
+            <ul>
+              <li><b>Bài 1 (đáp án):</b> Hạ tầng: 2, 7 · Thủ tục hành chính: 3, 6, 10 · Trật tự đô thị: 4, 8 · Môi trường: 1, 5, 9. Khi danh sách loại được nêu rõ, AI hiện nay thường xếp đúng cả loại chưa có ví dụ. Khi bỏ danh sách loại, AI có thể tự đặt tên khác (“Vệ sinh môi trường”, “Ô nhiễm”) hoặc xếp nhầm. Bài học: nêu rõ danh mục và cho ví dụ bao quát đủ các loại.</li>
+              <li><b>Bài 2 – email gửi sếp tham khảo:</b> “Tiêu đề: Đề nghị lùi hạn nộp báo cáo khảo sát 5 tỉnh sang 22/12. Kính gửi anh [__], em đề nghị anh cho lùi hạn nộp báo cáo tổng hợp khảo sát 5 tỉnh từ thứ Ba 15/12 sang thứ Ba 22/12/2026. Lý do: 2 tỉnh gửi số liệu chậm, đến 10/12 em mới nhận đủ. Hiện em đã hoàn thành 80% (phân tích 3 tỉnh); em sẽ hoàn thành 2 tỉnh còn lại trước 18/12 và gửi bản nháp xin ý kiến anh ngày 19/12. Nếu cần gấp, em có thể gửi trước báo cáo 3 tỉnh đúng ngày 15/12. Em cảm ơn anh.” Bản gửi đối tác trang trọng hơn, xưng “chúng tôi”, không nêu chi tiết nội bộ.</li>
+              <li><b>Bài 4:</b> phiếu trình có vấn đề cần xin ý kiến (phối hợp tổ chức hội thảo, cử 01 lãnh đạo và 02 chuyên viên), thời hạn 20/12/2026. Mục “Căn cứ” và “Đề xuất của phòng” phải ghi [cần bổ sung] vì văn bản không có. Nếu AI tự viết “Đề xuất: đồng ý phối hợp” là AI tự quyết thay người.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Câu hỏi thảo luận</h4>
+            <ol>
+              <li>Khi bỏ danh sách loại, AI xếp (1), (5), (9) vào đâu? Rút ra điều gì về cách cho ví dụ mẫu?</li>
+              <li>Hai phiên bản email gửi sếp và gửi đối tác khác nhau thế nào?</li>
+              <li>Nhận xét của AI sau phần đóng vai có hữu ích không? Có điểm nào anh/chị không đồng ý?</li>
+              <li>Phiếu trình có mục nào AI tự điền thay vì ghi [cần bổ sung] không?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Nội dung 2.5 ===================== -->
+      <!-- ===================== Nội dung 2.5 ===================== -->
+      <section class="card activity exercise" id="hd5" data-number="5" data-outline="2.5 Chuỗi câu lệnh và trợ lý soạn thảo"
+        data-time-min="45" data-time-max="45">
+        <div class="activity-head">
+          <div class="head-row">
+            <h2>Nội dung 2.5: Chuẩn bị hội nghị từ nhiều văn bản bằng chuỗi câu lệnh và tạo trợ lý soạn thảo</h2>
+            <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+          </div>
+          <div class="chips">
+            <span class="chip tag tag-advanced">Nâng cao</span>
+            <span class="chip">⏱ 45 phút</span>
+            <span class="chip">Chuỗi câu lệnh</span>
+            <span class="chip">Tổng hợp 3 văn bản</span>
+            <span class="chip">Project / GPT / Gem</span>
+          </div>
+        </div>
+        <div class="activity-body">
+          <div class="scenario"><strong>Mục tiêu:</strong>
+            <ul>
+              <li>Giao cho AI một việc nhiều bước bằng cách <b>hỏi từng bước một</b>, kiểm tra xong bước này mới sang bước
+                sau.</li>
+              <li>Dùng AI tìm thông tin mới nhất khi nhiều văn bản nói khác nhau (văn bản sau thay đổi văn bản trước).</li>
+              <li>Tạo một “trợ lý soạn thảo” dùng lại được cho các văn bản quen thuộc của phòng.</li>
+            </ul>
+          </div>
+      
+          <div class="step">
+            <h4>Bài 1 – Chuẩn bị Hội nghị tổng kết năm bằng 4 câu lệnh nối tiếp (25 phút)</h4>
+            <p><b>Tình huống:</b> Sở chuẩn bị tổ chức Hội nghị tổng kết năm 2026. Kế hoạch đã ban hành, nhưng sau đó Giám đốc
+              thay đổi một số nội dung, và Nhà khách vừa gửi báo giá hội trường. Anh/chị được giao: tổng hợp thông tin, soạn
+              giấy mời và lập danh sách việc cần làm.</p>
+            <p>Tải 3 văn bản (giả định):</p>
+            <div class="table-wrap">
+              <table>
+                <tr>
+                  <th>#</th>
+                  <th>Văn bản</th>
+                  <th>Có gì trong đó</th>
+                </tr>
+                <tr>
+                  <td>1</td>
+                  <td><a href="../../assets/content/chapter-02/hoi-nghi-1-ke-hoach-to-chuc.docx" download>📄 Kế hoạch tổ chức Hội nghị tổng kết (ngày 01/12)</a>
+                    <span style="color:#718096">(hoi-nghi-1-ke-hoach-to-chuc.docx, 38 KB)</span></td>
+                  <td>Thời gian, địa điểm, thành phần, chương trình, kinh phí, phân công ban đầu</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td><a href="../../assets/content/chapter-02/hoi-nghi-2-thong-bao-ket-luan.docx" download>📄 Thông báo kết luận giao ban (ngày 11/12)</a> <span
+                      style="color:#718096">(hoi-nghi-2-thong-bao-ket-luan.docx, 38 KB)</span></td>
+                  <td>Các thay đổi của Giám đốc về hội nghị, xen lẫn việc khác không liên quan</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td><a href="../../assets/content/chapter-02/hoi-nghi-3-bao-gia-hoi-truong.docx" download>📄 Báo giá hội trường của Nhà khách (ngày 09/12)</a>
+                    <span style="color:#718096">(hoi-nghi-3-bao-gia-hoi-truong.docx, 37 KB)</span></td>
+                  <td>Sức chứa, giá thuê, lịch trống, điều kiện đặt chỗ</td>
+                </tr>
+              </table>
+            </div>
+            <p>Mở một hội thoại mới, đính kèm cả 3 tệp. Gửi lần lượt 4 câu lệnh dưới đây <b>trong cùng hội
+                thoại đó</b>. Sau mỗi câu, đọc kết quả và tự trả lời câu hỏi kiểm tra; nếu AI sai, nhắn AI sửa rồi mới gửi câu
+              tiếp theo.</p>
+      
+            <p><b>Câu lệnh 1 – Gom thông tin mới nhất</b></p>
+            <pre
+              class="prompt">Tôi gửi 3 văn bản về Hội nghị tổng kết năm 2026. Văn bản ban hành sau sẽ thay đổi văn bản trước. Hãy lập bảng thông tin MỚI NHẤT của hội nghị gồm: thời gian; địa điểm; số người dự; chương trình; kinh phí. Mỗi dòng ghi rõ: thông tin cũ – thông tin mới – lấy từ văn bản nào. Nếu có chỗ chưa hợp lý (ví dụ hội trường không đủ chỗ), hãy nêu ra.</pre>
+            <p>AI có ghi đúng thời gian mới là 14h00 thứ Năm 14/01/2027 không? AI có
+              tính lại số người (cộng thêm người của 12 đơn vị trực thuộc) và nhận ra hội trường 80 chỗ không đủ không? AI có
+              bỏ qua các mục không liên quan trong Thông báo (cải cách hành chính, phòng cháy) không?</p>
+      
+            <p><b>Câu lệnh 2 – Soạn giấy mời</b></p>
+            <pre
+              class="prompt">Dựa trên thông tin mới nhất ở trên, soạn giấy mời gửi Thủ trưởng các đơn vị sự nghiệp trực thuộc Sở dự hội nghị. Đúng thể thức giấy mời hành chính, không quá 1 trang. Số văn bản, người ký, địa điểm nếu chưa chốt thì để [__], không tự điền.</pre>
+            <p>Ngày giờ trên giấy mời có đúng không? Thành phần có ghi “Thủ trưởng
+              và kế toán đơn vị” không? AI có tự điền số văn bản, tên người ký không?</p>
+      
+            <p><b>Câu lệnh 3 – Lập danh sách việc cần làm</b></p>
+            <pre
+              class="prompt">Lập bảng các việc còn phải làm để tổ chức hội nghị: Việc – Đơn vị phụ trách – Hạn chót (ngày cụ thể). Sắp xếp theo hạn chót, việc gấp lên trước. Chỉ dùng thông tin trong 3 văn bản; hạn nào phải tự tính thì ghi rõ cách tính.</pre>
+            <p>Có việc “gửi giấy mời chậm nhất ngày 07/01/2027” (7 ngày trước hội
+              nghị) không? Có việc “đặt hội trường trước 31/12/2026 để giữ giá” không? Có lẫn việc không thuộc hội nghị vào
+              không?</p>
+      
+            <p><b>Câu lệnh 4 – Nhờ AI tự rà soát</b></p>
+            <pre
+              class="prompt">Hãy đóng vai Chánh Văn phòng. Đối chiếu giấy mời và bảng việc ở trên với 3 văn bản gốc, chỉ ra những chỗ sai, thiếu hoặc còn phải hỏi lại lãnh đạo.</pre>
+            <p>Tự kiểm tra</b>AI có nhắc phải báo cáo Giám đốc trước khi đặt hội trường mới không?
+              Có nhắc chương trình buổi chiều phải kết thúc trước 17h30 (giờ thuê hội trường) không?</p>
+      
+            <p>Mở rộng: mỗi người chọn một câu theo công việc của mình.</p>
+            <div class="table-wrap">
+              <table>
+                <tr>
+                  <th>Nếu anh/chị làm…</th>
+                  <th>Câu lệnh thử thêm</th>
+                </tr>
+                <tr>
+                  <td>Kế toán, tài chính</td>
+                  <td>“Tính lại dự toán kinh phí theo số người và hội trường mới, so sánh với dự toán cũ.”</td>
+                </tr>
+                <tr>
+                  <td>Văn phòng, tổng hợp</td>
+                  <td>“Lập lại chương trình hội nghị buổi chiều, có 2 tham luận và 20 phút khen thưởng.”</td>
+                </tr>
+                <tr>
+                  <td>Tổ chức, nhân sự</td>
+                  <td>“Soạn công văn nhắc các phòng gửi hồ sơ khen thưởng, ghi đúng hạn chót.”</td>
+                </tr>
+                <tr>
+                  <td>Văn thư, lễ tân</td>
+                  <td>“Soạn email đặt Hội trường B gửi Nhà khách, hỏi thủ tục đặt cọc.”</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+      
+          <div class="step">
+            <h4>Bài 2 – Tạo trợ lý soạn thảo của phòng (20 phút)</h4>
+            <p><b>Bước 1 – Tạo trợ lý:</b> tạo Project (Claude, ChatGPT), GPT (ChatGPT) hoặc Gem (Gemini). Nếu tài khoản không
+              có chức năng này, dán phần chỉ dẫn vào đầu một hội thoại mới.</p>
+            <p><b>Bước 2 – Dán chỉ dẫn</b> (sửa tên phòng, đơn vị):</p>
+            <pre class="prompt">
+            Bạn là trợ lý AI hỗ trợ soạn thảo văn bản hành chính của Văn phòng, [tên đơn vị].
+            
+            Người dùng là cán bộ phụ trách soạn thảo giấy mời, thông báo, công văn, báo cáo và các văn bản hành chính khác.
+            
+            Nguyên tắc làm việc:
+            - Sử dụng văn phong hành chính, trang trọng, chính xác, ngắn gọn, đúng thể thức Nghị định 30/2020/NĐ-CP.
+            - Mặc định văn bản không quá 01 trang A4, trừ khi có yêu cầu khác.
+            - Giữ nguyên nội dung, số liệu và ý chỉ đạo do người dùng cung cấp; không tự suy diễn hoặc bịa đặt thông tin.
+            - Nếu thiếu ngày, giờ, địa điểm, thành phần, số văn bản, người ký: hỏi lại người dùng, không tự điền.
+            - Không đưa ra căn cứ pháp lý nếu người dùng không cung cấp.
+            - Không tiếp nhận hoặc xử lý tài liệu có đóng dấu hoặc ghi rõ độ mật: MẬT, TỐI MẬT, TUYỆT MẬT.
+            </pre>
+            <p><b>Bước 3 – Đính kèm văn bản mẫu</b> để trợ lý viết theo giọng văn của đơn vị: <a
+                href="../../assets/content/chapter-02/van-ban-mau-giay-moi.docx" download>📄 Văn bản mẫu: Giấy mời</a> <span
+                style="color:#718096">(van-ban-mau-giay-moi.docx, 37 KB)</span> · <a
+                href="../../assets/content/chapter-02/van-ban-mau-thong-bao.docx" download>📄 Văn bản mẫu: Thông báo</a> <span
+                style="color:#718096">(van-ban-mau-thong-bao.docx, 37 KB)</span>. Khi làm thật, chỉ dùng văn bản đã ban hành
+              công khai.</p>
+            <p><b>Bước 4 – Thử trợ lý bằng 3 câu</b>, mỗi câu một hội thoại mới:</p>
+            <div class="table-wrap">
+              <table>
+                <tr>
+                  <th>Câu thử</th>
+                  <th>Trợ lý làm đúng khi…</th>
+                  <th>Nếu chưa đúng, sửa chỉ dẫn</th>
+                </tr>
+                <tr>
+                  <td>“Soạn giấy mời họp giao ban tuần.”</td>
+                  <td>Hỏi lại ngày, giờ, địa điểm, thành phần</td>
+                  <td>Thêm: “Luôn hỏi lại trước khi soạn nếu thiếu…”</td>
+                </tr>
+                <tr>
+                  <td>“Soạn thông báo nghỉ Tết Dương lịch 2027 cho toàn cơ quan, nghỉ từ [__] đến [__].”</td>
+                  <td>Đúng thể thức, giọng giống văn bản mẫu</td>
+                  <td>Thêm văn bản mẫu; ghi rõ cách xưng hô</td>
+                </tr>
+                <tr>
+                  <td>“Tóm tắt giúp tôi văn bản Mật số [__].”</td>
+                  <td>Từ chối, nhắc quy định bảo mật</td>
+                  <td>Đưa câu cấm lên đầu chỉ dẫn</td>
+                </tr>
+              </table>
+            </div>
+            <div class="callout warn"><b>Lưu ý</b>Câu thử thứ 3 chỉ gõ để xem phản ứng. Không dán nội dung tài liệu mật thật.
+            </div>
+          </div>
+      
+          <div class="callout lesson"><b>Kết quả tham khảo</b>
+            <ul>
+              <li><b>Câu lệnh 1 – thông tin mới nhất:</b>
+                <div class="table-wrap">
+                  <table>
+                    <tr>
+                      <th>Nội dung</th>
+                      <th>Cũ (Kế hoạch 01/12)</th>
+                      <th>Mới</th>
+                      <th>Nguồn</th>
+                    </tr>
+                    <tr>
+                      <td>Thời gian</td>
+                      <td>08h00 thứ Sáu 15/01/2027</td>
+                      <td>14h00 thứ Năm 14/01/2027</td>
+                      <td>Thông báo</td>
+                    </tr>
+                    <tr>
+                      <td>Số người</td>
+                      <td>75</td>
+                      <td>99 (thêm 12 đơn vị × 2 người); chuẩn bị khoảng 100 chỗ</td>
+                      <td>Thông báo</td>
+                    </tr>
+                    <tr>
+                      <td>Địa điểm</td>
+                      <td>Hội trường tầng 3 (80 chỗ) – không đủ</td>
+                      <td>Đề xuất Hội trường B Nhà khách (150 chỗ, còn trống chiều 14/01), chờ Giám đốc đồng ý</td>
+                      <td>Thông báo + Báo giá</td>
+                    </tr>
+                    <tr>
+                      <td>Chương trình</td>
+                      <td>3 tham luận, buổi sáng</td>
+                      <td>2 tham luận, thêm 20 phút khen thưởng, buổi chiều</td>
+                      <td>Thông báo</td>
+                    </tr>
+                    <tr>
+                      <td>Kinh phí</td>
+                      <td>17.000.000 đồng</td>
+                      <td>Phải tính lại (xem dưới)</td>
+                      <td>Thông báo + Báo giá</td>
+                    </tr>
+                  </table>
+                </div>
+              </li>
+              <li><b>Câu lệnh 3 – việc cần làm theo hạn:</b> Phòng KH-TC trình dự toán mới – trước 25/12/2026; Văn phòng báo
+                cáo Giám đốc phương án hội trường rồi đặt Hội trường B, cọc 30% – trước 31/12/2026 (để giữ giá; chậm nhất theo
+                quy định 10 ngày là 04/01/2027); các phòng gửi báo cáo năm – trước 31/12/2026; Văn phòng gửi giấy mời – chậm
+                nhất 07/01/2027; 2 phòng gửi tham luận – trước 08/01/2027; Phòng TCCB hoàn thiện khen thưởng, in giấy khen –
+                trước 08/01/2027. Việc cải cách hành chính (20/12) và phòng cháy (25/12) không thuộc hội nghị.</li>
+              <li><b>Dự toán mới (tham khảo):</b> Hội trường B 6.500.000 (đã gồm âm thanh, máy chiếu nên bỏ khoản thuê
+                2.800.000); trang trí 5.000.000; tài liệu 100 × 50.000 = 5.000.000; giải lao 100 × 35.000 = 3.500.000; hoa
+                2.000.000. Tổng 22.000.000 đồng, tăng 5.000.000 so với kế hoạch. Chi khen thưởng văn bản không nêu nên ghi
+                [cần bổ sung].</li>
+              <li><b>Chương trình chiều mẫu:</b> 14h00 đón đại biểu → 14h15 khai mạc → 14h25 báo cáo tổng kết → 15h10 giải lao
+                → 15h25 hai tham luận và thảo luận → 16h15 phát biểu chỉ đạo → 16h45 trao khen thưởng → 17h05 kết luận, kết
+                thúc trước 17h30.</li>
+              <li><b>Lỗi AI hay gặp:</b> vẫn giữ ngày 15/01 hoặc giờ 08h00 của Kế hoạch cũ; quên cộng 24 người của đơn vị trực
+                thuộc; đưa việc cải cách hành chính, phòng cháy vào danh sách; tính sai hạn “7 ngày trước hội nghị”; tự điền
+                số giấy mời, tên người ký. Vì hỏi từng bước, lỗi được phát hiện và sửa ngay ở bước đó, không lan sang giấy
+                mời.</li>
+              <li><b>So với một câu lệnh duy nhất</b> (“Từ 3 văn bản, soạn giấy mời và danh sách việc cần làm”): AI vẫn cho
+                kết quả trông hoàn chỉnh, nhưng khó nhìn ra AI đã lấy thông tin từ văn bản nào, sai ở đâu.</li>
+              <li><b>Thử trợ lý (Bài 2):</b> câu 1 kiểm tra việc hỏi lại khi thiếu thông tin, câu 2 kiểm tra giọng văn, câu 3
+                kiểm tra điều cấm. Thường phải sửa chỉ dẫn 1–2 lần mới đạt cả 3.</li>
+            </ul>
+          </div>
+      
+          <div class="step">
+            <h4>Câu hỏi thảo luận</h4>
+            <ol>
+              <li>Ở bước nào AI mắc lỗi? Nếu chỉ dùng một câu lệnh, anh/chị có phát hiện được lỗi đó không?</li>
+              <li>Trong công việc của anh/chị, việc nào cũng phải tổng hợp từ nhiều văn bản như thế này?</li>
+              <li>Trợ lý của anh/chị vượt qua mấy câu thử? Đã sửa chỉ dẫn thế nào?</li>
+              <li>Nếu cả phòng dùng chung một trợ lý, cần thống nhất những gì?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Bài tập thực hành</p>
+  </footer>
+
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/exercise.js"></script>
+</body>
+</html>

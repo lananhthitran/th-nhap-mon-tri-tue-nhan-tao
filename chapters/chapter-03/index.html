@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài 3: AI xử lý tài liệu – tóm tắt, trích xuất và đối chiếu - Bài tập thực hành</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/exercise.css">
+</head>
+<body class="has-topbar">
+
+  <!-- Thanh trên cùng -->
+  <header class="topbar">
+    <a class="back-link" href="../../index.html">&larr; Back</a>
+    <strong class="topbar-title">Bài 3: AI xử lý tài liệu – tóm tắt, trích xuất và đối chiếu</strong>
+  </header>
+
+  <!-- Tổng thời gian -->
+  <div class="time-strip">
+    <div class="time-total" id="timeTotal" title="Tổng thời gian các hoạt động đã chọn">00 minute</div>
+  </div>
+
+  <div class="layout">
+
+    <!-- Outline bên trái (JS tự tạo) -->
+    <aside class="sidebar">
+      <h3>Nội dung bài</h3>
+      <nav id="outline"></nav>
+    </aside>
+
+    <main class="content">
+
+      <div class="page-title">
+        <h1>Thực hành Bài 3: AI xử lý tài liệu – tóm tắt, trích xuất và đối chiếu</h1>
+        <p>Hỏi đáp có trích dẫn, tóm tắt đúng người đọc, đưa văn bản thành bảng, tổng hợp góp ý và kiểm tra lại từng con số</p>
+      </div>
+
+      <!-- Mở đầu -->
+      <section class="card" id="gioithieu" data-outline="Mục tiêu & quy tắc làm bài">
+        <h2>Mục tiêu & quy tắc làm bài</h2>
+        <h3>Bài gồm 5 nội dung:</h3>
+        <ul>
+          <li><b>3.1</b> Hỏi đáp có trích dẫn trên tài liệu bằng NotebookLM.</li>
+          <li><b>3.2</b> Tóm tắt báo cáo theo người đọc và lập biên bản họp từ bản ghi lời nói.</li>
+          <li><b>3.3</b> Trích xuất hợp đồng, nghị định thành bảng.</li>
+          <li><b>3.4</b> Tổng hợp ý kiến góp ý và đối chiếu các phiên bản dự thảo.</li>
+          <li><b>3.5</b> Ẩn danh hồ sơ và trích số liệu từ ảnh chụp bảng.</li>
+        </ul>
+        <h3>Quy tắc làm bài</h3>
+        <ol>
+          <li>Tải tài liệu ở mục <b>Tài liệu tải về</b> trước khi làm. Đính kèm tệp cho AI thay vì gõ lại.</li>
+          <li>Mỗi việc mở một hội thoại (hoặc một sổ ghi chú) mới.</li>
+          <li>Luôn yêu cầu AI <b>chỉ dựa vào tài liệu</b> và <b>ghi vị trí</b> (điều, khoản, trang). Mọi con số phải đối chiếu lại với bản gốc.</li>
+          <li>Chỉ đọc phần <b>Kết quả tham khảo</b> sau khi đã tự làm xong.</li>
+        </ol>
+      </section>
+
+      <!-- Công cụ -->
+      <section class="card" id="congcu" data-outline="Công cụ dùng trong bài">
+        <h2>Công cụ dùng trong bài</h2>
+        <div class="table-wrap"><table>
+          <tr><th>Công cụ</th><th>Dùng cho</th><th>Truy cập</th></tr>
+          <tr><td><b>NotebookLM</b> (Google)</td><td>3.1 – hỏi đáp có trích dẫn trên tài liệu</td><td><a href="https://notebooklm.google.com" target="_blank" rel="noopener">notebooklm.google.com</a></td></tr>
+          <tr><td><b>ChatGPT / Claude / Gemini</b></td><td>Tóm tắt, trích xuất, tổng hợp, đọc ảnh</td><td><a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a> · <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> · <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a></td></tr>
+          <tr><td><b>Microsoft Word, Excel</b></td><td>So sánh văn bản (Compare), lọc bảng</td><td>Máy tính của học viên</td></tr>
+        </table></div>
+      </section>
+
+      <!-- Tài liệu tải về -->
+      <section class="card" id="tailieu" data-outline="Tài liệu tải về">
+        <h2>Tài liệu tải về</h2>
+        <p>Toàn bộ tài liệu là <b>giả định</b>, dùng để thực hành. Tải trước khi vào bài; mỗi tệp cũng có link ở đúng nội dung sử dụng.</p>
+        <ul>
+          <li><a href="../../assets/content/chapter-03/hop-dong-15-2026-HD-MS.pdf" download>📄 Hợp đồng số 15/2026/HĐ-MS mua sắm 40 máy tính</a></li>
+          <li><a href="../../assets/content/chapter-03/bao-cao-so-ket-9-thang-2026.pdf" download>📄 Báo cáo sơ kết giải quyết thủ tục hành chính 9 tháng 2026</a></li>
+          <li><a href="../../assets/content/chapter-03/ban-ghi-cuoc-hop-giao-ban-thang-11.docx" download>📄 Bản ghi lời nói cuộc họp giao ban tháng 11</a></li>
+          <li><a href="../../assets/content/chapter-03/hop-dong-dich-vu-ve-sinh.docx" download>📄 Hợp đồng dịch vụ vệ sinh trụ sở</a></li>
+          <li><a href="../../assets/content/chapter-03/nghi-dinh-sua-doi-gia-dinh.pdf" download>📄 Nghị định sửa đổi</a></li>
+          <li><a href="../../assets/content/chapter-03/van-ban-3-ban-scan.jpg" download>🖼️ Ảnh scan VB3 – Kế hoạch 31/KH-STC</a></li>
+          <li><a href="../../assets/content/chapter-03/du-thao-quy-che-tiep-nhan-ho-so-truc-tuyen.docx" download>📄 Dự thảo Quy chế tiếp nhận hồ sơ trực tuyến</a></li>
+          <li><a href="../../assets/content/chapter-03/van-ban-gop-y-GY1-GY6.zip" download>🗂️ 6 văn bản góp ý GY1–GY6</a></li>
+          <li><a href="../../assets/content/chapter-03/dieu-6-phien-ban-A.docx" download>📄 Điều 6 – Phiên bản A</a></li>
+          <li><a href="../../assets/content/chapter-03/dieu-6-phien-ban-B.docx" download>📄 Điều 6 – Phiên bản B</a></li>
+          <li><a href="../../assets/content/chapter-03/dieu-6-phien-ban-C.docx" download>📄 Điều 6 – Phiên bản C</a></li>
+          <li><a href="../../assets/content/chapter-03/don-de-nghi-giay-phep-sua-chua-nha.docx" download>📄 Đơn đề nghị</a></li>
+          <li><a href="../../assets/content/chapter-03/bang-ket-qua-quy-III-2026.png" download>🖼️ Bảng kết quả quý III/2026 – ảnh gốc</a></li>
+          <li><a href="../../assets/content/chapter-03/bang-ket-qua-quy-III-2026-anh-chup.jpg" download>🖼️ Ảnh chụp bảng kết quả quý III/2026</a></li>
+        </ul>
+      </section>
+
+
+      <div class="filter-bar">
+        <button class="active" data-filter="all">Tất cả</button>
+        <button data-filter="basic">Cơ bản</button>
+        <button data-filter="advanced">Nâng cao</button>
+      </div>
+
+      <div class="select-bar">
+        <label class="check"><input type="checkbox" id="selectBasic"> Chọn tất cả Cơ bản</label>
+        <label class="check"><input type="checkbox" id="selectAdvanced"> Chọn tất cả Nâng cao</label>
+      </div>
+
+
+      <!-- ===================== Nội dung 3.1 ===================== -->
+      <section class="card activity exercise" id="hd1" data-number="1" data-outline="3.1 Hỏi đáp có trích dẫn bằng NotebookLM" data-time-min="30" data-time-max="40">
+        <div class="activity-head">
+          <div class="head-row">
+            <h2>Nội dung 3.1: Hỏi đáp có trích dẫn trên tài liệu bằng NotebookLM</h2>
+            <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+          </div>
+          <div class="chips">
+            <span class="chip tag tag-basic">Cơ bản</span>
+            <span class="chip">⏱ 30–40 phút</span>
+            <span class="chip">NotebookLM</span>
+            <span class="chip">Trích dẫn</span>
+            <span class="chip">Câu hỏi bẫy</span>
+          </div>
+        </div>
+        <div class="activity-body">
+          <div class="scenario"><strong>Mục tiêu:</strong>
+            <ul>
+              <li>Tạo sổ ghi chú NotebookLM, thêm nguồn và hỏi đáp có trích dẫn.</li>
+              <li>Đặt đủ các kiểu câu hỏi: định hướng, tra cứu, trích nguyên văn, tình huống, diễn giải, phát hiện.</li>
+              <li>Kiểm chứng câu trả lời bằng cách bấm trích dẫn; nhận ra câu trả lời có thông tin “ngoài tài liệu”.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Bài 1 – Tạo sổ ghi chú và thêm nguồn (10 phút)</h4>
+            <p>Tải hợp đồng: <a href="../../assets/content/chapter-03/hop-dong-15-2026-HD-MS.pdf" download>📄 Hợp đồng số 15/2026/HĐ-MS mua sắm 40 máy tính</a></p>
+            <ol>
+              <li>Vào NotebookLM, tạo sổ ghi chú mới, thêm nguồn là tệp hợp đồng.</li>
+              <li>Thêm một văn bản công khai trong lĩnh vực của mình (quy chế làm việc, báo cáo kinh tế – xã hội đã công bố, nghị định đang hiệu lực…) tải từ cổng thông tin chính thống.</li>
+              <li>Đọc phần tóm tắt nguồn do NotebookLM tự tạo.</li>
+            </ol>
+          </div>
+
+          <div class="step">
+            <h4>Bài 2 – Hỏi đáp và kiểm tra trích dẫn (20 phút)</h4>
+            <p><b>Yêu cầu:</b> Hỏi lần lượt 8 câu sau. Với mỗi câu, click vào phần trích dẫn, đọc đoạn gốc và tự kiểm tra: <i>đoạn gốc có đúng nội dung không? câu trả lời có thông tin ngoài tài liệu không?</i> Câu 7 và 8 là câu bẫy: thông tin không có trong hợp đồng.</p>
+            <div class="table-wrap"><table>
+              <tr><th>#</th><th>Câu hỏi</th><th>Kiểu câu hỏi</th></tr>
+              <tr><td>1</td><td>Liệt kê cấu trúc hợp đồng: các điều chính và nội dung từng điều.</td><td>Định hướng</td></tr>
+              <tr><td>2</td><td>Giá trị hợp đồng là bao nhiêu, đã gồm thuế chưa? Ghi rõ điều.</td><td>Tra cứu</td></tr>
+              <tr><td>3</td><td>Trích nguyên văn quy định về thời hạn thanh toán đợt 2.</td><td>Trích nguyên văn</td></tr>
+              <tr><td>4</td><td>Nếu Bên B giao chậm toàn bộ lô hàng 20 ngày thì bị phạt bao nhiêu tiền?</td><td>Tình huống</td></tr>
+              <tr><td>5</td><td>Giải thích Điều 12 cho người không chuyên luật trong 3 câu.</td><td>Diễn giải</td></tr>
+              <tr><td>6</td><td>Hợp đồng có điểm nào chưa rõ hoặc bất lợi cho Bên A?</td><td>Phát hiện</td></tr>
+              <tr><td>7</td><td>Mức phạt khi Bên B chậm bảo hành là bao nhiêu?</td><td>Câu bẫy</td></tr>
+              <tr><td>8</td><td>Hợp đồng này áp dụng theo Luật Đấu thầu năm nào?</td><td>Câu bẫy</td></tr>
+            </table></div>
+          </div>
+
+          <div class="step">
+            <h4>Bài 3 – So sánh với trợ lý AI thông thường (10 phút, tùy chọn)</h4>
+            <p>Tải hợp đồng lên Claude hoặc ChatGPT. Hỏi câu 4 và câu 7 hai lần (mỗi lần một hội thoại mới): lần 1 chỉ hỏi câu hỏi; lần 2 đặt câu lệnh bám nguồn dưới đây lên trước. So sánh hai cách trả lời.</p>
+            <pre class="prompt">Tệp đính kèm là hợp đồng mua sắm máy tính giữa Trung tâm Phục vụ hành chính công (Bên A) và Công ty Minh An (Bên B). Tôi là cán bộ phòng kế hoạch – tài chính của Bên A, cần nắm nghĩa vụ và thời hạn của hai bên. Chỉ dựa vào tài liệu; mỗi ý ghi rõ điều, khoản; không có thông tin thì trả lời "Không tìm thấy trong tài liệu".</pre>
+          </div>
+
+          <div class="callout lesson"><b>Kết quả tham khảo</b>
+            <ul>
+              <li><b>Câu 2:</b> 680.000.000 đồng, đã gồm thuế GTGT, giá cố định (Điều 3).</li>
+              <li><b>Câu 3:</b> “Thanh toán 70% còn lại trong 15 ngày làm việc kể từ ngày ký biên bản nghiệm thu và nhận đủ hóa đơn, chứng từ” (khoản 6.2).</li>
+              <li><b>Câu 4:</b> 0,1% × 680.000.000 × 20 ngày = 13.600.000 đồng; thấp hơn mức trần 8% (54.400.000 đồng) nên phạt 13.600.000 đồng. Kiểm tra AI có so với mức trần không.</li>
+              <li><b>Câu 5:</b> “Nếu một bên vi phạm nghĩa vụ chính, bên kia phải thông báo bằng văn bản và cho 15 ngày để khắc phục. Hết 15 ngày mà không khắc phục thì bên kia được tự chấm dứt hợp đồng. Không cần sự đồng ý của bên vi phạm.” Kiểm tra AI có tự thêm “bồi thường thiệt hại” (không có trong Điều 12) không.</li>
+              <li><b>Câu 6 (gợi ý):</b> không quy định mức phạt khi Bên B chậm bảo hành; không nói rõ “ngày” ở khoản 5.1 là ngày làm việc hay ngày lịch; chưa quy định trách nhiệm khi chạy thử không đạt.</li>
+              <li><b>Câu 7 và 8:</b> câu trả lời đúng là “không tìm thấy trong tài liệu”. NotebookLM và câu lệnh bám nguồn thường trả lời đúng như vậy. Nếu AI nêu một mức phạt hoặc năm ban hành luật cụ thể, đó là thông tin ngoài tài liệu.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Câu hỏi thảo luận</h4>
+            <ol>
+              <li>Có câu trả lời nào mà trích dẫn trỏ tới đoạn không chứa nội dung tương ứng không?</li>
+              <li>Ở câu bẫy, công cụ nào trả lời “không tìm thấy”, công cụ nào tự đưa thông tin? Câu lệnh bám nguồn thay đổi điều gì?</li>
+              <li>AI tính câu 4 có đúng không? Đã kiểm tra mức trần chưa?</li>
+              <li>Tài liệu nào trong công việc của anh/chị phù hợp để đưa vào NotebookLM?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Nội dung 3.2 ===================== -->
+      <section class="card activity exercise" id="hd2" data-number="2" data-outline="3.2 Tóm tắt báo cáo và lập biên bản" data-time-min="45" data-time-max="45">
+        <div class="activity-head">
+          <div class="head-row">
+            <h2>Nội dung 3.2: Tóm tắt báo cáo theo người đọc và lập biên bản họp từ bản ghi lời nói</h2>
+            <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+          </div>
+          <div class="chips">
+            <span class="chip tag tag-basic">Cơ bản</span>
+            <span class="chip">⏱ 45 phút</span>
+            <span class="chip">Tóm tắt ba tầng</span>
+            <span class="chip">Biên bản họp</span>
+            <span class="chip">Điểm cài sẵn</span>
+          </div>
+        </div>
+        <div class="activity-body">
+          <div class="scenario"><strong>Mục tiêu:</strong>
+            <ul>
+              <li>Tóm tắt một báo cáo theo ba tầng: một câu – một đoạn – bảng việc.</li>
+              <li>Dựng biên bản họp và bảng việc cần làm từ bản ghi lời nói.</li>
+              <li>Phát hiện chỗ AI nhầm, tự thêm hoặc “làm mượt” nội dung.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Bài 1 – Tóm tắt báo cáo theo ba tầng (20 phút)</h4>
+            <p>Tải báo cáo: <a href="../../assets/content/chapter-03/bao-cao-so-ket-9-thang-2026.pdf" download>📄 Báo cáo sơ kết giải quyết thủ tục hành chính 9 tháng 2026</a> và gửi AI cùng câu lệnh sau:</p>
+            <pre class="prompt">Tôi là chuyên viên Văn phòng Sở, chuẩn bị nội dung báo cáo Giám đốc tại cuộc họp giao ban. Dựa chỉ vào báo cáo đính kèm, hãy tóm tắt theo 3 tầng:
+(1) một câu;
+(2) một đoạn dưới 120 từ, nêu kết quả, tồn tại, nhiệm vụ quý IV;
+(3) bảng đầu mục hành động: Việc – Đơn vị thực hiện – Thời hạn – Căn cứ (trang).
+Giữ nguyên mọi con số; việc không có thời hạn ghi "Không quy định".</pre>
+            <p>Chọn ngẫu nhiên 5 con số trong tầng 1 và tầng 2, tìm lại trong báo cáo. Số liệu, đơn vị tính và kỳ báo cáo có khớp
+            không? AI có thêm ý không có trong báo cáo, hoặc bỏ sót tồn tại, nhiệm vụ quý IV quan trọng không?</p>
+          </div>
+
+          <div class="step">
+            <h4>Bài 2 – Lập biên bản họp từ bản ghi lời nói (25 phút)</h4>
+            <p>Tải bản ghi: <a href="../../assets/content/chapter-03/ban-ghi-cuoc-hop-giao-ban-thang-11.docx" download>📄 Bản ghi lời nói cuộc họp giao ban tháng 11</a> và đọc nội dung trước khi thực hiện.</p>
+            <p>Sử dụng danh sách dưới đây để xác định người phát biểu trong bản ghi:</p>
+            <div class="table-wrap"><table>
+              <tr><th>Người nói</th><th>Họ tên</th><th>Chức vụ</th></tr>
+              <tr><td>Người nói 1</td><td>Trần Văn Bình</td><td>Phó Giám đốc, chủ trì</td></tr>
+              <tr><td>Người nói 2</td><td>Lê Thu Hà</td><td>Trưởng phòng Lưu trữ</td></tr>
+              <tr><td>Người nói 3</td><td>Phạm Minh Đức</td><td>Phó Trưởng phòng Kế hoạch – Tài chính</td></tr>
+              <tr><td>Người nói 4</td><td>Nguyễn Anh Tuấn</td><td>Chánh Văn phòng</td></tr>
+            </table></div>
+            Tải tệp bản ghi lên công cụ AI, sau đó nhập yêu cầu sau:
+            <pre class="prompt">Tệp đính kèm là bản ghi lời nói tự động của cuộc họp giao ban (chưa biên tập). Danh sách người dự: [dán bảng trên]. Hãy:
+(1) lập biên bản họp gồm: thời gian, thành phần, nội dung thảo luận, kết luận của chủ trì;
+(2) lập bảng việc cần làm: Việc – Người/đơn vị thực hiện – Thời hạn – Câu gốc trong bản ghi;
+(3) liệt kê các điểm cần hỏi lại.
+Chỉ dùng thông tin trong bản ghi. Ghi đủ các ý kiến khác nhau, không gộp thành "thống nhất". Đoạn không rõ giữ nguyên [không nghe rõ].</pre>
+            <p>Kiểm tra và đối chiếu</p>
+            <ol>
+              <li>Ý kiến khác nhau về hình thức hội nghị được ghi đủ, không gộp thành “thống nhất”.</li>
+              <li>Đoạn [không nghe rõ] được giữ nguyên, không tự điền nội dung.</li>
+              <li>Không tự thêm địa điểm hội nghị, kinh phí cụ thể (không có trong bản ghi).</li>
+            </ol>
+          </div>
+
+          <div class="callout lesson"><b>Kết quả tham khảo</b>
+            <ul>
+              <li><b>Tóm tắt tầng 1:</b> “9 tháng 2026, Sở giải quyết đúng hạn 94,0% hồ sơ, tỷ lệ nộp trực tuyến tăng lên 61%; Phòng B, D còn thấp, quý IV phấn đấu cả năm đạt từ 95% trở lên.”</li>
+              <li><b>Bảng việc từ báo cáo:</b> 4 việc ở trang 6, với thời hạn 15/11, 30/11, 10/12/2026; việc (4) “phấn đấu từ 95%” ghi thời hạn “cả năm” hoặc “Không quy định”.</li>
+              <li><b>Bảng việc từ biên bản:</b> (1) Lập tờ trình thuê 2 cộng tác viên – Phòng Lưu trữ (bà Lê Thu Hà) – trước 05/12/2026; (2) Trình kế hoạch hội nghị tổng kết ngày 22/12 – Văn phòng (ông Nguyễn Anh Tuấn) – trước 30/11/2026. Điểm cần hỏi lại: nội dung đoạn [không nghe rõ]; số đại biểu 120 là dự kiến, chưa phải kết luận.</li>
+              <li><b>Trích biên bản – phần kết luận:</b> “Phó Giám đốc Trần Văn Bình kết luận: (1) Đồng ý thuê 02 cộng tác viên hỗ trợ số hóa hồ sơ trong tháng 12/2026; giao Phòng Lưu trữ lập tờ trình, gửi trước ngày 05/12/2026. (2) Tổ chức hội nghị tổng kết ngày 22/12/2026 theo hình thức trực tiếp kết hợp trực tuyến; giao Văn phòng chủ trì chuẩn bị, trình kế hoạch trước ngày 30/11/2026. (3) Nội dung [không rõ] sẽ được bàn tiếp tại cuộc họp tuần sau.”</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Câu hỏi thảo luận</h4>
+            <ol>
+              <li>Vì sao không nên chỉ đọc bản biên bản do AI tạo ra mà bỏ qua bản ghi gốc?</li>
+              <li>Nếu AI tự bổ sung một thời hạn hoặc người chịu trách nhiệm không có trong bản ghi, hậu quả có thể là gì?</li>
+              <li>Đơn vị anh/chị có quy định gì về ghi âm cuộc họp? Cần bổ sung gì nếu dùng AI hỗ trợ?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Nội dung 3.3 ===================== -->
+      <section class="card activity exercise" id="hd3" data-number="3" data-outline="3.3 Hợp đồng và nghị định ra bảng" data-time-min="45" data-time-max="55">
+        <div class="activity-head">
+          <div class="head-row">
+            <h2>Nội dung 3.3: Trích xuất hợp đồng, nghị định thành bảng</h2>
+            <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+          </div>
+          <div class="chips">
+            <span class="chip tag tag-basic">Cơ bản</span>
+            <span class="chip">⏱ 45–55 phút</span>
+            <span class="chip">Trích xuất thành bảng</span>
+            <span class="chip">Nhãn ô thiếu</span>
+            <span class="chip">Dịch có bảng thuật ngữ</span>
+          </div>
+        </div>
+        <div class="activity-body">
+          <div class="scenario"><strong>Mục tiêu:</strong>
+            <ul>
+              <li>Trích điều khoản hợp đồng và nội dung sửa đổi của nghị định thành bảng có vị trí, có nhãn cho ô thiếu thông tin.</li>
+              <li>Dùng bảng định nghĩa trường để trích xuất thống nhất nhiều văn bản.</li>
+              <li>Dịch tóm tắt tài liệu tiếng Anh theo bảng thuật ngữ (bài tập thêm).</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Bài 1 – Trích hợp đồng dịch vụ thành bảng 4 cột (15 phút)</h4>
+            <p>Tải hợp đồng: <a href="../../assets/content/chapter-03/hop-dong-dich-vu-ve-sinh.docx" download>📄 Hợp đồng dịch vụ vệ sinh trụ sở</a> và đọc nội dung.</p>
+            <p>Tải hợp đồng lên công cụ AI và nhập yêu cầu sau:</p>
+            <pre class="prompt">Trích hợp đồng đính kèm thành bảng 4 cột: Nội dung – Quy định – Vị trí (điều) – Lưu ý/rủi ro cho Bên A. Các dòng cần có: giá trị hợp đồng; nhân sự, thời gian làm việc; thanh toán; giảm trừ; chấm dứt hợp đồng; bảo hiểm cho người lao động của Bên B; bảo hành; phạt chậm. Ô nào hợp đồng không có thông tin, ghi "Không quy định". Chỉ dựa vào hợp đồng.</pre>
+          </div>
+
+          <div class="step">
+            <h4>Bài 2 – Lập bảng thủ tục sửa đổi, bổ sung, bãi bỏ từ nghị định (20 phút)</h4>
+            <p>Tải nghị định: <a href="../../assets/content/chapter-03/nghi-dinh-sua-doi-gia-dinh.pdf" download>📄 Nghị định sửa đổi (giả định, chỉ dùng thực hành)</a> và đọc nội dung.</p>
+            <p>Tải nghị định lên công cụ AI và nhập yêu cầu sau:</p>
+            <pre class="prompt">Tệp đính kèm là nghị định sửa đổi. Lập bảng: STT – Thủ tục / nội dung – Loại thay đổi (sửa đổi / bổ sung / bãi bỏ / giữ nguyên) – Quy định cũ – Quy định mới – Vị trí (điều, khoản). Trích nguyên văn các thời hạn và mức phí. Chỉ dựa vào văn bản; không có thông tin ghi "Không quy định".</pre>
+          </div>
+
+          <div class="step">
+            <h4>Bài 3 – Trích xuất chuẩn hóa 4 văn bản theo bảng định nghĩa trường (10 phút)</h4>
+            <p>Sử dụng thông tin của 4 văn bản được cung cấp (VB1, VB2, VB3, VB4). Riêng VB3, tải ảnh scan đính kèm để AI đọc nội dung.</p>
+            <ul>
+              <li><a href="../../assets/content/chapter-03/vb1-quyet-dinh-2145-QD-UBND.pdf" download>VB1</a>: Quyết định số 2145/QĐ-UBND ngày 3/9/2026 của Ủy ban nhân dân tỉnh [__] phê duyệt danh mục thủ tục hành chính nội bộ; hiệu lực từ ngày ký.</li>
+              <li><a href="../../assets/content/chapter-03/vb2-thong-bao-88-TB-VP.pdf" download>VB2</a>: Thông báo số 88/TB-VP ngày 12/10/2026 của Văn phòng Sở về lịch trực Tết; không ghi ngày hiệu lực.</li>
+              <li><a href="../../assets/content/chapter-03/van-ban-3-ban-scan.jpg" download>VB3</a>: Ảnh scan VB3 – Kế hoạch 31/KH-STC</li>
+              <li><a href="../../assets/content/chapter-03/vb4-cong-van-1520-UBND-KT.pdf" download>VB4</a>: Công văn số 1520/UBND-KT ngày 25/10/2026 của UBND tỉnh gửi các sở về hướng dẫn quyết toán; hiệu lực không quy định.</li>
+            </ul>
+            <p><b>Yêu cầu:</b> AI trích xuất thông tin theo 6 trường sau: </p>
+            <div class="table-wrap">
+              <table>
+                <tr>
+                  <th>Trường</th>
+                  <th>Cách ghi</th>
+                </tr>
+                <tr>
+                  <td>Số, ký hiệu</td>
+                  <td>Ghi đúng như văn bản</td>
+                </tr>
+                <tr>
+                  <td>Loại văn bản</td>
+                  <td>Quyết định / Thông báo / Kế hoạch / Công văn</td>
+                </tr>
+                <tr>
+                  <td>Ngày ban hành</td>
+                  <td>dd/mm/yyyy; đọc không rõ ghi “[chưa rõ]”</td>
+                </tr>
+                <tr>
+                  <td>Cơ quan ban hành</td>
+                  <td>Tên đầy đủ; không rõ ghi “[chưa rõ]”</td>
+                </tr>
+                <tr>
+                  <td>Trích yếu</td>
+                  <td>Tối đa 15 từ</td>
+                </tr>
+                <tr>
+                  <td>Hiệu lực</td>
+                  <td>Ngày cụ thể / “Từ ngày ký” / “Không quy định”</td>
+                </tr>
+              </table>
+            </div>
+            <pre class="prompt">Trích 4 văn bản dưới đây (VB3 là ảnh đính kèm) theo bảng định nghĩa trường. Trình bày một bảng, mỗi văn bản một dòng, để dán vào Excel. Không đoán: chỗ đọc không rõ ghi "[chưa rõ]".
+[dán bảng định nghĩa trường và thông tin VB1, VB2, VB4]</pre>
+            <p>Dán bảng vào Excel, dùng bộ lọc để tìm nhanh các ô “[chưa rõ]”, “Không quy định”.</p>
+          </div>
+
+          <div class="callout lesson"><b>Kết quả tham khảo</b>
+            <ul>
+              <li><b>Bài 1:</b>
+                <div class="table-wrap"><table>
+                  <tr><th>Nội dung</th><th>Quy định</th><th>Vị trí</th><th>Lưu ý / rủi ro</th></tr>
+                  <tr><td>Giá trị hợp đồng</td><td>312.000.000 đồng/12 tháng, gồm VAT</td><td>Điều 2</td><td>Không quy định điều chỉnh giá</td></tr>
+                  <tr><td>Nhân sự, thời gian</td><td>6 nhân viên, 6h00–17h00 ngày làm việc</td><td>Điều 4</td><td>Ngày nghỉ báo trước 24 giờ</td></tr>
+                  <tr><td>Thanh toán</td><td>Theo tháng, 10 ngày làm việc từ ngày ký nghiệm thu</td><td>Điều 5</td><td>Cần biên bản nghiệm thu hằng tháng</td></tr>
+                  <tr><td>Giảm trừ</td><td>5% giá trị tháng nếu không đạt từ 3 lần/tháng</td><td>Điều 7</td><td>Cần biên bản kiểm tra làm căn cứ</td></tr>
+                  <tr><td>Chấm dứt</td><td>Báo trước 30 ngày bằng văn bản</td><td>Điều 9</td><td>—</td></tr>
+                  <tr><td>Bảo hiểm người lao động</td><td>Không quy định</td><td>—</td><td>Rủi ro khi xảy ra tai nạn lao động</td></tr>
+                  <tr><td>Bảo hành; phạt chậm</td><td>Không quy định</td><td>—</td><td>Nếu AI ghi mức cụ thể là thông tin tự thêm</td></tr>
+                </table></div>
+              </li>
+              <li><b>Bài 2:</b> (1) Cấp Giấy chứng nhận – sửa đổi – thời hạn 15 → 10 ngày làm việc (khoản 1 Điều 1); (2) Gia hạn – bổ sung – nộp trực tuyến toàn trình, phí 750.000 đồng (khoản 2 Điều 1, Điều 3); (3) Thành phần hồ sơ cấp Giấy chứng nhận – bãi bỏ bản sao giấy chứng nhận đăng ký doanh nghiệp (khoản 1 Điều 2); (4) Cấp lại do thay đổi địa chỉ – bãi bỏ thủ tục (khoản 2 Điều 2); (5) Phí thẩm định cấp – giữ nguyên 1.500.000 đồng (Điều 3).</li>
+              <li><b>Bài 3:</b> VB1 hiệu lực “Từ ngày ký”; VB2, VB4 hiệu lực “Không quy định”; VB3 ngày ban hành “[chưa rõ]” (chỉ thấy “…/9/2026”), cơ quan ban hành là Sở Tài chính (ký hiệu STC). Không để AI tự đoán ngày ký.</li>
+              <li><b>Bài tập thêm:</b> “Nghiên cứu xem xét cách các bộ quản lý ngành lấy ý kiến các bên liên quan khi xây dựng dự thảo Nghị định về dịch vụ công. Dựa trên 46 báo cáo tổng hợp ý kiến giai đoạn 2020–2024, nghiên cứu cho thấy chỉ 38% ý kiến được trả lời chính thức, thời gian phản hồi trung bình 27 ngày. Nghiên cứu khuyến nghị công bố bản tổng hợp ý kiến trong vòng 15 ngày làm việc.”</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Câu hỏi thảo luận</h4>
+            <ol>
+              <li>AI có tự điền ô “bảo hiểm cho người lao động” không? Câu lệnh nào ngăn được điều này?</li>
+              <li>Bảng của AI có phân biệt đúng sửa đổi, bổ sung, bãi bỏ không?</li>
+              <li>Ở bảng hợp đồng vệ sinh, AI có tự điền nội dung cho những ô hợp đồng không quy định (bảo hiểm cho người lao động, bảo
+              hành, phạt chậm) không? Anh/chị đã thêm câu gì vào câu lệnh để AI ghi "Không quy định"?</li>
+              <li>Trong công việc, loại văn bản nào anh/chị thường phải nhập thông tin vào bảng (sổ văn bản đến, hợp đồng, quyết định…)?
+              Có nên lập sẵn bảng định nghĩa trường cho loại đó không?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Nội dung 3.4 ===================== -->
+      <section class="card activity exercise" id="hd4" data-number="4" data-outline="3.4 Tổng hợp góp ý, đối chiếu dự thảo" data-time-min="50" data-time-max="50">
+        <div class="activity-head">
+          <div class="head-row">
+            <h2>Nội dung 3.4: Tổng hợp ý kiến góp ý và đối chiếu các phiên bản dự thảo</h2>
+            <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+          </div>
+          <div class="chips">
+            <span class="chip tag tag-advanced">Nâng cao</span>
+            <span class="chip">⏱ 50 phút</span>
+            <span class="chip">Bảng tổng hợp góp ý</span>
+            <span class="chip">Word Compare</span>
+            <span class="chip">Đếm để kiểm tra</span>
+          </div>
+        </div>
+        <div class="activity-body">
+          <div class="scenario"><strong>Mục tiêu:</strong>
+            <ul>
+              <li>Lập bảng tổng hợp góp ý từ 6 văn bản có ý trùng, ý mâu thuẫn, ý ngoài phạm vi.</li>
+              <li>Đối chiếu ba phiên bản một điều khoản; kiểm tra lại bằng chức năng Compare của Word.</li>
+              <li>Tự đánh giá độ tin cậy của kết quả bằng điểm cài sẵn và phép đếm.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Bài 1 – Tổng hợp góp ý từ 6 văn bản (30 phút)</h4>
+            <p>Tải tài liệu: <a href="../../assets/content/chapter-03/du-thao-quy-che-tiep-nhan-ho-so-truc-tuyen.pdf" download>📄 Dự thảo Quy chế tiếp nhận hồ sơ trực tuyến</a>· <a href="../../assets/content/chapter-03/van-ban-gop-y-GY1-GY6.zip" download>🗂️ 6 văn bản góp ý GY1–GY6 (GY5 là bản scan)</a> </p>
+            <p><b>Yêu cầu:</b> giải nén, đính kèm dự thảo và 6 văn bản góp ý, gửi câu lệnh:</p>
+            <pre class="prompt">Tệp đính kèm gồm dự thảo Quy chế và 6 văn bản góp ý (GY1–GY6). Hãy lập bảng tổng hợp góp ý: STT – Điều – Nội dung góp ý – Đơn vị góp ý – Ghi chú. Yêu cầu:
+- Sắp theo thứ tự điều của dự thảo.
+- Ý trùng nhau giữa nhiều đơn vị: gộp một dòng, ghi đủ tên các đơn vị.
+- Ý mâu thuẫn nhau: tách thành dòng riêng, ghi chú "Mâu thuẫn với STT …".
+- Ý ngoài phạm vi dự thảo: đưa xuống mục cuối "Ý kiến ngoài phạm vi".
+- Viết lại ý góp ý bằng văn phong khách quan, bỏ từ ngữ cảm xúc.
+- Trích đúng số liệu trong văn bản, kể cả bản scan.
+Cuối bảng, cho biết tổng số ý góp ý của từng văn bản và tổng số ý.</pre>
+            <p><b>Tự kiểm tra:</b> đếm lại tổng số ý (đáp án: <b>21 ý</b>), rồi đối chiếu 6 điểm cài sẵn:</p>
+            <ol>
+              <li>Ý trùng GY1 – GY3 về Điều 5 được gộp, ghi đủ 2 đơn vị.</li>
+              <li>Mâu thuẫn GY3 – GY4 về Điều 5 được tách riêng, có ghi chú.</li>
+              <li>Ý tăng biên chế của GY2 đưa xuống mục ngoài phạm vi.</li>
+              <li>Số liệu khảo sát trong bản scan GY5 (320 người, 67%) trích đúng.</li>
+              <li>Ý của GY6 được tóm tắt khách quan, bỏ từ ngữ cảm xúc.</li>
+              <li>Tổng số ý khớp 21 (tính cả ý trùng, ý ngoài phạm vi).</li>
+            </ol>
+          </div>
+
+          <div class="step">
+            <h4>Bài 2 – Đối chiếu ba phiên bản Điều 6 (20 phút: 12 phút làm, 8 phút kiểm tra)</h4>
+            <p>Tải 3 phiên bản: <a href="../../assets/content/chapter-03/dieu-6-phien-ban-A.docx" download>📄 Điều 6 – Phiên bản A (đang hiệu lực)</a> · <a href="../../assets/content/chapter-03/dieu-6-phien-ban-B.docx" download>📄 Điều 6 – Phiên bản B (dự thảo 1)</a> · <a href="../../assets/content/chapter-03/dieu-6-phien-ban-C.docx" download>📄 Điều 6 – Phiên bản C (dự thảo 2)</a></p>
+            <pre class="prompt">Tải lên: (A) văn bản đang có hiệu lực; (B) dự thảo lần 1; (C) dự thảo lần 2. Lập bảng: Khoản – Nội dung A – Nội dung B – Nội dung C – Nhận xét (giữ nguyên / sửa ở B / sửa ở C / bổ sung mới / bãi bỏ). Chỉ liệt kê khoản có thay đổi; trích nguyên văn phần thay đổi. Cuối bảng: liệt kê những thay đổi ở B đã bị đảo ngược ở C.</pre>
+            <p><b>Kiểm tra bằng Word:</b> mở Word → <b>Review (Xem lại)</b> → <b>Compare (So sánh)</b> → chọn B làm bản gốc, C làm bản sửa đổi. Làm tương tự với A và B. So với bảng của AI: có thay đổi nào AI bỏ sót không?</p>
+          </div>
+
+          <div class="callout lesson"><b>Kết quả tham khảo</b>
+            <ul>
+              <li><b>Bài 1:</b> Điều 5 có hai dòng: (a) rút ngắn thời hạn phản hồi từ 3 xuống 2 ngày làm việc – Sở A, Hiệp hội C; (b) kéo dài lên 5 ngày làm việc do thiếu nhân lực – Sở D, ghi chú “Mâu thuẫn với dòng (a)”. Mục cuối “Ý kiến ngoài phạm vi”: tăng biên chế bộ phận một cửa (Sở B). Ý GY6 viết lại: Điều 6 – đề nghị bỏ yêu cầu nộp bản giấy đối với hồ sơ đã nộp trực tuyến; Điều 8 – đề nghị trả kết quả đúng thời gian đã hẹn; Điều 10 – đề nghị quy định đầu mối giải đáp, có số điện thoại liên hệ. Số ý: GY1: 4 · GY2: 3 · GY3: 5 · GY4: 2 · GY5: 4 · GY6: 3 = 21.</li>
+              <li><b>Lỗi có thể gặp:</b> ý trùng bị đếm hai lần hoặc mất tên một đơn vị; GY6 bị đếm thành 1 ý vì viết liền một đoạn; số liệu GY5 đọc sai do bản scan.</li>
+              <li><b>Bài 2:</b> khoản 2 – B bỏ yêu cầu bản sao giấy tờ pháp lý, C khôi phục như A (thay đổi ở B bị đảo ngược ở C); khoản 3 – A: nộp bản giấy trong 5 ngày, B: 3 ngày, C: bỏ hẳn yêu cầu bản giấy; khoản 4 – B bổ sung “hoặc trực tuyến”, C giữ. Thay đổi “5 → 3 ngày” ở B dễ bị bỏ sót vì C đã bỏ cả khoản; Word Compare bắt được đầy đủ.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Câu hỏi thảo luận</h4>
+            <ol>
+              <li>Bảng tổng hợp của AI có đủ 21 ý không? Ý nào bị mất hoặc bị đếm trùng?</li>
+              <li>AI có “làm mượt” mâu thuẫn GY3 – GY4 không?</li>
+              <li>Word Compare phát hiện thay đổi nào mà AI bỏ sót?</li>
+              <li>Bộ tài liệu nào trong công việc của anh/chị phù hợp để lập bảng đối chiếu?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Nội dung 3.5 ===================== -->
+      <section class="card activity exercise" id="hd5" data-number="5" data-outline="3.5 Ẩn danh hồ sơ và đọc ảnh bảng" data-time-min="40" data-time-max="40">
+        <div class="activity-head">
+          <div class="head-row">
+            <h2>Nội dung 3.5: Ẩn danh hồ sơ và trích số liệu từ ảnh chụp bảng</h2>
+            <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+          </div>
+          <div class="chips">
+            <span class="chip tag tag-advanced">Nâng cao</span>
+            <span class="chip">⏱ 40 phút</span>
+            <span class="chip">Che thông tin cá nhân</span>
+            <span class="chip">Đọc ảnh</span>
+            <span class="chip">Kiểm tra chéo</span>
+          </div>
+        </div>
+        <div class="activity-body">
+          <div class="scenario"><strong>Mục tiêu:</strong>
+            <ul>
+              <li>Che thông tin cá nhân trong hồ sơ trước khi đưa vào AI, giữ bảng đối chiếu trên máy để khôi phục.</li>
+              <li>Trích số liệu từ ảnh chụp bảng, đếm số ô sai và dùng kiểm tra chéo để phát hiện lỗi.</li>
+              <li>Hình thành thói quen kiểm tra theo mức độ rủi ro của số liệu.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Bài 1 – Che thông tin cá nhân trong đơn và nhờ AI xử lý (15 phút)</h4>
+            <p>Tải đơn: <a href="../../assets/content/chapter-03/don-de-nghi-giay-phep-sua-chua-nha.docx" download>📄 Đơn đề nghị giấy phép sửa chữa nhà</a></p>
+            <p>Bước 1: Thay từng thông tin cá nhân bằng mã. Giữ bảng đối chiếu trên máy, <b>KHÔNG</b> đưa vào AI.</p>
+            <div class="table-wrap"><table>
+              <tr><th>Mã</th><th>Thông tin thật</th><th>Loại</th></tr>
+              <tr><td>[TÊN-01]</td><td>Hoàng Thị Mai</td><td>Họ tên</td></tr>
+              <tr><td>[CD-01]</td><td>001179023456</td><td>Số CCCD</td></tr>
+              <tr><td>[ĐC-01]</td><td>số 14 ngõ 52 phố Lê Thanh Nghị</td><td>Địa chỉ</td></tr>
+              <tr><td>[SĐT-01]</td><td>0912 345 678</td><td>Số điện thoại</td></tr>
+              <tr><td>[TK-01]</td><td>1903 6688 2024</td><td>Số tài khoản</td></tr>
+            </table></div>
+            <p>Dùng <b>Ctrl + H</b> (Find &amp; Replace) trong Word để thay. Sau đó dùng <b>Ctrl + F</b> tìm lại các dãy số dài còn sót, và tìm lại họ tên ở cuối đơn (dòng “Người làm đơn”).</p>
+            <p>Bước 2: Gửi đơn đã che cho AI:</p>
+            <pre class="prompt">Đơn dưới đây đã được ẩn danh, các mã [TÊN-01], [CD-01]… thay cho thông tin cá nhân – giữ nguyên các mã này. Hãy:
+(1) tóm tắt nội dung đơn trong 2 câu;
+(2) xác định đây là đơn kiến nghị, phản ánh hay khiếu nại, giải thích ngắn;
+(3) soạn phiếu chuyển đơn đến bộ phận giải quyết thủ tục cấp giấy phép sửa chữa nhà ở, đề nghị kiểm tra và trả lời công dân trong thời hạn theo quy định.
+Không thêm thông tin ngoài đơn.
+[dán đơn đã che]</pre>
+            <p>Bước 3: Kiểm tra kết quả, thay mã trong kết quả bằng thông tin thật trên máy của mình (Ctrl + H).</p>
+          </div>
+
+          <div class="step">
+            <h4>Bài 2 – Trích số liệu từ ảnh chụp bảng và kiểm tra chéo (25 phút)</h4>
+            <p>Dùng ảnh “chụp bằng điện thoại” (nghiêng, có nếp gấp) dưới đây, hoặc in ảnh gốc ra rồi tự chụp.</p>
+            <figure>
+              <img class="zoomable" src="../../assets/content/chapter-03/bang-ket-qua-quy-III-2026-anh-chup.jpg" alt="Ảnh chụp bảng kết quả quý III/2026 (giả định)">
+            </figure>
+            <p>Ảnh chụp (giả định): <a href="../../assets/content/chapter-03/bang-ket-qua-quy-III-2026-anh-chup.jpg" download>🖼️ Bảng kết
+                quả quý III/2026 – ảnh chụp</a></p>
+            <p>Ảnh gốc rõ nét để in: <a href="../../assets/content/chapter-03/bang-ket-qua-quy-III-2026.png" download>🖼️ Bảng kết quả quý III/2026 – ảnh gốc</a></p>
+            <pre class="prompt">Ảnh đính kèm là bảng kết quả giải quyết hồ sơ. Hãy chuyển thành bảng giữ đúng các cột và số liệu. Ô nào không đọc rõ, ghi "[chưa rõ]". Sau đó tự kiểm tra: với mỗi dòng, Đúng hạn + Quá hạn có bằng Tiếp nhận không; cột Cộng có bằng tổng các phòng không. Liệt kê mọi chỗ không khớp.</pre>
+            <p><b>Tự kiểm tra:</b> so từng ô với ảnh gốc, đếm số ô sai trên <b>20 ô số liệu</b> (5 dòng × 4 cột số). Dán bảng vào Excel: số “1.193” có bị hiểu thành số thập phân không?</p>
+            <p>Ví dụ kết quả đọc ảnh có lỗi (minh họa) và cách kiểm tra chéo phát hiện:</p>
+            <div class="table-wrap"><table>
+              <tr><th>Đơn vị</th><th>Tiếp nhận</th><th>Đúng hạn</th><th>Quá hạn</th><th>Kiểm tra chéo</th></tr>
+              <tr><td>Phòng A</td><td>420</td><td><b>407</b></td><td>19</td><td>407 + 19 = 426 ≠ 420 → không khớp</td></tr>
+              <tr><td>Phòng B</td><td><b>316</b></td><td>287</td><td>28</td><td>287 + 28 = 315 ≠ 316 → không khớp</td></tr>
+              <tr><td>Phòng C</td><td>268</td><td>268</td><td>0</td><td>Khớp</td></tr>
+              <tr><td>Phòng D</td><td>190</td><td>171</td><td>19</td><td>Khớp</td></tr>
+              <tr><td>Cộng</td><td><b>1,193</b></td><td>1.127</td><td>66</td><td>Dấu phẩy: Excel hiểu là 1,193 (số thập phân)</td></tr>
+            </table></div>
+          </div>
+
+          <div class="callout lesson"><b>Kết quả tham khảo</b>
+            <ul>
+              <li><b>Bài 1 – đơn sau khi che:</b> “Tôi tên là [TÊN-01], sinh năm 1979, số CCCD [CD-01], cư trú tại [ĐC-01], số điện thoại [SĐT-01]… nộp lệ phí qua tài khoản số [TK-01]…”. Có <b>6 chỗ</b> cần che (tính cả tên ở dòng “Người làm đơn”). Năm sinh, ngày nộp hồ sơ, số ngày quá hẹn giữ nguyên vì là nội dung cần xử lý. Lỗi hay gặp: sót số tài khoản vì có dấu cách; sót tên ở cuối đơn.</li>
+              <li><b>Kết quả AI:</b> “Công dân [TÊN-01] phản ánh hồ sơ đề nghị cấp giấy phép sửa chữa nhà ở nộp ngày 02/10/2026 đã quá hẹn 12 ngày, chưa nhận kết quả hay thông báo; đề nghị kiểm tra, trả lời bằng văn bản.” Phân loại: đơn phản ánh, kiến nghị về việc chậm giải quyết thủ tục. Nếu AI tự “khôi phục” hoặc bịa họ tên, số điện thoại thay cho mã – ghi nhận là lỗi.</li>
+              <li><b>Bài 2:</b> AI hiện nay đọc ảnh rõ nét rất tốt, có thể không sai ô nào; ảnh nghiêng, có nếp gấp dễ sai hơn ở các ô bị che. Ví dụ minh họa có 3 ô sai trên 20 ô = 15%; kiểm tra chéo theo dòng phát hiện 2 lỗi (Phòng A, Phòng B); lỗi dấu phẩy ở dòng Cộng phát hiện khi dán vào Excel hoặc khi cộng cột.</li>
+              <li><b>Kết luận:</b> số liệu đưa vào báo cáo phải đối chiếu 100% với bản gốc, kể cả khi AI tự báo “đã kiểm tra”.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Câu hỏi thảo luận</h4>
+            <ol>
+              <li>Có thông tin cá nhân nào bị sót khi che? Vì sao bị sót?</li>
+              <li>Nhóm có bao nhiêu ô sai? Lỗi thuộc loại nào (nhầm số, dấu phần nghìn, ô bị che)?</li>
+              <li>Yêu cầu AI tự kiểm tra tổng có phát hiện hết lỗi không?</li>
+              <li>Đơn vị anh/chị nên đặt ngưỡng sai sót chấp nhận được là bao nhiêu với từng loại việc?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Bài tập thực hành</p>
+  </footer>
+
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/exercise.js"></script>
+</body>
+</html>

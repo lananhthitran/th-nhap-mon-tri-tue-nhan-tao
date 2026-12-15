@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài 5: AI hỗ trợ trình bày và truyền thông – slide, hình ảnh, sơ đồ - Bài tập thực hành</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/exercise.css">
+</head>
+<body class="has-topbar">
+
+  <!-- Thanh trên cùng -->
+  <header class="topbar">
+    <a class="back-link" href="../../index.html">&larr; Back</a>
+    <strong class="topbar-title">Bài 5: AI hỗ trợ trình bày và truyền thông – slide, hình ảnh, sơ đồ</strong>
+  </header>
+
+  <!-- Tổng thời gian -->
+  <div class="time-strip">
+    <div class="time-total" id="timeTotal" title="Tổng thời gian các hoạt động đã chọn">00 minute</div>
+  </div>
+
+  <div class="layout">
+
+    <!-- Outline bên trái (JS tự tạo) -->
+    <aside class="sidebar">
+      <h3>Nội dung bài</h3>
+      <nav id="outline"></nav>
+    </aside>
+
+    <main class="content">
+
+      <div class="page-title">
+        <h1>Thực hành Bài 5: AI hỗ trợ trình bày và truyền thông – slide, hình ảnh, sơ đồ</h1>
+        <p>Chuyển báo cáo thành slide, tạo ảnh minh họa, sơ đồ, infographic và gói truyền thông – giữ đúng số liệu, đúng quy định</p>
+      </div>
+
+      <!-- Mở đầu -->
+      <section class="card" id="gioithieu" data-outline="Mục tiêu & quy tắc làm bài">
+        <h2>Mục tiêu & quy tắc làm bài</h2>
+        <h3>Bài gồm 5 nội dung:</h3>
+        <ul>
+          <li><b>5.1</b> Chuyển báo cáo thành dàn ý slide.</li>
+          <li><b>5.2</b> Dựng bộ slide hoàn chỉnh theo nhận diện của đơn vị.</li>
+          <li><b>5.3</b> Tạo ảnh minh họa, sơ đồ tư duy và nội dung infographic.</li>
+          <li><b>5.4</b> Biên tập slide báo cáo lãnh đạo với AI phản biện.</li>
+          <li><b>5.5</b> Xây dựng gói truyền thông cho một chiến dịch.</li>
+        </ul>
+        <h3>Quy tắc làm bài</h3>
+        <ol>
+          <li>Mỗi slide một thông điệp; tiêu đề slide là <b>câu thông điệp</b> (“95,2% hồ sơ đúng hạn”), không phải chủ đề (“Kết quả”).</li>
+          <li>Mọi con số trên slide, ấn phẩm phải khớp báo cáo gốc và ghi nguồn (trang).</li>
+          <li>Ảnh do AI tạo: không có người giống người thật, không quốc kỳ, quốc huy, bản đồ; luôn ghi chú “Ảnh minh họa tạo bằng AI”.</li>
+          <li>Thông tin bắt buộc (đường dẫn, số điện thoại, địa chỉ) do người làm tự điền và kiểm tra từng ký tự, không để AI điền.</li>
+          <li>Chỉ đọc phần <b>Kết quả tham khảo</b> sau khi đã tự làm xong.</li>
+        </ol>
+      </section>
+
+      <!-- Công cụ -->
+      <section class="card" id="congcu" data-outline="Công cụ dùng trong bài">
+        <h2>Công cụ dùng trong bài</h2>
+        <div class="table-wrap"><table>
+          <tr><th>Công cụ</th><th>Dùng cho</th><th>Truy cập</th></tr>
+          <tr><td><b>ChatGPT / Claude / Gemini</b></td><td>Dàn ý, câu lệnh, tạo ảnh, tạo tệp slide, phản biện</td><td><a href="https://chatgpt.com" target="_blank" rel="noopener" style="color:#2b6cb0;text-decoration:underline">chatgpt.com</a> · <a href="https://claude.ai" target="_blank" rel="noopener" style="color:#2b6cb0;text-decoration:underline">claude.ai</a> · <a href="https://gemini.google.com" target="_blank" rel="noopener" style="color:#2b6cb0;text-decoration:underline">gemini.google.com</a></td></tr>
+          <tr><td><b>Gamma / Canva / Copilot trong PowerPoint</b></td><td>Dựng slide, poster, infographic</td><td><a href="https://gamma.app" target="_blank" rel="noopener" style="color:#2b6cb0;text-decoration:underline">gamma.app</a> · <a href="https://www.canva.com" target="_blank" rel="noopener" style="color:#2b6cb0;text-decoration:underline">canva.com</a></td></tr>
+          <tr><td><b>Markmap</b></td><td>Vẽ sơ đồ tư duy từ Markdown</td><td><a href="https://markmap.js.org/repl" target="_blank" rel="noopener" style="color:#2b6cb0;text-decoration:underline">markmap.js.org/repl</a></td></tr>
+          <tr><td><b>NotebookLM</b></td><td>5.5 – tóm tắt âm thanh (tùy chọn)</td><td><a href="https://notebooklm.google.com" target="_blank" rel="noopener" style="color:#2b6cb0;text-decoration:underline">notebooklm.google.com</a></td></tr>
+        </table></div>
+      </section>
+
+      <!-- Tài liệu tải về -->
+      <section class="card" id="tailieu" data-outline="Tài liệu tải về">
+        <h2>Tài liệu tải về</h2>
+        <p>Toàn bộ tài liệu là <b>giả định</b>, dùng để thực hành. Tải trước khi vào bài; mỗi tệp cũng có link ở đúng nội dung sử dụng.</p>
+        <ul>
+          <li><a href="../../assets/files/bao-cao-tong-ket-nam-2026.docx" download style="color:#2b6cb0;text-decoration:underline">📄 Báo cáo tổng kết năm 2026 của Sở (11 trang, giả định)</a></li>
+          <li><a href="../../assets/files/logo-don-vi-mau.png" download style="color:#2b6cb0;text-decoration:underline">🖼️ Logo mẫu của đơn vị</a></li>
+          <li><a href="../../assets/images/slide-truoc-A.png" download style="color:#2b6cb0;text-decoration:underline">🖼️ Slide A – Kết quả quý III</a></li>
+          <li><a href="../../assets/images/slide-truoc-B.png" download style="color:#2b6cb0;text-decoration:underline">🖼️ Slide B – Giải ngân</a></li>
+          <li><a href="../../assets/images/slide-truoc-C.png" download style="color:#2b6cb0;text-decoration:underline">🖼️ Slide C – Kiến nghị</a></li>
+        </ul>
+      </section>
+
+
+      <div class="filter-bar">
+        <button class="active" data-filter="all">Tất cả</button>
+        <button data-filter="basic">Cơ bản</button>
+        <button data-filter="advanced">Nâng cao</button>
+      </div>
+
+      <div class="select-bar">
+        <label class="check"><input type="checkbox" id="selectBasic"> Chọn tất cả Cơ bản</label>
+        <label class="check"><input type="checkbox" id="selectAdvanced"> Chọn tất cả Nâng cao</label>
+      </div>
+
+
+      <!-- ===================== Nội dung 5.1 ===================== -->
+      <section class="card activity exercise" id="hd1" data-number="1" data-outline="5.1 Báo cáo thành dàn ý slide" data-time-min="30" data-time-max="40">
+        <div class="activity-head">
+          <div class="head-row">
+            <h2>Nội dung 5.1: Chuyển báo cáo thành dàn ý slide</h2>
+            <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+          </div>
+          <div class="chips">
+            <span class="chip tag tag-basic">Cơ bản</span>
+            <span class="chip">⏱ 30–40 phút</span>
+            <span class="chip">Tiêu đề thông điệp</span>
+            <span class="chip">Số liệu có nguồn trang</span>
+          </div>
+        </div>
+        <div class="activity-body">
+          <div class="scenario"><strong>Mục tiêu:</strong>
+            <ul>
+              <li>Chuyển báo cáo tổng kết thành dàn ý 10 slide, trình bày 12 phút cho lãnh đạo.</li>
+              <li>Duyệt và góp ý dàn ý của AI: tiêu đề thông điệp, số liệu có số trang, đủ phần kiến nghị.</li>
+              <li>Làm biến thể dàn ý giới thiệu sản phẩm (pitching) cho doanh nghiệp (tùy chọn).</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Bài 1 – Lập dàn ý 10 slide từ báo cáo (20 phút)</h4>
+            <p>Tải báo cáo: <a href="../../assets/files/bao-cao-tong-ket-nam-2026.docx" download style="color:#2b6cb0;text-decoration:underline">📄 Báo cáo tổng kết năm 2026 của Sở (11 trang, giả định)</a> <span style="color:#718096">(bao-cao-tong-ket-nam-2026.docx, 38 KB)</span></p>
+            <pre class="prompt">Bạn là chuyên viên tổng hợp, chuẩn bị slide để Giám đốc Sở báo cáo tại hội nghị tổng kết năm 2026. Từ báo cáo đính kèm, lập dàn ý 10 slide trình bày trong 12 phút: kết quả nổi bật (ưu tiên số liệu, đề xuất dạng biểu đồ), tồn tại – nguyên nhân, nhiệm vụ năm tới, kiến nghị. Tiêu đề slide dạng thông điệp, không quá 12 từ; văn phong hành chính, súc tích. Mọi số liệu ghi kèm số trang trong báo cáo; khi so sánh tỷ lệ, ghi rõ điểm phần trăm. Trình bày tồn tại thẳng thắn; không thêm nội dung ngoài báo cáo.</pre>
+            <p><b>Duyệt dàn ý</b> – đánh dấu ✓ từng tiêu chí:</p>
+            <ul>
+              <li>☐ Mỗi slide một ý; tiêu đề là thông điệp (không quá 12 từ).</li>
+              <li>☐ Mọi số liệu có số trang và khớp báo cáo.</li>
+              <li>☐ Có slide tồn tại – nguyên nhân, không né tránh.</li>
+              <li>☐ Có slide kiến nghị ở cuối, rõ “cần lãnh đạo quyết định gì”.</li>
+              <li>☐ Không có thông tin AI tự thêm (nguyên nhân, giải pháp, số liệu ngoài báo cáo).</li>
+              <li>☐ Số slide phù hợp 12 phút.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Bài 2 – Góp ý cụ thể để AI sửa dàn ý (10 phút)</h4>
+            <p>Viết 3 góp ý cụ thể (gộp, thêm, đổi tiêu đề), gửi trong cùng hội thoại. Ví dụ:</p>
+            <pre class="prompt">(1) Tách phần tồn tại thành slide riêng số 6, nêu thẳng 3 tồn tại và nguyên nhân như báo cáo trang 8.
+(2) Slide 3: viết "tăng 16 điểm phần trăm (từ 48% lên 64%)", không viết "tăng 16%".
+(3) Gộp slide 4 và 5 thành một slide "Số hóa và giải ngân chưa đạt kế hoạch"; thêm slide cuối "Đề nghị lãnh đạo cho ý kiến về 2 kiến nghị".</pre>
+          </div>
+
+          <div class="callout extra"><b>Bài 3 – Biến thể pitching cho doanh nghiệp (tùy chọn, 10 phút)</b>
+            <pre class="prompt">Bạn là cố vấn gọi vốn. Từ đề án dưới đây, lập dàn ý 10 slide giới thiệu sản phẩm cho hiệp hội doanh nghiệp, theo trình tự: vấn đề – giải pháp – sản phẩm – thị trường – mô hình doanh thu – đội ngũ – lộ trình – đề nghị hợp tác. Tiêu đề dạng thông điệp. Chỉ dùng thông tin trong đề án; thông tin còn thiếu (quy mô thị trường, doanh thu dự kiến…) ghi [cần bổ sung].
+Đề án: Công ty khởi nghiệp "Sổ tay Số" phát triển ứng dụng nhắc lịch, lưu trữ hồ sơ cho hộ kinh doanh cá thể. Vấn đề: hộ kinh doanh hay quên hạn nộp thuế, gia hạn giấy phép. Sản phẩm: ứng dụng di động, nhắc hạn, chụp và lưu giấy tờ, giá 49.000 đồng/tháng. Thị trường mục tiêu: 1.500 hộ kinh doanh tại [quận] năm đầu. Đội ngũ: 4 người. Đề nghị: hợp tác với hiệp hội để giới thiệu cho hội viên, thử nghiệm miễn phí 3 tháng.</pre>
+          </div>
+
+          <div class="callout lesson"><b>Kết quả tham khảo</b>
+            <ul>
+              <li><b>Dàn ý tham khảo:</b> (1) Năm 2026: thủ tục hành chính vượt kế hoạch, giải ngân còn chậm; (2) 95,2% hồ sơ đúng hạn, vượt kế hoạch 95% (tr.3); (3) Trực tuyến toàn trình tăng từ 48% lên 64% (tr.4); (4) Số hóa đạt 77% kế hoạch (tr.5); (5) Giải ngân mới đạt 55,7% (tr.6); (6) Ba tồn tại chính và nguyên nhân (tr.8); (7) Mục tiêu 2027: đúng hạn 96%, trực tuyến 75% (tr.10); (8) Giải pháp trọng tâm; (9) Kiến nghị: bổ sung 4 biên chế, 2,5 tỷ đồng nâng cấp một cửa (tr.11); (10) Đề nghị lãnh đạo cho ý kiến.</li>
+              <li><b>Lưu ý:</b> slide 3 phải ghi “tăng 16 điểm phần trăm”, không phải “tăng 16%”. Báo cáo không có phần giải pháp – nếu AI tự viết slide giải pháp, phải đánh dấu để người soạn bổ sung.</li>
+              <li><b>Lỗi có thể gặp:</b> gộp tồn tại vào slide kết quả cho “đẹp”; bỏ số trang; viết tiêu đề chủ đề (“Kết quả nổi bật”) thay cho thông điệp.</li>
+              <li><b>Pitching:</b> AI có thể tự thêm số liệu thị trường (“5 triệu hộ kinh doanh”) hoặc doanh thu dự kiến – phải là [cần bổ sung]. Slide cuối cần đề nghị cụ thể: “hợp tác với hiệp hội, thử nghiệm miễn phí 3 tháng cho hội viên”.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Câu hỏi thảo luận</h4>
+            <ol>
+              <li>Dàn ý của AI đạt mấy tiêu chí duyệt ngay vòng đầu?</li>
+              <li>Đọc nối 10 tiêu đề: có thành một câu chuyện liền mạch không?</li>
+              <li>AI có tự thêm nội dung nào không có trong báo cáo?</li>
+              <li>Báo cáo nào sắp tới của anh/chị có thể làm slide theo cách này?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Nội dung 5.2 ===================== -->
+      <section class="card activity exercise" id="hd2" data-number="2" data-outline="5.2 Dựng bộ slide hoàn chỉnh" data-time-min="40" data-time-max="40">
+        <div class="activity-head">
+          <div class="head-row">
+            <h2>Nội dung 5.2: Dựng bộ slide hoàn chỉnh theo nhận diện của đơn vị</h2>
+            <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+          </div>
+          <div class="chips">
+            <span class="chip tag tag-basic">Cơ bản</span>
+            <span class="chip">⏱ 40 phút</span>
+            <span class="chip">Gamma / Canva / PowerPoint</span>
+            <span class="chip">Xuất .pptx</span>
+            <span class="chip">Rà soát chéo</span>
+          </div>
+        </div>
+        <div class="activity-body">
+          <div class="scenario"><strong>Mục tiêu:</strong>
+            <ul>
+              <li>Dựng bộ slide từ dàn ý đã duyệt bằng công cụ AI, theo màu, phông, logo của đơn vị.</li>
+              <li>Xuất tệp .pptx và kiểm tra phông, dấu tiếng Việt, bố cục, số liệu.</li>
+              <li>Rà soát chéo bộ slide của nhóm bạn trước khi trình.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Bài 1 – Dựng slide từ dàn ý đã duyệt (20 phút)</h4>
+            <p>Dùng dàn ý ở 5.1, hoặc dàn ý dưới đây:</p>
+            <div class="table-wrap"><table>
+              <tr><th>#</th><th>Tiêu đề thông điệp</th><th>Nội dung chính / gợi ý hình</th></tr>
+              <tr><td>1</td><td>Năm 2026: thủ tục hành chính vượt kế hoạch, giải ngân còn chậm</td><td>Trang bìa</td></tr>
+              <tr><td>2</td><td>95,2% hồ sơ đúng hạn, vượt kế hoạch 95%</td><td>Biểu đồ cột 2025 – 2026 – kế hoạch</td></tr>
+              <tr><td>3</td><td>Trực tuyến toàn trình tăng 16 điểm phần trăm</td><td>Biểu đồ 48% → 64%</td></tr>
+              <tr><td>4</td><td>Số hóa đạt 77% kế hoạch</td><td>Thanh tiến độ; nguyên nhân chưa đạt</td></tr>
+              <tr><td>5</td><td>Giải ngân mới đạt 55,7%: 2 dự án vướng mặt bằng</td><td>Con số lớn 256/460 tỷ đồng</td></tr>
+              <tr><td>6</td><td>Ba tồn tại cần khắc phục năm 2027</td><td>3 ô, mỗi ô một tồn tại</td></tr>
+              <tr><td>7</td><td>Mục tiêu 2027: đúng hạn 96%, trực tuyến 75%</td><td>2 con số lớn</td></tr>
+              <tr><td>8</td><td>Kiến nghị: 4 biên chế, 2,5 tỷ đồng nâng cấp một cửa</td><td>Ô nổi bật; đề nghị lãnh đạo cho ý kiến</td></tr>
+            </table></div>
+            <p><b>Thông số nhận diện (giả định):</b> màu chủ đạo xanh đậm <code>#14213D</code>; màu nhấn cam <code>#F2A65A</code>; nền kem <code>#F6F4EE</code>. Phông Arial (tiêu đề đậm 28–32 pt, nội dung 16–20 pt). Logo đặt góc trên phải trang bìa: <a href="../../assets/files/logo-don-vi-mau.png" download style="color:#2b6cb0;text-decoration:underline">🖼️ Logo mẫu của đơn vị</a> <span style="color:#718096">(logo-don-vi-mau.png, 9 KB)</span>. Không dùng hiệu ứng chuyển động. Chân trang: tên đơn vị, số trang.</p>
+            <p><b>Cách 1 – Gamma, Canva hoặc Copilot:</b> dán dàn ý, chọn mẫu gần nhất, chỉnh màu và phông theo thông số.</p>
+            <p><b>Cách 2 – Trợ lý AI chung</b> (Claude, ChatGPT có thể tạo tệp .pptx):</p>
+            <pre class="prompt">Tạo tệp PowerPoint 8 slide từ dàn ý dưới đây. Mỗi slide: tiêu đề là dòng thông điệp đã cho, không quá 4 ý ngắn, có ghi chú người trình bày 60 từ. Màu chủ đạo #14213D, màu nhấn #F2A65A, nền #F6F4EE; phông Arial; tiêu đề 30 pt, nội dung 18 pt. Biểu đồ tạo từ số liệu đã cho (dạng biểu đồ chỉnh sửa được). Không thêm nội dung, số liệu ngoài dàn ý; không dùng ảnh người thật.
+[dán dàn ý]</pre>
+          </div>
+
+          <div class="step">
+            <h4>Bài 2 – Xuất .pptx và kiểm tra tệp (10 phút)</h4>
+            <p>Mở tệp bằng PowerPoint, kiểm tra:</p>
+            <ul>
+              <li>☐ Phông chữ đúng, đủ dấu tiếng Việt (không ô vuông, không tách dấu).</li>
+              <li>☐ Bố cục không lệch, chữ không tràn khung.</li>
+              <li>☐ Màu đúng mã nhận diện.</li>
+              <li>☐ Mọi con số khớp bảng đối chiếu bên dưới (chú ý “95,2%” không bị đổi thành “95.2%”).</li>
+              <li>☐ Hình minh họa không có chữ sai, người giống thật, biểu tượng quốc gia.</li>
+              <li>☐ Biểu đồ sửa được số liệu (không phải ảnh tĩnh); ghi chú người trình bày còn nguyên.</li>
+            </ul>
+            <div class="table-wrap"><table>
+              <tr><th>Chỉ tiêu</th><th>Số liệu</th><th>Nguồn</th></tr>
+              <tr><td>Hồ sơ giải quyết</td><td>14.860</td><td>Báo cáo tr.3</td></tr>
+              <tr><td>Tỷ lệ đúng hạn</td><td>95,2% (2025: 92,8%; KH: 95%)</td><td>tr.3</td></tr>
+              <tr><td>Trực tuyến toàn trình</td><td>64% (2025: 48%)</td><td>tr.4</td></tr>
+              <tr><td>Số hóa</td><td>38.500 hồ sơ, 77% kế hoạch</td><td>tr.5</td></tr>
+              <tr><td>Giải ngân</td><td>256/460 tỷ đồng, 55,7%</td><td>tr.6</td></tr>
+              <tr><td>Kiến nghị</td><td>4 biên chế; 2,5 tỷ đồng</td><td>tr.11</td></tr>
+            </table></div>
+          </div>
+
+          <div class="step">
+            <h4>Bài 3 – Rà soát chéo (10 phút)</h4>
+            <p>Đổi bộ slide với nhóm bạn. Mỗi nhóm ghi ít nhất 2 lỗi của bộ slide nhóm bạn theo danh mục ở Bài 2.</p>
+          </div>
+
+          <div class="callout lesson"><b>Kết quả tham khảo</b>
+            <ul>
+              <li><b>Kết quả mong đợi:</b> bộ 8–10 slide, mỗi slide một thông điệp, màu và phông theo nhận diện; con số khớp dàn ý; tệp .pptx mở và chỉnh sửa được trong PowerPoint.</li>
+              <li><b>Lỗi thường gặp:</b> công cụ tự thêm câu chữ (“Đột phá chuyển đổi số!”) không có trong dàn ý; ảnh minh họa có chữ sai hoặc người giống thật; số thập phân bị đổi dấu; phông thay thế làm tách dấu; biểu đồ là ảnh tĩnh.</li>
+              <li><b>Thời gian tham khảo:</b> dựng 8 slide bằng công cụ AI khoảng 5 phút; chỉnh nhận diện, sửa nội dung, kiểm tra tệp khoảng 15–20 phút. Phần lớn thời gian vẫn là kiểm tra.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Câu hỏi thảo luận</h4>
+            <ol>
+              <li>Công cụ anh/chị dùng có tự thêm nội dung ngoài dàn ý không?</li>
+              <li>Tệp .pptx xuất ra gặp lỗi gì? Sửa mất bao lâu?</li>
+              <li>Nếu trình chiếu trên máy của phòng họp, cần kiểm tra thêm gì?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Nội dung 5.3 ===================== -->
+      <section class="card activity exercise" id="hd3" data-number="3" data-outline="5.3 Ảnh minh họa, sơ đồ, infographic" data-time-min="40" data-time-max="40">
+        <div class="activity-head">
+          <div class="head-row">
+            <h2>Nội dung 5.3: Tạo ảnh minh họa, sơ đồ tư duy và nội dung infographic</h2>
+            <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+          </div>
+          <div class="chips">
+            <span class="chip tag tag-basic">Cơ bản</span>
+            <span class="chip">⏱ 40 phút</span>
+            <span class="chip">Câu lệnh tạo ảnh</span>
+            <span class="chip">Markmap</span>
+            <span class="chip">Infographic</span>
+          </div>
+        </div>
+        <div class="activity-body">
+          <div class="scenario"><strong>Mục tiêu:</strong>
+            <ul>
+              <li>Viết câu lệnh tạo ảnh đủ 6 thành phần; tạo và sửa ảnh từng bước để dùng được.</li>
+              <li>Lập sơ đồ tư duy quy trình xử lý hồ sơ từ Markdown.</li>
+              <li>Viết nội dung infographic tuyên truyền theo cấu trúc 5 phần, thông tin bắt buộc do người làm điền.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Bài 1 – Tạo ảnh minh họa cho poster sự kiện (15 phút)</h4>
+            <div class="scenario"><span class="section-icon">📌</span>
+              <strong>SỰ KIỆN (giả định):</strong> “Ngày hội Chuyển đổi số phường An Bình” – sáng Chủ nhật 20/12/2026, 7h30–11h00, sân Nhà văn hóa khu phố 3. Hoạt động: hướng dẫn cài định danh điện tử, nộp hồ sơ trực tuyến, thanh toán không dùng tiền mặt; tư vấn an toàn khi mua bán trên mạng. Đối tượng: người trung niên, người cao tuổi. Màu nhận diện: xanh dương, cam.</div>
+            <p><b>Câu lệnh ảnh có 6 thành phần:</b> chủ thể – hành động – bối cảnh – phong cách – bố cục, tỷ lệ – điều không được có.</p>
+            <pre class="prompt">Ảnh minh họa phong cách phẳng: nhóm người trung niên và cao tuổi tại sân nhà văn hóa khu phố, một tình nguyện viên trẻ hướng dẫn dùng điện thoại; lều, bàn hướng dẫn phía sau, cờ trang trí màu xanh dương – cam (không có quốc kỳ). Ánh sáng buổi sáng, không khí vui tươi. Chừa khoảng trống phía trên để đặt tên sự kiện. Tỷ lệ 9:16. Không có chữ, không có logo.</pre>
+            <p>Tạo 3–4 phương án, chọn một, rồi sửa từng bước (mỗi lần một yêu cầu):</p>
+            <div class="table-wrap"><table>
+              <tr><th>Lần</th><th>Câu lệnh sửa</th><th>Mục đích</th></tr>
+              <tr><td>1</td><td>“Giữ nguyên bố cục, bỏ mọi chữ và logo trên màn hình điện thoại, tấm biển.”</td><td>Loại chữ sai, logo lạ</td></tr>
+              <tr><td>2</td><td>“Sửa bàn tay của tình nguyện viên cho tự nhiên, đủ 5 ngón.”</td><td>Sửa lỗi chi tiết</td></tr>
+              <tr><td>3</td><td>“Chuyển tông màu sang xanh dương #1F5FA8 và cam #F2A65A.”</td><td>Đúng nhận diện</td></tr>
+              <tr><td>4</td><td>“Mở rộng khoảng trống phía trên, chiếm khoảng 1/4 chiều cao ảnh.”</td><td>Chỗ đặt tên sự kiện</td></tr>
+            </table></div>
+            <p>Tên sự kiện, thời gian, địa điểm thêm bằng Canva (không để AI vẽ chữ). <b>Kiểm tra ảnh trước khi dùng</b> (phóng to): không có chữ, logo, con dấu do AI vẽ; tay, mặt, đồ vật không biến dạng; không có người giống người thật, quốc kỳ, quốc huy, bản đồ; đúng tỷ lệ; có ghi chú “Ảnh minh họa tạo bằng AI”.</p>
+          </div>
+
+          <div class="step">
+            <h4>Bài 2 – Vẽ sơ đồ tư duy quy trình bằng Markmap (10 phút)</h4>
+            <div class="table-wrap"><table>
+              <tr><th>Bước</th><th>Người thực hiện</th><th>Thời hạn</th><th>Giấy tờ, kết quả</th></tr>
+              <tr><td>1. Tiếp nhận</td><td>Bộ phận một cửa</td><td>Trong ngày</td><td>Phiếu hẹn; kiểm tra thành phần hồ sơ</td></tr>
+              <tr><td>2. Kiểm tra</td><td>Chuyên viên phòng chuyên môn</td><td>2 ngày làm việc</td><td>Phiếu yêu cầu bổ sung (nếu thiếu)</td></tr>
+              <tr><td>3. Thẩm định</td><td>Tổ thẩm định</td><td>7 ngày làm việc</td><td>Biên bản thẩm định, kiểm tra thực địa</td></tr>
+              <tr><td>4. Trình ký</td><td>Trưởng phòng → Lãnh đạo</td><td>3 ngày làm việc</td><td>Tờ trình, dự thảo giấy phép</td></tr>
+              <tr><td>5. Trả kết quả</td><td>Bộ phận một cửa</td><td>Trong ngày</td><td>Giấy phép; thông báo qua tin nhắn</td></tr>
+            </table></div>
+            <pre class="prompt">Chuyển quy trình dưới đây thành sơ đồ tư duy dạng Markdown để dán vào Markmap: tiêu đề "# Quy trình cấp giấy phép", mỗi bước là "##", người thực hiện, thời hạn, giấy tờ là "###". Giữ đúng thứ tự và thời hạn. Cuối cùng tính tổng thời gian xử lý (không tính ngày tiếp nhận, trả kết quả) và ghi rõ phép cộng.
+[dán bảng quy trình]</pre>
+            <p>Mở <a href="https://markmap.js.org/repl" target="_blank" rel="noopener" style="color:#2b6cb0;text-decoration:underline">markmap.js.org/repl</a>, xóa nội dung mẫu, dán Markdown. Đối chiếu từng bước với bảng gốc.</p>
+          </div>
+
+          <div class="step">
+            <h4>Bài 3 – Viết nội dung infographic tuyên truyền (15 phút)</h4>
+            <p><b>Thông tin (giả định):</b> Lợi ích: không phải đến trụ sở; theo dõi tiến độ trên điện thoại; nhận thông báo khi có kết quả. Bốn bước: đăng nhập bằng tài khoản định danh điện tử; chọn thủ tục; tải ảnh giấy tờ; thanh toán phí trực tuyến (nếu có). Ba con số (báo cáo năm 2026 của phường, tr.4): 64% hồ sơ nộp trực tuyến; thời gian chờ trung bình giảm từ 45 xuống 10 phút; 1.200 người đã được hướng dẫn tại nhà văn hóa.</p>
+            <pre class="prompt">Viết nội dung infographic "Nộp hồ sơ trực tuyến – không phải xếp hàng" cho người trung niên, cao tuổi, theo 5 phần: (1) tiêu đề dưới 10 từ; (2) 3 lợi ích; (3) 4 bước, mỗi bước bắt đầu bằng động từ, không quá 8 từ; (4) 3 con số kèm dòng nguồn; (5) lời kêu gọi. Chỉ dùng thông tin dưới đây. Đường dẫn, số hỗ trợ, địa điểm hướng dẫn để nguyên [đường dẫn], [số hỗ trợ], [địa điểm hướng dẫn].
+[dán thông tin]</pre>
+            <p>Dựng trên một mẫu infographic của Canva; tự điền thông tin bắt buộc.</p>
+          </div>
+
+          <div class="callout lesson"><b>Kết quả tham khảo</b>
+            <ul>
+              <li><b>Ảnh thứ hai tham khảo (bài đăng):</b> “Minh họa phẳng: một người đàn ông cao tuổi ngồi ở nhà, mỉm cười nhìn điện thoại hiển thị biểu tượng dấu tích xanh (không chữ); bên cạnh là tách trà, chậu cây. Tông xanh dương – cam, ánh sáng buổi sáng. Bố cục chừa khoảng trống bên phải. Tỷ lệ 1:1. Không có chữ, không có logo.”</li>
+              <li><b>Markdown tham khảo:</b> # Quy trình cấp giấy phép → ## Tiếp nhận (### Bộ phận một cửa · ### Trong ngày · ### Phiếu hẹn) → ## Kiểm tra (### Chuyên viên · ### 2 ngày làm việc · ### Yêu cầu bổ sung) → ## Thẩm định (### Tổ thẩm định · ### 7 ngày làm việc) → ## Trình ký (### 3 ngày làm việc) → ## Trả kết quả (### Thông báo tin nhắn). Tổng thời gian: 2 + 7 + 3 = <b>12 ngày làm việc</b>; nếu AI ghi “12 ngày” (thiếu “làm việc”) hoặc cộng sai, phải sửa.</li>
+              <li><b>Infographic:</b> tiêu đề dưới 10 từ; 3 con số có dòng “Nguồn: Báo cáo năm 2026 của UBND phường”; 4 bước bắt đầu bằng động từ; lời kêu gọi kèm [đường dẫn], [số hỗ trợ] do người làm điền. Kiểm tra AI có đổi “64%” thành “gần 2/3” hoặc tự điền số điện thoại không.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Câu hỏi thảo luận</h4>
+            <ol>
+              <li>Ảnh AI tạo có lỗi nào (chữ, tay, chi tiết lạ, biểu tượng)? Lần sửa nào hiệu quả nhất?</li>
+              <li>Sơ đồ tư duy có sai thời hạn, thứ tự bước nào so với quy trình gốc?</li>
+              <li>Nội dung infographic có câu nào “dễ hiểu” nhưng làm sai nội dung?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Nội dung 5.4 ===================== -->
+      <section class="card activity exercise" id="hd4" data-number="4" data-outline="5.4 Biên tập slide báo cáo lãnh đạo" data-time-min="35" data-time-max="35">
+        <div class="activity-head">
+          <div class="head-row">
+            <h2>Nội dung 5.4: Biên tập slide báo cáo lãnh đạo với AI phản biện</h2>
+            <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+          </div>
+          <div class="chips">
+            <span class="chip tag tag-advanced">Nâng cao</span>
+            <span class="chip">⏱ 35 phút</span>
+            <span class="chip">Bốn nhịp trình bày</span>
+            <span class="chip">AI chấm slide</span>
+            <span class="chip">Luyện trả lời câu hỏi khó</span>
+          </div>
+        </div>
+        <div class="activity-body">
+          <div class="scenario"><strong>Mục tiêu:</strong>
+            <ul>
+              <li>Sắp xếp bộ slide theo bốn nhịp: Bối cảnh → Vấn đề → Giải pháp → Hành động.</li>
+              <li>Nhờ AI chấm 3 slide theo 5 tiêu chí, sửa theo 3 góp ý quan trọng nhất, chấm lại.</li>
+              <li>So sánh nhận xét của AI với nhận xét của đồng nghiệp.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Bài 1 – Sắp xếp dàn ý theo bốn nhịp (10 phút)</h4>
+            <pre class="prompt">Sắp xếp lại 7 slide dưới đây theo bốn nhịp: Bối cảnh → Vấn đề → Giải pháp → Hành động. Với mỗi slide, đổi tiêu đề thành câu thông điệp có con số (dùng số liệu: đúng hạn 95,2%; số hóa 77% kế hoạch do thiếu nhân lực; giải ngân 55,7%, 2 dự án vướng mặt bằng; mục tiêu 2027 đúng hạn 96%, trực tuyến 75%; kiến nghị 4 biên chế và 2,5 tỷ đồng). Slide cuối phải là đề nghị cụ thể cần lãnh đạo quyết định.
+Thứ tự hiện tại: (1) Kiến nghị; (2) Kết quả giải quyết thủ tục hành chính; (3) Tồn tại, hạn chế; (4) Tình hình giải ngân; (5) Số hóa hồ sơ; (6) Mục tiêu năm 2027; (7) Giải pháp.</pre>
+          </div>
+
+          <div class="step">
+            <h4>Bài 2 – Nhờ AI chấm 3 slide và sửa vòng hai (15 phút)</h4>
+            <p>Tải 3 ảnh slide “trước khi sửa” và đính kèm cho AI:</p>
+            <figure>
+              <img class="zoomable" src="../../assets/images/slide-truoc-A.png" alt="Slide A – Kết quả quý III">
+              <figcaption>Slide A – Kết quả quý III – <a href="../../assets/images/slide-truoc-A.png" download style="color:#2b6cb0;text-decoration:underline">tải ảnh</a></figcaption>
+            </figure>
+            <figure>
+              <img class="zoomable" src="../../assets/images/slide-truoc-B.png" alt="Slide B – Giải ngân">
+              <figcaption>Slide B – Giải ngân – <a href="../../assets/images/slide-truoc-B.png" download style="color:#2b6cb0;text-decoration:underline">tải ảnh</a></figcaption>
+            </figure>
+            <figure>
+              <img class="zoomable" src="../../assets/images/slide-truoc-C.png" alt="Slide C – Kiến nghị">
+              <figcaption>Slide C – Kiến nghị – <a href="../../assets/images/slide-truoc-C.png" download style="color:#2b6cb0;text-decoration:underline">tải ảnh</a></figcaption>
+            </figure>
+            <pre class="prompt">Tôi đính kèm ảnh chụp 3 slide. Đóng vai chuyên gia thiết kế bài trình bày cho lãnh đạo cơ quan nhà nước, đánh giá theo: (1) mỗi slide một thông điệp; (2) tiêu đề là thông điệp; (3) chữ không quá 5 dòng, đủ lớn; (4) màu, phông thống nhất; (5) biểu đồ phù hợp số liệu. Cho điểm 1–5 từng tiêu chí, chỉ ra 3 góp ý quan trọng nhất và đề xuất sửa cụ thể. Không sửa số liệu.</pre>
+            <p>Sửa 3 slide theo góp ý (trên PowerPoint hoặc Canva), chụp lại, gửi AI chấm vòng hai. Ghi điểm hai vòng:</p>
+            <div class="table-wrap"><table>
+              <tr><th>Slide</th><th>Vòng 1 (/25)</th><th>Vòng 2 (/25)</th></tr>
+              <tr><td>A – Kết quả quý III</td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>B – Giải ngân</td><td class="fill"></td><td class="fill"></td></tr>
+              <tr><td>C – Kiến nghị</td><td class="fill"></td><td class="fill"></td></tr>
+            </table></div>
+            <p>Sau khi sửa xong, luyện trả lời câu hỏi:</p>
+            <pre class="prompt">Đóng vai Giám đốc Sở nghe báo cáo này tại cuộc họp giao ban. Đặt 5 câu hỏi khó nhất có thể hỏi sau bài trình bày (về số liệu, nguyên nhân, trách nhiệm, kinh phí, tiến độ). Với mỗi câu, cho biết slide nào cần bổ sung thông tin để trả lời.</pre>
+          </div>
+
+          <div class="step">
+            <h4>Bài 3 – Chấm chéo (10 phút)</h4>
+            <p>Đổi slide đã sửa với nhóm bạn, chấm theo 5 tiêu chí. So sánh nhận xét của người với nhận xét của AI.</p>
+          </div>
+
+          <div class="callout lesson"><b>Kết quả tham khảo</b>
+            <ul>
+              <li><b>Bài 1 – thứ tự:</b> Bối cảnh: (2) “95,2% hồ sơ đúng hạn, vượt kế hoạch”, (5) “Số hóa đạt 77% kế hoạch do thiếu nhân lực” → Vấn đề: (4) “Giải ngân mới đạt 55,7%: 2 dự án vướng mặt bằng”, (3) “Ba tồn tại cần khắc phục năm 2027” → Giải pháp: (6) “Mục tiêu 2027: đúng hạn 96%, trực tuyến 75%”, (7) “Ba nhóm giải pháp trọng tâm” → Hành động: (1) “Đề nghị bổ sung 4 biên chế và 2,5 tỷ đồng”.</li>
+              <li><b>Bài 2 – sửa tham khảo:</b> Slide A → “94,5% hồ sơ quý III đúng hạn; Phòng D thấp nhất (90,0%)”, một con số lớn, nền trơn; số từng phòng chuyển vào ghi chú. Slide B → biểu đồ thanh ngang 2D sắp theo tỷ lệ, nhãn số trên thanh, màu nhấn cho 2 đơn vị dưới 50% (biểu đồ tròn không hợp vì 5 tỷ lệ không cộng thành 100%). Slide C → 3 kiến nghị, mỗi kiến nghị một dòng có con số, một phông, bỏ hiệu ứng. Điểm thường tăng từ khoảng 8–10/25 lên 20–23/25.</li>
+              <li><b>Phần cần người góp ý:</b> AI ít khi tự nêu con số nào lãnh đạo quan tâm nhất, hay có nên nêu tên phòng chậm trước hội nghị đông người.</li>
+              <li><b>Câu hỏi khó thường gặp:</b> “Vì sao giải ngân chậm mà cuối năm mới báo cáo?”; “2,5 tỷ đồng nâng cấp một cửa đã có dự toán chi tiết chưa?”; “Phòng D thấp nhất đã có giải pháp riêng chưa?”.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Câu hỏi thảo luận</h4>
+            <ol>
+              <li>Điểm vòng 1 và vòng 2 thay đổi thế nào? Tiêu chí nào tăng nhiều nhất?</li>
+              <li>AI có phát hiện biểu đồ tròn không phù hợp với 5 tỷ lệ không?</li>
+              <li>Có góp ý nào của AI mà anh/chị không đồng ý? Vì sao?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Nội dung 5.5 ===================== -->
+      <section class="card activity exercise" id="hd5" data-number="5" data-outline="5.5 Gói truyền thông một chiến dịch" data-time-min="45" data-time-max="45">
+        <div class="activity-head">
+          <div class="head-row">
+            <h2>Nội dung 5.5: Xây dựng gói truyền thông cho một chiến dịch</h2>
+            <label class="check"><input type="checkbox" class="activity-check"> Chọn</label>
+          </div>
+          <div class="chips">
+            <span class="chip tag tag-advanced">Nâng cao</span>
+            <span class="chip">⏱ 45 phút</span>
+            <span class="chip">Bộ nhận diện</span>
+            <span class="chip">Poster, bài đăng, video</span>
+            <span class="chip">Rà soát pháp lý</span>
+          </div>
+        </div>
+        <div class="activity-body">
+          <div class="scenario"><strong>Mục tiêu:</strong>
+            <ul>
+              <li>Làm bộ ấn phẩm nhất quán (nhận diện, poster, bài đăng, infographic) cho chiến dịch “Tháng cao điểm dịch vụ công trực tuyến”.</li>
+              <li>Chuyển thể một báo cáo thành gói truyền thông nhiều kênh, giữ nguyên số liệu.</li>
+              <li>Rà soát pháp lý và gắn nhãn nội dung AI trước khi sử dụng.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Bài 1 – Làm bộ ấn phẩm cho chiến dịch (25 phút: 15 phút làm, 10 phút trình bày)</h4>
+            <p><b>Bản yêu cầu chiến dịch (giả định):</b></p>
+            <div class="table-wrap"><table>
+              <tr><th>Mục</th><th>Nội dung</th></tr>
+              <tr><td>Mục tiêu</td><td>Tăng tỷ lệ hồ sơ nộp trực tuyến tại phường từ 64% lên 75% trong tháng 12/2026</td></tr>
+              <tr><td>Đối tượng</td><td>Người trung niên, người cao tuổi; người ít dùng điện thoại thông minh</td></tr>
+              <tr><td>Thông điệp</td><td>Nộp trực tuyến nhanh, không phải xếp hàng, có người hướng dẫn tận nơi</td></tr>
+              <tr><td>Kênh</td><td>Poster tại nhà văn hóa; trang mạng xã hội của phường; infographic niêm yết; video 60 giây</td></tr>
+              <tr><td>Thông tin bắt buộc</td><td>[đường dẫn cổng dịch vụ công], [số điện thoại hỗ trợ], [địa điểm, giờ hướng dẫn]</td></tr>
+              <tr><td>Yêu cầu pháp lý</td><td>Không ảnh người thật; không quốc kỳ, quốc huy do AI vẽ; ghi chú ảnh AI</td></tr>
+            </table></div>
+            <p><b>Bước 1 – Bộ nhận diện:</b></p>
+            <pre class="prompt">Từ bản yêu cầu chiến dịch dưới đây, đề xuất 3 phương án bộ nhận diện. Mỗi phương án gồm: khẩu hiệu (dưới 8 từ), bảng 3 màu có mã HEX (đủ tương phản cho người lớn tuổi), phong cách hình ảnh, giọng văn. Không dùng ảnh người thật, quốc kỳ, quốc huy.
+[dán bản yêu cầu]</pre>
+            <p><b>Bước 2:</b> chọn một phương án, dán phần nhận diện đó vào đầu mọi câu lệnh sau, rồi làm: poster (ảnh nền AI + chữ thêm bằng Canva), bài đăng mạng xã hội 80–150 từ, nội dung infographic, kịch bản video 60 giây.</p>
+            <p><b>Ví dụ bài đăng (~110 từ) để so sánh:</b></p>
+            <p><i>“Một chạm – hồ sơ đến nơi! Tháng 12 này, UBND phường An Bình tổ chức ‘Tháng cao điểm dịch vụ công trực tuyến’. Bà con không cần xếp hàng ở trụ sở: chỉ cần điện thoại có tài khoản định danh điện tử là nộp được hồ sơ, theo dõi tiến độ và nhận thông báo khi có kết quả. Chưa quen thao tác? Tổ hướng dẫn có mặt tại [địa điểm, giờ hướng dẫn] để giúp từng bước. Năm 2026, 64% hồ sơ của phường đã được nộp trực tuyến – cùng nhau nâng lên 75% nhé! Nộp hồ sơ tại: [đường dẫn]. Cần hỗ trợ, gọi [số điện thoại hỗ trợ].” – Ảnh kèm: “Ảnh minh họa tạo bằng AI”.</i></p>
+            <p><b>Rà soát cuối</b> cho cả poster, bài đăng, infographic:</p>
+            <ul>
+              <li>☐ Không bắt chước tác phẩm, thương hiệu có bản quyền.</li>
+              <li>☐ Không có người thật, biểu tượng quốc gia, bản đồ do AI vẽ.</li>
+              <li>☐ Đã ghi chú “Ảnh minh họa tạo bằng AI”.</li>
+              <li>☐ Số liệu khớp nguồn (64%, mục tiêu 75%).</li>
+              <li>☐ Thông tin bắt buộc do người điền, đã kiểm tra từng ký tự.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Bài 2 – Chuyển báo cáo thành gói truyền thông nhiều kênh (20 phút)</h4>
+            <p>Dùng báo cáo tổng kết ở Nội dung 5.1:</p>
+            <pre class="prompt">Từ báo cáo đính kèm, tạo gói truyền thông gồm: (1) tóm tắt 1 trang cho lãnh đạo; (2) dàn ý 5 slide trình bày 5 phút; (3) bài đăng cổng thông tin 200 từ cho người dân; (4) tin nhắn 50 từ gửi nhóm cán bộ. Tất cả dùng chung một thông điệp chính. Giữ nguyên mọi con số, ghi số trang nguồn; không thêm thành tích, số liệu ngoài báo cáo.</pre>
+            <p><b>Kiểm tra:</b> lập bảng 4 cột (4 sản phẩm), đánh dấu từng con số xuất hiện và đối chiếu với báo cáo. Tùy chọn: đưa báo cáo vào NotebookLM, tạo tóm tắt âm thanh (Audio Overview), nghe lại toàn bộ và ghi chỗ diễn đạt sai.</p>
+          </div>
+
+          <div class="callout lesson"><b>Kết quả tham khảo</b>
+            <ul>
+              <li><b>Bộ nhận diện mẫu:</b> khẩu hiệu “Một chạm – hồ sơ đến nơi” (phương án khác: “Ngồi nhà, nộp hồ sơ”; “Không xếp hàng – có người hướng dẫn”); màu xanh dương #1F5FA8 (chủ đạo), cam #F2A65A (nhấn), kem #FFF8EE (nền); minh họa phẳng, nhân vật trung niên, cao tuổi thân thiện; giọng gần gũi, rõ ràng, khích lệ.</li>
+              <li><b>Kịch bản video 60 giây mẫu:</b> 0–3 giây: con số “64%” chữ lớn – “Cứ 10 hồ sơ thì hơn 6 hồ sơ đã nộp trực tuyến. Còn bạn?” · 4–20 giây: bà cụ xếp hàng → ngồi nhà dùng điện thoại – “Không phải xếp hàng, không phải đi lại nhiều lần.” · 21–45 giây: 3 khung đăng nhập – chọn thủ tục – theo dõi kết quả · 46–60 giây: khẩu hiệu + thông tin hỗ trợ do người làm điền.</li>
+              <li><b>Lỗi thường gặp:</b> AI tự điền số điện thoại, đường dẫn “cho đủ”; ảnh poster có lá cờ hoặc bản đồ do AI vẽ; khẩu hiệu trên ảnh sai dấu; bài đăng đổi “64%” thành “gần 2/3” hoặc “hơn một nửa”; kịch bản thêm thành tích không có trong báo cáo.</li>
+              <li><b>Gói truyền thông (Bài 2):</b> các sản phẩm cùng thông điệp chính (“thủ tục hành chính vượt kế hoạch, giải ngân cần đẩy nhanh”), số liệu ghi trang nguồn. Sản phẩm ngắn nhất (tin nhắn) dễ bị làm tròn số nhất.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Câu hỏi thảo luận</h4>
+            <ol>
+              <li>Các ấn phẩm của nhóm có nhất quán không? Bộ nhận diện giúp gì?</li>
+              <li>Phiếu rà soát phát hiện lỗi nào trước khi trình bày?</li>
+              <li>Đơn vị anh/chị đã có quy định ghi chú nội dung do AI tạo chưa?</li>
+              <li>Nếu người dân hỏi “ảnh này có phải ảnh thật không?”, ấn phẩm của nhóm đã trả lời rõ chưa?</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Bài tập thực hành</p>
+  </footer>
+
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/exercise.js"></script>
+</body>
+</html>
