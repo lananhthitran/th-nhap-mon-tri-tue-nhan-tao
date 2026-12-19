@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bài kiểm tra giữa kỳ - Thực hành</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/exercise.css">
+    <style>
+        /* Chỉ phần riêng của trang exam; phần còn lại dùng CSS chung của site */
+        .file-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0 0 14px;
+        }
+
+        .file-actions a {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: 1px solid #2b6cb0;
+            color: #2b6cb0;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .file-actions a:hover {
+            background: #2b6cb0;
+            color: #fff;
+        }
+
+        .pdf-frame {
+            width: 100%;
+            height: 80vh;
+            min-height: 480px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            background: #f7fafc;
+        }
+
+        .sheet-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .sheet-tabs button {
+            padding: 6px 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px 6px 0 0;
+            background: #edf2f7;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .sheet-tabs button.active {
+            background: #fff;
+            font-weight: 700;
+            border-bottom-color: #fff;
+        }
+
+        .sheet-view {
+            max-height: 75vh;
+            overflow: auto;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            background: #fff;
+        }
+
+        .sheet-view table {
+            border-collapse: collapse;
+            width: max-content;
+            min-width: 100%;
+            font-size: 14px;
+        }
+
+        .sheet-view td,
+        .sheet-view th {
+            border: 1px solid #e2e8f0;
+            padding: 6px 10px;
+            vertical-align: top;
+            white-space: pre-wrap;
+            max-width: 420px;
+        }
+
+        .sheet-view tr:first-child td {
+            font-weight: 700;
+            background: #edf2f7;
+        }
+
+        .sheet-note {
+            color: #718096;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body class="has-topbar">
+
+    <!-- Thanh trên cùng -->
+    <header class="topbar">
+        <a class="back-link" href="../../index.html">&larr; Back</a>
+        <strong class="topbar-title">Bài kiểm tra giữa kỳ</strong>
+    </header>
+
+    <!-- Thời gian làm bài (sửa số phút cho phù hợp) -->
+    <div class="time-strip">
+        <div class="time-total" id="timeTotal" title="Thời gian làm bài">45 minute</div>
+    </div>
+
+    <div class="layout">
+
+        <!-- Outline bên trái (JS tự tạo) -->
+        <aside class="sidebar">
+            <h3>Nội dung bài</h3>
+            <nav id="outline"></nav>
+        </aside>
+
+        <main class="content">
+
+            <div class="page-title">
+                <h1>Bài kiểm tra giữa kỳ: Thực hành ứng dụng AI</h1>
+                <p>Đọc đề ở tệp PDF, ghi kết quả vào tệp Excel và nộp lại đúng hạn</p>
+            </div>
+
+            <!-- Hướng dẫn -->
+            <section class="card" id="huongdan" data-outline="Hướng dẫn làm bài">
+                <h2>Hướng dẫn làm bài</h2>
+                <ul>
+                    <li>Đọc kỹ đề trong <b>Tệp 1 (PDF)</b>.</li>
+                    <li>Tải <b>Tệp 2 (Excel)</b> về máy, điền kết quả vào các ô vàng rồi lưu lại.</li>
+                    <li>Ghi lại kết quả thật mà AI trả về, kể cả khi khác dự kiến.</li>
+                </ul>
+            </section>
+
+            <!-- ===================== Tệp 1: PDF ===================== -->
+            <section class="card" id="de-pdf" data-outline="Tệp 1: Đề bài (PDF)">
+                <h2>Tệp 1: Đề bài (PDF)</h2>
+                <div class="file-actions">
+                    <a href="../../assets/content/exam/ThucHanh-KTGK.pdf" target="_blank" rel="noopener">Mở tab mới</a>
+                    <a href="../../assets/content/exam/ThucHanh-KTGK.pdf" download>Tải về PDF</a>
+                </div>
+                <iframe class="pdf-frame" src="../../assets/content/exam/ThucHanh-KTGK.pdf#view=FitH" title="Đề bài PDF">
+                    Trình duyệt không hiển thị được PDF.
+                    <a href="../../assets/content/exam/ThucHanh-KTGK.pdf">Bấm vào đây để tải về</a>.
+                </iframe>
+            </section>
+
+            <!-- ===================== Tệp 2: XLSX ===================== -->
+            <section class="card" id="mau-xlsx" data-outline="Tệp 2: Khung ghi kết quả (Excel)">
+                <h2>Tệp 2: Khung ghi kết quả (Excel)</h2>
+                <div class="file-actions">
+                    <a href="../../assets/content/exam/Khung_ghi_ket_qua_AI_Thuc_hanh_KTGK.xlsx" download>Tải về Excel</a>
+                </div>    
+            </section>
+
+        </main>
+    </div>
+</body>
+
+</html>
